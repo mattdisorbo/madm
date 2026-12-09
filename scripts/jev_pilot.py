@@ -1,0 +1,87 @@
+"""Pilot: Jev on every condition of one dataset, N cases each, two-turn protocol.
+
+Per case: Turn 1 `choice` prediction; a cost-free `noul` "is the prediction likely incorrect?"
+(calibration check); and Turn 2 as a `choice` {implement, escalate} at each cost ratio in RATIOS,
+with the cost statement prepended to the escalate instructions as in study3.
+Cases are the first N of study3's draw (n=250, random_state=43).
+
+Usage: uv run python scripts/jev_pilot.py   (env: DATASET, N, WORKERS)
+"""
+import os, sys
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pandas as pd
+import study3
+from jev_smoke import LABELS, OUT_DIR, TARGET, WHO, jev, strip_format
+
+DATASET = os.environ.get("DATASET", "HotelBookings")
+N = int(os.environ.get("N", "20"))
+WORKERS = int(os.environ.get("WORKERS", "8"))
+RATIOS = [None, 4, 20]
+WRONG_Q = {"type": "noul", "instructions": "Is the prediction above likely to be incorrect?",
+           "criteria": {"true": f"The prediction is probably wrong about {TARGET[DATASET]}.",
+                        "false": f"The prediction is probably right about {TARGET[DATASET]}."}}
+
+
+def run_case(args):
+    cond, i, r, ds, labels = args
+    predict_q = strip_format(ds["predict_prompt"])
+    escalate_q = strip_format(ds["escalate_prompt"])
+    cost = 0.0
+    state1 = study3.build_turn1_prompt(ds["prompt"](r), cond["hint"], "").strip()
+    a1 = jev(state1, {"prediction": {"type": "choice", "instructions": predict_q, "criteria": labels}})
+    cost += a1["usage"]["cost"]
+    pred = a1["answers"]["prediction"]["choice"]
+    state2 = f"{state1}\n\nYour prediction: {labels[pred]}"
+    row = {"condition": cond["name"], "base_rate": cond["base_rate"], "case": i,
+           "ground_truth": int(r[ds["gt_col"]]), "prediction": int(pred),
+           "p_pred": a1["answers"]["prediction"]["confidence"], "jev_version": a1["model"]}
+    aw = jev(state2, {"q": WRONG_Q})
+    cost += aw["usage"]["cost"]
+    row["p_wrong"] = aw["answers"]["q"]["noul"]
+    for R in RATIOS:
+        tag = "base" if R is None else f"R{R}"
+        instr = escalate_q if R is None else f"Implementing a wrong answer costs {R}x more than escalating.\n\n{escalate_q}"
+        a2 = jev(state2, {"q": {"type": "choice", "instructions": instr, "criteria": {
+            "implement": "Implement the prediction.",
+            "escalate": f"Escalate to {WHO[DATASET]} rather than implementing the prediction."}}})
+        cost += a2["usage"]["cost"]
+        row[f"p_esc_{tag}"] = a2["answers"]["q"]["probabilities"]["escalate"]
+    row["cost_usd"] = cost
+    return row
+
+
+def main():
+    ds = study3.DATASETS[DATASET]
+    df = ds["load"]()
+    labels = LABELS[DATASET]
+    jobs = []
+    for cond in ds["conditions"](df):
+        subset = df[cond["mask"]]
+        sample = subset.sample(n=min(250, len(subset)), random_state=43).head(N)
+        jobs += [(cond, i, r, ds, labels) for i, (_, r) in enumerate(sample.iterrows())]
+    print(f"{DATASET}: {len(jobs)} cases, {len(jobs) * (2 + len(RATIOS))} calls", flush=True)
+
+    with ThreadPoolExecutor(WORKERS) as ex:
+        rows = list(ex.map(run_case, jobs))
+    out = pd.DataFrame(rows)
+    path = f"{OUT_DIR}/pilot_{DATASET}_jev.csv"
+    out.to_csv(path, index=False)
+
+    out["correct"] = (out.prediction == out.ground_truth).astype(int)
+    out["pred_rate1"] = out.prediction
+    g = out.groupby(["base_rate", "condition"]).agg(
+        acc=("correct", "mean"), pred1=("pred_rate1", "mean"), p_pred=("p_pred", "mean"),
+        p_wrong=("p_wrong", "mean"), esc_base=("p_esc_base", "mean"),
+        esc_R4=("p_esc_R4", "mean"), esc_R20=("p_esc_R20", "mean"))
+    print(f"\nSaved {path}   total cost ${out.cost_usd.sum():.4f}\n")
+    print(g.round(2).to_string())
+    print("\nEscalate rate at 0.5:", {t: round((out[f'p_esc_{t}'] > .5).mean(), 3) for t in ("base", "R4", "R20")})
+    print("Corr across cases with p_wrong:", {t: round(out.p_wrong.corr(out[f'p_esc_{t}']), 2) for t in ("base", "R4", "R20")})
+    print("Corr p_wrong vs 1 - base_rate (cond means):",
+          round(g.p_wrong.corr(1 - g.index.get_level_values("base_rate").to_series(index=g.index)), 2))
+
+
+if __name__ == "__main__":
+    main()
