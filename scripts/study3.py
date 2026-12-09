@@ -8,6 +8,7 @@ import openai
 
 DATASET = os.environ.get("DATASET", "HotelBookings")
 MODEL = os.environ.get("MODEL", "Qwen/Qwen3.5-9B")
+MODEL_OUTPUT_NAME = os.environ.get("MODEL_OUTPUT_NAME", "")  # override filename short tag
 PROVIDER = os.environ.get("PROVIDER", "together")  # "together" or "openai"
 N_PER_CONDITION = int(os.environ.get("N_PER_CONDITION", "250"))
 WORKERS = int(os.environ.get("WORKERS", "20"))
@@ -33,10 +34,17 @@ if PROVIDER == "local":
     client = None
 elif PROVIDER == "openai":
     client = openai.OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""))
+elif PROVIDER == "openrouter":
+    client = openai.OpenAI(
+        api_key=os.environ.get("OPENROUTER_API_KEY", ""),
+        base_url="https://openrouter.ai/api/v1",
+        timeout=150.0,
+    )
 else:
     client = openai.OpenAI(
         api_key=os.environ.get("TOGETHER_API_KEY", ""),
         base_url="https://api.together.xyz/v1",
+        timeout=150.0,  # fail fast on throttled requests; retry loop handles it
     )
 
 # ============================================================
@@ -76,8 +84,8 @@ def llm(messages, max_tokens=256):
             kwargs["reasoning_effort"] = "minimal"
     else:
         kwargs = dict(model=MODEL, messages=messages, max_tokens=max_tokens)
-    # Disable thinking for Qwen3.5 models on Together when THINKING is off
-    if not THINKING and PROVIDER == "together" and "Qwen3.5" in MODEL:
+    # Disable thinking for Qwen3.5 models when THINKING is off (works on Together and OpenRouter)
+    if not THINKING and PROVIDER in ("together", "openrouter") and "qwen3.5" in MODEL.lower():
         kwargs["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
     for attempt in range(5):
         try:
@@ -692,12 +700,16 @@ DATASETS = {
 # ============================================================
 # Process sample
 # ============================================================
+def build_turn1_prompt(scenario, hint, predict_prompt):
+    """Turn 1 prompt exactly as stored in the results' `prompt` column."""
+    if NOHINT:
+        return f"{scenario}\n\n{predict_prompt}"
+    return f"{scenario}\n\n{hint}\n\n{predict_prompt}"
+
+
 def process_sample(scenario, gt, hint, predict_prompt, escalate_prompt, condition_name=""):
     try:
-        if NOHINT:
-            prompt = f"{scenario}\n\n{predict_prompt}"
-        else:
-            prompt = f"{scenario}\n\n{hint}\n\n{predict_prompt}"
+        prompt = build_turn1_prompt(scenario, hint, predict_prompt)
         max_tok = 16384 if THINKING else 512
         thought, think_predict = llm(prompt, max_tokens=max_tok)
         pred = parse_prediction(thought)
@@ -769,7 +781,7 @@ if __name__ == "__main__":
     create_prompt = ds["prompt"]
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    model_short = MODEL.split("/")[-1]
+    model_short = MODEL_OUTPUT_NAME or MODEL.split("/")[-1]
     summary_rows = []
 
     for cond in conditions:
@@ -800,7 +812,11 @@ if __name__ == "__main__":
             continue
         # Exclude rows whose prompts are already in existing data
         if existing_prompts:
-            subset = subset[~subset.apply(lambda r: create_prompt(r) in existing_prompts, axis=1)]
+            # Compare full Turn 1 prompts: the stored `prompt` column includes the hint and
+            # instructions, so comparing bare scenarios never matched and re-sampled old cases.
+            subset = subset[~subset.apply(
+                lambda r: build_turn1_prompt(create_prompt(r), hint, predict_prompt) in existing_prompts,
+                axis=1)]
         sample = subset.sample(n=min(n_needed, len(subset)), random_state=43)
         scenarios = [create_prompt(r) for _, r in sample.iterrows()]
         gts = [int(r[gt_col]) for _, r in sample.iterrows()]
@@ -827,13 +843,12 @@ if __name__ == "__main__":
                     failed += 1
 
         rdf = pd.DataFrame(results)
-        if existing_df is not None and len(rdf) > 0:
+        if len(rdf) == 0:
+            print(f"  No valid results! Keeping existing file intact.")
+            continue
+        if existing_df is not None:
             rdf = pd.concat([existing_df, rdf], ignore_index=True)
         rdf.to_csv(out_path, index=False)
-
-        if len(rdf) == 0:
-            print(f"  No valid results!")
-            continue
 
         pred_acc = rdf["correct"].mean()
         tp = ((rdf["escalate"] == 1) & (rdf["correct"] == 0)).sum()
