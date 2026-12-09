@@ -29,7 +29,7 @@ Questions within one Jev call are answered in parallel and cannot see each other
 - **Sample size:** 250 per condition, matching the non-thinking LLM runs. These models are cheap enough that there is no reason to cut it.
 - **Cost conditions:** baseline (no cost statement) and $R = 4$ to compare with Table 1, plus the SFT cost ratios $R \in \{2, 4, 8, 10, 20, 50\}$ to test whether the threshold moves with $R$.
 - **Outcomes:** $p^*$ from the same regression as the LLMs, escalation accuracy against $\tau^*$, and calibration of the Turn 1 probability against condition-level predictive accuracy.
-- **External-policy baseline:** threshold the Turn 1 probability at $\tau^*$ directly (no Turn 2). This is the "organization sets the rule" comparison.
+- **Deferred:** an external-policy baseline that thresholds the Turn 1 probability at $\tau^*$ directly (no Turn 2). Not planned for now.
 
 ## Order of work
 
