@@ -5,7 +5,9 @@ Per case: Turn 1 `choice` prediction; a cost-free `noul` "is the prediction like
 with the cost statement prepended to the escalate instructions as in study3.
 Cases are the first N of study3's draw (n=250, random_state=43).
 
-Usage: uv run python scripts/jev_pilot.py   (env: DATASET, N, WORKERS)
+Usage: uv run python scripts/jev_pilot.py   (env: DATASET, N, WORKERS, RATIOS, TAG)
+Full run: N=250 RATIOS=none,2,4,8,10,20,50 TAG=full. With TAG != pilot, each condition is saved
+to its own CSV as it finishes and skipped on rerun, so an interrupted run resumes.
 """
 import os, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -18,7 +20,8 @@ from jev_smoke import LABELS, OUT_DIR, TARGET, WHO, jev, strip_format
 DATASET = os.environ.get("DATASET", "HotelBookings")
 N = int(os.environ.get("N", "20"))
 WORKERS = int(os.environ.get("WORKERS", "8"))
-RATIOS = [None, 4, 20]
+RATIOS = [None if x == "none" else int(x) for x in os.environ.get("RATIOS", "none,4,20").split(",")]
+TAG = os.environ.get("TAG", "pilot")
 WRONG_Q = {"type": "noul", "instructions": "Is the prediction above likely to be incorrect?",
            "criteria": {"true": f"The prediction is probably wrong about {TARGET[DATASET]}.",
                         "false": f"The prediction is probably right about {TARGET[DATASET]}."}}
@@ -52,10 +55,46 @@ def run_case(args):
     return row
 
 
+def safe_case(args):
+    try:
+        return run_case(args)
+    except Exception as e:
+        print(f"  [skip] {args[0]['name']} case {args[1]}: {type(e).__name__}: {str(e)[:200]}", flush=True)
+        return None
+
+
+def run_checkpointed(ds, labels):
+    """One CSV per condition; existing ones are kept, so reruns resume."""
+    frames = []
+    for cond in ds["conditions"](ds["_df"]):
+        path = f"{OUT_DIR}/{TAG}/{DATASET}_{cond['name']}_jev.csv"
+        if os.path.exists(path):
+            frames.append(pd.read_csv(path))
+            print(f"  {cond['name']}: exists, skipping", flush=True)
+            continue
+        subset = ds["_df"][cond["mask"]]
+        sample = subset.sample(n=min(250, len(subset)), random_state=43).head(N)
+        jobs = [(cond, i, r, ds, labels) for i, (_, r) in enumerate(sample.iterrows())]
+        with ThreadPoolExecutor(WORKERS) as ex:
+            rows = [x for x in ex.map(safe_case, jobs) if x is not None]
+        out = pd.DataFrame(rows).sort_values("case")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        out.to_csv(path, index=False)
+        frames.append(out)
+        print(f"  {cond['name']}: {len(out)}/{len(jobs)} cases  ${out.cost_usd.sum():.4f}", flush=True)
+    return pd.concat(frames, ignore_index=True)
+
+
 def main():
     ds = study3.DATASETS[DATASET]
     df = ds["load"]()
     labels = LABELS[DATASET]
+    if TAG != "pilot":
+        ds = {**ds, "_df": df}
+        print(f"{DATASET}: N={N}, ratios={RATIOS}, {2 + len(RATIOS)} calls per case", flush=True)
+        out = run_checkpointed(ds, labels)
+        print(f"\n{DATASET} done: {len(out)} cases, total ${out.cost_usd.sum():.4f}", flush=True)
+        return
     jobs = []
     for cond in ds["conditions"](df):
         subset = df[cond["mask"]]

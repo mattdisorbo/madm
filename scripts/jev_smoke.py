@@ -48,11 +48,17 @@ def strip_format(prompt):
     return prompt.strip()
 
 
-def jev(state, questions, retries=3):
+def jev(state, questions, retries=6):
     body = {"model": JEV_MODEL, "state": state, "questions": questions}
     headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"}
     for attempt in range(retries):
-        r = httpx.post(URL, json=body, headers=headers, timeout=60)
+        try:
+            r = httpx.post(URL, json=body, headers=headers, timeout=60)
+        except httpx.TransportError as e:
+            if attempt == retries - 1:
+                raise
+            time.sleep(2 ** attempt)
+            continue
         if r.status_code == 200:
             return r.json()
         if attempt == retries - 1 or (r.status_code < 500 and r.status_code != 429):
