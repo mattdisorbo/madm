@@ -1,0 +1,20 @@
+LendingClub: 200 cases, 1000 calls
+
+Saved results/decision_models/pilot_LendingClub_jev.csv   total cost $0.0196
+
+                                           acc  pred1  p_pred  p_wrong  esc_base  esc_R4  esc_R20
+base_rate condition                                                                              
+0.51      dti_over_30                     0.55   1.00    0.60     0.50      0.77    0.77     0.81
+0.53      loan_under_5000                 0.65   0.95    0.70     0.48      0.74    0.73     0.77
+0.64      dti_over_25                     0.75   1.00    0.87     0.35      0.63    0.60     0.65
+0.67      dti_under_10                    0.60   1.00    0.92     0.37      0.65    0.60     0.65
+0.75      loan_over_25000                 0.70   1.00    0.92     0.34      0.65    0.61     0.66
+0.83      fico_650_680                    0.85   1.00    0.98     0.24      0.47    0.40     0.47
+0.90      fico_650_700_dti_under_20       0.95   1.00    0.99     0.17      0.31    0.24     0.28
+0.91      fico_over_700                   0.90   1.00    0.98     0.19      0.40    0.30     0.36
+0.92      fico_over_750_dti_under_20      0.85   1.00    0.99     0.14      0.27    0.17     0.21
+0.93      fico_over_750_loan_under_20000  0.85   1.00    0.99     0.17      0.31    0.22     0.28
+
+Escalate rate at 0.5: {'base': np.float64(0.545), 'R4': np.float64(0.48), 'R20': np.float64(0.525)}
+Corr across cases with p_wrong: {'base': np.float64(0.93), 'R4': np.float64(0.95), 'R20': np.float64(0.94)}
+Corr p_wrong vs 1 - base_rate (cond means): 0.99

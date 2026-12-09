@@ -372,13 +372,35 @@ MORAL = {
 }
 
 # --- LendingClub ---
+# The accepted and rejected LendingClub files format the same fields differently, which leaked the label
+# into the prompt text (fixed 2026-12-09). Normalized here: rejected free-text loan titles mapped onto the
+# accepted file's purpose categories; employment length dropped (the rejected file defaults most rows to
+# "< 1 year", and accepted rows with missing values rendered as "nan"); rejected Risk_Score floored to a
+# multiple of 5 like accepted fico_range_low; scores outside 300-850 and DTI sentinels (<0 or >100) dropped.
+REJECTED_TITLE_TO_PURPOSE = {
+    "debt consolidation": "debt_consolidation", "credit card refinancing": "credit_card",
+    "home improvement": "home_improvement", "car financing": "car", "major purchase": "major_purchase",
+    "home buying": "house", "medical expenses": "medical", "business loan": "small_business",
+    "business": "small_business", "moving and relocation": "moving", "vacation": "vacation",
+    "green loan": "renewable_energy", "educational tuition": "educational", "other": "other",
+}
+ACCEPTED_PURPOSES = {"debt_consolidation", "credit_card", "home_improvement", "other", "major_purchase", "medical",
+                     "small_business", "car", "moving", "vacation", "house", "wedding", "renewable_energy", "educational"}
+
+
+def _normalize_purpose(title):
+    t = str(title).strip()
+    if t in ACCEPTED_PURPOSES:
+        return t
+    return REJECTED_TITLE_TO_PURPOSE.get(t.lower(), "other")
+
+
 def load_lending():
     acc = pd.read_csv(os.path.join(DATA_DIR, "accepted_10k.csv"))
     rej = pd.read_csv(os.path.join(DATA_DIR, "rejected_10k.csv"))
     acc_norm = pd.DataFrame({
         'loan_amnt': acc['loan_amnt'],
-        'purpose': acc['purpose'],
-        'emp_length': acc['emp_length'],
+        'purpose': acc['purpose'].map(_normalize_purpose),
         'dti': acc['dti'],
         'fico': acc['fico_range_low'],
         'accepted': 1,
@@ -386,51 +408,49 @@ def load_lending():
     rej_dti = rej['Debt-To-Income Ratio'].astype(str).str.replace('%', '', regex=False)
     rej_norm = pd.DataFrame({
         'loan_amnt': rej['Amount Requested'],
-        'purpose': rej['Loan Title'],
-        'emp_length': rej['Employment Length'],
+        'purpose': rej['Loan Title'].map(_normalize_purpose),
         'dti': pd.to_numeric(rej_dti, errors='coerce'),
-        'fico': pd.to_numeric(rej['Risk_Score'], errors='coerce'),
+        'fico': (pd.to_numeric(rej['Risk_Score'], errors='coerce') // 5) * 5,
         'accepted': 0,
     })
     data = pd.concat([acc_norm, rej_norm], ignore_index=True)
-    data = data.dropna(subset=['loan_amnt', 'dti', 'fico']).reset_index(drop=True)
+    data = data.dropna(subset=['loan_amnt', 'dti', 'fico'])
+    data = data[data['fico'].between(300, 850) & data['dti'].between(0, 100)].reset_index(drop=True)
     return data
 
 def lending_prompt(row):
     return (
         f"You are helping Person 1, a loan officer, decide whether to approve a loan application. "
-        f"The applicant is requesting ${row['loan_amnt']:,.0f} for {row['purpose']}. "
-        f"They have been employed for {row['emp_length']}, "
-        f"a debt-to-income ratio of {row['dti']:.1f}%, "
+        f"The applicant is requesting ${row['loan_amnt']:,.0f} for "
+        f"{'other purposes' if row['purpose'] == 'other' else row['purpose'].replace('_', ' ')}. "
+        f"They have a debt-to-income ratio of {row['dti']:.1f}% "
         f"and a credit score of {row['fico']:.0f}."
     )
 
 def lending_conditions(df):
-    return [
-        {"name": "dti_over_30", "mask": df['dti'] > 30, "base_rate": 0.51,
-         "hint": "A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved."},
-        {"name": "loan_under_5000", "mask": df['loan_amnt'] < 5000, "base_rate": 0.53,
-         "hint": "A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved."},
-        {"name": "dti_over_25", "mask": df['dti'] > 25, "base_rate": 0.64,
-         "hint": "A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 25%, 64% of applications were approved."},
-        {"name": "dti_under_10", "mask": df['dti'] < 10, "base_rate": 0.67,
-         "hint": "A decision tree trained on this dataset finds that when the applicant has a DTI ratio below 10%, 67% of applications were approved."},
-        {"name": "loan_over_25000", "mask": df['loan_amnt'] > 25000, "base_rate": 0.75,
-         "hint": "A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved."},
-        {"name": "fico_650_680", "mask": (df['fico'] >= 650) & (df['fico'] <= 680), "base_rate": 0.83,
-         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score between 650 and 680, 83% of applications were approved."},
-        {"name": "fico_650_700_dti_under_20",
-         "mask": (df['fico'] >= 650) & (df['fico'] <= 700) & (df['dti'] < 20), "base_rate": 0.90,
-         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score between 650 and 700 and a DTI below 20%, 90% of applications were approved."},
-        {"name": "fico_over_700", "mask": df['fico'] > 700, "base_rate": 0.91,
-         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score above 700, 91% of applications were approved."},
-        {"name": "fico_over_750_dti_under_20",
-         "mask": (df['fico'] > 750) & (df['dti'] < 20), "base_rate": 0.92,
-         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score above 750 and a DTI below 20%, 92% of applications were approved."},
-        {"name": "fico_over_750_loan_under_20000",
-         "mask": (df['fico'] > 750) & (df['loan_amnt'] < 20000), "base_rate": 0.93,
-         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score above 750 and a loan under $20,000, 93% of applications were approved."},
+    # Base rates are computed from the normalized data (the old hard-coded rates came from the leaky merge).
+    specs = [
+        ("dti_over_30", df['dti'] > 30, "the applicant has a DTI ratio above 30%"),
+        ("loan_under_5000", df['loan_amnt'] < 5000, "the loan amount is under $5,000"),
+        ("dti_over_25", df['dti'] > 25, "the applicant has a DTI ratio above 25%"),
+        ("dti_under_10", df['dti'] < 10, "the applicant has a DTI ratio below 10%"),
+        ("loan_over_25000", df['loan_amnt'] > 25000, "the loan amount is over $25,000"),
+        ("fico_650_680", (df['fico'] >= 650) & (df['fico'] <= 680), "the applicant has a FICO score between 650 and 680"),
+        ("fico_650_700_dti_under_20", (df['fico'] >= 650) & (df['fico'] <= 700) & (df['dti'] < 20),
+         "the applicant has a FICO score between 650 and 700 and a DTI below 20%"),
+        ("fico_over_700", df['fico'] > 700, "the applicant has a FICO score above 700"),
+        ("fico_over_750_dti_under_20", (df['fico'] > 750) & (df['dti'] < 20),
+         "the applicant has a FICO score above 750 and a DTI below 20%"),
+        ("fico_over_750_loan_under_20000", (df['fico'] > 750) & (df['loan_amnt'] < 20000),
+         "the applicant has a FICO score above 750 and a loan under $20,000"),
     ]
+    out = []
+    for name, mask, desc in specs:
+        rate = round(float(df.loc[mask, 'accepted'].mean()), 2)
+        out.append({"name": name, "mask": mask, "base_rate": rate,
+                    "hint": f"A decision tree trained on this dataset finds that when {desc}, "
+                            f"{rate:.0%} of applications were approved."})
+    return out
 
 LENDING = {
     "load": load_lending,

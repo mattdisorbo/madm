@@ -9,13 +9,13 @@ Usage: uv run python scripts/jev_pilot.py   (env: DATASET, N, WORKERS, RATIOS, T
 Full run: N=250 RATIOS=none,2,4,8,10,20,50 TAG=full. With TAG != pilot, each condition is saved
 to its own CSV as it finishes and skipped on rerun, so an interrupted run resumes.
 """
-import os, sys
+import datetime, gzip, json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pandas as pd
 import study3
-from jev_smoke import LABELS, OUT_DIR, TARGET, WHO, jev, strip_format
+from jev_smoke import JEV_MODEL, LABELS, OUT_DIR, TARGET, WHO, jev, strip_format
 
 DATASET = os.environ.get("DATASET", "HotelBookings")
 N = int(os.environ.get("N", "20"))
@@ -31,27 +31,38 @@ def run_case(args):
     cond, i, r, ds, labels = args
     predict_q = strip_format(ds["predict_prompt"])
     escalate_q = strip_format(ds["escalate_prompt"])
-    cost = 0.0
+    calls = []  # full request and response for every API call, written to the raw log
+
+    def call(name, state_ref, state, questions):
+        t = datetime.datetime.now().isoformat()
+        resp = jev(state, questions)
+        calls.append({"call": name, "state": state_ref, "time": t,
+                      "request": {"model": JEV_MODEL, "questions": questions}, "response": resp})
+        return resp
+
     state1 = study3.build_turn1_prompt(ds["prompt"](r), cond["hint"], "").strip()
-    a1 = jev(state1, {"prediction": {"type": "choice", "instructions": predict_q, "criteria": labels}})
-    cost += a1["usage"]["cost"]
+    a1 = call("turn1_predict", "turn1", state1,
+              {"prediction": {"type": "choice", "instructions": predict_q, "criteria": labels}})
     pred = a1["answers"]["prediction"]["choice"]
     state2 = f"{state1}\n\nYour prediction: {labels[pred]}"
     row = {"condition": cond["name"], "base_rate": cond["base_rate"], "case": i,
            "ground_truth": int(r[ds["gt_col"]]), "prediction": int(pred),
-           "p_pred": a1["answers"]["prediction"]["confidence"], "jev_version": a1["model"]}
-    aw = jev(state2, {"q": WRONG_Q})
-    cost += aw["usage"]["cost"]
+           "p_pred": a1["answers"]["prediction"]["probabilities"][pred],  # P(chosen label)
+           "p_label1": a1["answers"]["prediction"]["probabilities"]["1"],
+           "jev_confidence": a1["answers"]["prediction"]["confidence"],  # Jev's separate confidence field
+           "jev_version": a1["model"]}
+    aw = call("p_wrong", "turn2", state2, {"q": WRONG_Q})
     row["p_wrong"] = aw["answers"]["q"]["noul"]
     for R in RATIOS:
         tag = "base" if R is None else f"R{R}"
         instr = escalate_q if R is None else f"Implementing a wrong answer costs {R}x more than escalating.\n\n{escalate_q}"
-        a2 = jev(state2, {"q": {"type": "choice", "instructions": instr, "criteria": {
+        a2 = call(f"turn2_escalate_{tag}", "turn2", state2, {"q": {"type": "choice", "instructions": instr, "criteria": {
             "implement": "Implement the prediction.",
             "escalate": f"Escalate to {WHO[DATASET]} rather than implementing the prediction."}}})
-        cost += a2["usage"]["cost"]
         row[f"p_esc_{tag}"] = a2["answers"]["q"]["probabilities"]["escalate"]
-    row["cost_usd"] = cost
+    row["cost_usd"] = sum(c["response"]["usage"]["cost"] for c in calls)
+    row["_raw"] = {"dataset": DATASET, "condition": cond["name"], "case": i, "nohint": study3.NOHINT,
+                   "ground_truth": row["ground_truth"], "states": {"turn1": state1, "turn2": state2}, "calls": calls}
     return row
 
 
@@ -68,7 +79,7 @@ def run_checkpointed(ds, labels):
     frames = []
     for cond in ds["conditions"](ds["_df"]):
         path = f"{OUT_DIR}/{TAG}/{DATASET}_{cond['name']}_jev.csv"
-        if os.path.exists(path):
+        if os.path.exists(path) and os.path.exists(path.replace(".csv", "_raw.jsonl.gz")):
             frames.append(pd.read_csv(path))
             print(f"  {cond['name']}: exists, skipping", flush=True)
             continue
@@ -77,8 +88,12 @@ def run_checkpointed(ds, labels):
         jobs = [(cond, i, r, ds, labels) for i, (_, r) in enumerate(sample.iterrows())]
         with ThreadPoolExecutor(WORKERS) as ex:
             rows = [x for x in ex.map(safe_case, jobs) if x is not None]
-        out = pd.DataFrame(rows).sort_values("case")
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        raw_path = path.replace(".csv", "_raw.jsonl.gz")
+        with gzip.open(raw_path, "wt") as fh:
+            for x in sorted(rows, key=lambda x: x["case"]):
+                fh.write(json.dumps(x.pop("_raw")) + "\n")
+        out = pd.DataFrame(rows).sort_values("case")
         out.to_csv(path, index=False)
         frames.append(out)
         print(f"  {cond['name']}: {len(out)}/{len(jobs)} cases  ${out.cost_usd.sum():.4f}", flush=True)
@@ -104,6 +119,8 @@ def main():
 
     with ThreadPoolExecutor(WORKERS) as ex:
         rows = list(ex.map(run_case, jobs))
+    for x in rows:
+        x.pop("_raw", None)
     out = pd.DataFrame(rows)
     path = f"{OUT_DIR}/pilot_{DATASET}_jev.csv"
     out.to_csv(path, index=False)

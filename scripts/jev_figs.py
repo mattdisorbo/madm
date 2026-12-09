@@ -19,8 +19,8 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 
-JEV_DIR = "results/decision_models/full"
-NOHINT_DIR = "results/decision_models/full_nohint"
+JEV_DIR = "results/decision_models/full_logged"
+NOHINT_DIR = "results/decision_models/full_nohint_logged"
 LLM_DIR = "results/study3"
 OUT = "results/decision_models/figures"
 DATASETS = {"HotelBookings": "orange", "LendingClub": "blue", "WikipediaToxicity": "red", "MovieLens": "purple"}
