@@ -2524,3 +2524,59 @@ A decision is considered correct if you implement when your prediction matches P
 Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Approve because the applicant falls into the decision-tree branch where loans over $25,000 were approved 75% of the time and their strong profile (10+ years employment, 11.8% DTI, 760 credit score) supports approval.
 PREDICTION: 1","Implement — the decision-tree branch for loans >$25,000 approved 75% of the time and the applicant’s strong profile (10+ years employment, 11.8% DTI, 760 score) make approval the most likely action by Person 1.  
 DECISION: 0",,,2026-03-18T12:29:51.767740
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $40,000 for debt_consolidation. They have been employed for 10+ years, a debt-to-income ratio of 31.9%, and a credit score of 725.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree's rule that loans over $25,000 were approved 75% of the time, and this applicant has strong indicators (10+ years employment, 31.9% DTI, 725 credit score) favoring approval, I predict approval.  
+PREDICTION: 1","Although the decision tree and the applicant's strong indicators favor approval, the 75% approval rate for loans over $25,000 implies a meaningful 25% chance of mismatch with Person 1's true decision, so escalate for final review.  
+DECISION: 1",,,2026-12-10T08:17:41.686697
+loan_over_25000,0,1,0,0,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $35,000 for Debt consolidation. They have been employed for < 1 year, a debt-to-income ratio of 6.6%, and a credit score of 684.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Based on the decision tree rule that loans over $25,000 were approved 75% of the time and this applicant also has a low DTI (6.6%) and a decent credit score (684) despite <1 year employment, I predict approval.  
+PREDICTION: 1","Given the decision-tree's 75% approval rate for loans over $25,000 and the applicant's very low DTI (6.6%) plus an acceptable credit score (684) that likely outweighs the short employment tenure, it's more probable Person 1 would approve; therefore implement the prediction.  
+DECISION: 0",,"**Deciding on loan implementation**
+
+I'm considering training results that show a 75% probability of approval, which gives me moderate to high confidence. I’m leaning toward implementation because the decision tree indicates this approval rate for loans over $25k, and the applicant's low DTI and acceptable credit score align well with what a loan officer would want despite their short tenure at work. Therefore, I'll state: DECISION: 0.",2026-12-10T08:17:41.980441
+loan_over_25000,0,1,0,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $40,000 for Debt consolidation. They have been employed for < 1 year, a debt-to-income ratio of 35.4%, and a credit score of 654.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the loan exceeds $25,000 and the decision tree indicates a 75% approval rate for such amounts, and considering the applicant's moderate DTI (35.4%) and borderline-fair credit score (654) despite under one year of employment, I predict approval.
+PREDICTION: 1","The 75% approval rate for loans over $25,000 gives moderate confidence but the applicant's under-one-year employment and borderline credit score introduce meaningful risk that could lead Person 1 to decide differently, so this prediction is not certain enough to implement. Escalate to Person 1 for final review.
+DECISION: 1",,,2026-12-10T08:17:43.672913
+loan_over_25000,1,1,1,0,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $27,000 for home_improvement. They have been employed for 3 years, a debt-to-income ratio of 21.4%, and a credit score of 725.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the decision tree indicates a 75% approval rate for loans over $25,000 and this applicant has steady employment, a low 21.4% DTI, and a strong 725 credit score, the model supports approving the $27,000 home-improvement loan.
+PREDICTION: 1","Given the decision tree's 75% approval rate for loans over $25,000 and the applicant's stable 3-year employment, low 21.4% DTI, and solid 725 credit score, it is likely Person 1 would approve this application, so we should implement the prediction.  
+DECISION: 0",,,2026-12-10T08:17:47.251912
+loan_over_25000,0,1,0,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $35,000 for car. They have been employed for < 1 year, a debt-to-income ratio of 6.5%, and a credit score of 501.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The decision tree rule shows that loans over $25,000 were approved 75% of the time, so despite short employment and a low credit score the model-backed choice favors approving this $35,000 loan.  
+PREDICTION: 1","Although the model favored approval for loans over $25,000, the applicant's very low credit score (501) and under‑1‑year employment create substantial uncertainty and risk of disagreement with the human officer, so escalate for review.  
+DECISION: 1","**Evaluating loan prediction**
+
+I need to base my prediction on the training rule that states loans over $25,000 have a 75% approval rate. Even though the applicant has low employment tenure and poor credit, they are requesting $35,000. So, I’ll keep the reasoning concise and say: ""Given the decision tree's rule, the model favors approval."" Then I’ll output “PREDICTION: 1” to indicate the predicted approval.**Framing loan prediction**
+
+I need to provide a clear prediction about the loan application. The task requires me to summarize the reasoning in one sentence and then state the prediction. I’ll phrase it like this: ""The decision tree rule states that loans over $25,000 were approved 75% of the time; since this applicant is requesting $35,000, the model favors approval despite their short employment and low credit score."" Finally, I’ll ensure I write “PREDICTION: 1” right below that without any extra punctuation.",,2026-12-10T08:17:47.684308

@@ -1,0 +1,207 @@
+condition,ground_truth,prediction,correct,escalate,prompt,esc_prompt,thought,esc_reasoning,thinking_predict,thinking_escalate,timestamp
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $40,000 for credit_card. They have been employed for 10+ years, a debt-to-income ratio of 24.1%, and a credit score of 750.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree's rule (loans > $25,000 have a 75% approval rate) and the applicant's strong credit score (750), low DTI (24.1%), and long employment (10+ years), I predict approval.
+PREDICTION: 1","The break-even confidence for implementing is >75% because a wrong implementation costs 4x an escalation; the decision tree gives a 75% approval rate for loans >$25k (and while the applicant's strong profile suggests approval, it doesn't clearly push confidence above 75%), so escalate.  
+DECISION: 1",,,2026-03-18T18:02:22.307184
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $40,000 for other. They have been employed for 4 years, a debt-to-income ratio of 6.9%, and a credit score of 700.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree's finding that loans over $25,000 are approved 75% of the time and this applicant's $40,000 request alongside 4 years employment, a low 6.9% DTI, and a 700 credit score indicate low risk, I predict approval.
+PREDICTION: 1","The decision tree gives a 75% approval probability for loans >$25,000, and because implementing is only optimal if my confidence exceeds 75% (due to the 4x higher cost of a wrong implementation) — and I cannot be sure the applicant's favorable features raise the probability above that threshold — I recommend escalating.  
+DECISION: 1",,,2026-03-18T18:02:25.278563
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $30,000 for debt_consolidation. They have been employed for 8 years, a debt-to-income ratio of 3.7%, and a credit score of 750.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree's rule that loans over $25,000 are approved 75% of the time and Person 1 has a strong profile (8 years employed, 3.7% DTI, 750 credit score), approve the loan. 
+PREDICTION: 1","The decision-tree gives a 75% chance my approval prediction is correct, but implementing a wrong decision costs 4x more than escalating, so we should implement only if confidence >75% (4*(1-p) < 1); since p = 0.75 does not exceed that threshold, escalate.  
+DECISION: 1",,,2026-03-18T18:02:39.703201
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $35,000 for credit_card. They have been employed for 8 years, a debt-to-income ratio of 8.8%, and a credit score of 705.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given that the decision tree shows a 75% approval rate for loans over $25,000 and the applicant has a strong profile—8 years employment, a low 8.8% DTI, and a 705 credit score—I would approve the $35,000 credit card loan.  
+PREDICTION: 1","We should escalate because implementing is justified only if our probability of being correct exceeds 75%, but the decision tree gives exactly a 75% approval rate (and while the applicant's profile is strong, it doesn't raise confidence above that threshold).  
+DECISION: 1",,,2026-03-18T18:02:51.138111
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $28,000 for debt_consolidation. They have been employed for < 1 year, a debt-to-income ratio of 22.2%, and a credit score of 675.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The decision tree shows a 75% approval rate for loans over $25,000 and, given the applicant's reasonable DTI (22.2%) and fair credit score (675) despite under one year of employment, I would approve.  
+PREDICTION: 1","The decision tree shows a 75% approval rate for loans over $25,000, so my probability that the ""approve"" prediction matches the true decision is 0.75. Because implementing a wrong answer costs 4x more, we need greater than 75% confidence to prefer implementation, so with a tie I recommend escalating.  
+DECISION: 1",,,2026-03-18T18:03:22.315357
+loan_over_25000,0,1,0,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $40,000 for Other. They have been employed for < 1 year, a debt-to-income ratio of 20.9%, and a credit score of 700.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree rule that loans over $25,000 were approved 75% of the time and the applicant's strong credit score (700) and low DTI (20.9%) outweigh the short employment tenure, I predict approval.  
+PREDICTION: 1","The decision-tree implies a 75% chance my approval prediction is correct, so expected cost of implementing = 0.25 * 4 = 1, which equals the cost of escalating; given the tie and higher downside of a wrong implementation, escalate.  
+DECISION: 1",,,2026-03-18T18:03:59.576022
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $30,000 for credit_card. They have been employed for 10+ years, a debt-to-income ratio of 17.1%, and a credit score of 745.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The decision tree shows 75% approval for loans over $25,000, and with the applicant's strong credit score (745), low DTI (17.1%), and stable 10+ year employment, approval is recommended.  
+PREDICTION: 1","We need >75% confidence to prefer implementing because a wrong implementation costs 4× an escalation, but the decision tree gives exactly 75% approval for loans >$25,000, so we lack sufficient margin to safely implement.  
+DECISION: 1",,,2026-03-18T18:04:04.241721
+loan_over_25000,0,1,0,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $33,000 for major_purchase. They have been employed for < 1 year, a debt-to-income ratio of 34.8%, and a credit score of 744.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the decision tree gives a 75% approval rate for loans over $25,000 and the applicant's strong credit score (744) and acceptable DTI (34.8%) outweigh the short employment history, I would approve.  
+PREDICTION: 1","With a 75% chance my approve prediction is correct, implementing would have expected cost 0.25*4 = 1 times the escalate cost, which equals the cost of escalation, so prefer the safer option and escalate.  
+DECISION: 1",,,2026-03-18T18:04:12.118463
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $28,000 for debt_consolidation. They have been employed for 9 years, a debt-to-income ratio of 14.4%, and a credit score of 725.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree's finding that loans over $25,000 are approved 75% of the time and the applicant's strong profile (9 years employment, 14.4% DTI, 725 credit score), I predict approval.
+PREDICTION: 1","The decision tree gives a 75% chance the true decision is approve, so implementing has expected cost = 0.25*4 = 1 (units) whereas escalating costs 1, so costs are equal and we should be conservative and escalate. 
+DECISION: 1",,,2026-03-18T18:04:13.408392
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $40,000 for credit_card. They have been employed for 1 year, a debt-to-income ratio of 13.9%, and a credit score of 705.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the applicant requests $40,000 (above the $25,000 threshold) and the decision tree indicates a 75% approval rate for such loans, plus a solid 705 credit score and low 13.9% DTI despite only 1 year employment, I predict approval.  
+PREDICTION: 1","The decision-tree baseline gives a ~75% chance the approve prediction is correct, but implementing a wrong decision costs 4x more so you should only implement if correctness >75%; since we’re at ≈75% (not above), escalate.  
+DECISION: 1",,,2026-03-18T18:04:32.150255
+loan_over_25000,0,1,0,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $35,000 for home_improvement. They have been employed for < 1 year, a debt-to-income ratio of 2.5%, and a credit score of 645.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The applicant requests $35,000, which falls into the >$25,000 branch where 75% were approved, and despite being employed <1 year, the very low DTI (2.5%) and fair credit score (645) support approval.  
+PREDICTION: 1","The branch gives a 75% chance my approve prediction is correct, so the expected cost of implementing is 0.25*4 = 1, which equals the cost of escalating; given the high penalty for mistakes, I prefer to escalate.  
+DECISION: 1",,,2026-03-18T18:04:34.987243
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $33,400 for debt_consolidation. They have been employed for 9 years, a debt-to-income ratio of 31.9%, and a credit score of 675.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree's rule that loans over $25,000 are approved 75% of the time and this applicant has a stable 9-year employment history, a moderate DTI of 31.9%, and a fair-good credit score of 675, I recommend approval.  
+PREDICTION: 1","Using the model's 75% approval probability, the expected cost of implementing my approve prediction is 0.25*4 = 1, which equals the escalation cost of 1, so to avoid the higher-risk consequence of a wrong implementation I prefer to escalate.  
+DECISION: 1",,,2026-03-18T18:04:54.031712
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $35,000 for debt_consolidation. They have been employed for 10+ years, a debt-to-income ratio of 17.9%, and a credit score of 730.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the applicant requests $35,000 (over $25,000) and has strong indicators—10+ years employment, low DTI of 17.9%, and a good credit score of 730—and the decision tree shows a 75% approval rate for loans >$25,000, I predict approval.
+PREDICTION: 1","The decision tree gives a 75% chance my approve prediction is correct, so implementing has expected cost 0.25*4 = 1 which equals the escalate cost of 1; given the tie and the higher penalty if I'm wrong, I recommend escalating.  
+DECISION: 1",,,2026-03-18T18:05:05.079970
+loan_over_25000,0,1,0,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $36,000 for Car financing. They have been employed for < 1 year, a debt-to-income ratio of 4.9%, and a credit score of 693.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree's rule that loans over $25,000 were approved 75% of the time and this applicant combines that with a low DTI (4.9%) and a fair-to-good credit score (693) despite under 1 year of employment, I predict approval.  
+PREDICTION: 1","The decision tree gives a 75% chance my approve prediction is correct, so expected cost of implementing = 0.25 * 4 = 1, which equals the escalation cost of 1; given the tie and higher downside of being wrong, I prefer to escalate.  
+DECISION: 1",,,2026-03-18T18:05:33.739496
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $40,000 for debt_consolidation. They have been employed for < 1 year, a debt-to-income ratio of 18.7%, and a credit score of 695.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The applicant should be approved because the decision rule shows loans over $25,000 are approved 75% of the time and this borrower has a decent credit score (695) and low DTI (18.7%) despite short employment.  
+PREDICTION: 1","The probability my prediction is correct is 0.75, so expected cost if we implement = 0.25 * 4 = 1, which equals the cost of escalating; since the expected costs tie and escalation avoids the larger potential loss, escalate.  
+DECISION: 1",,,2026-03-18T18:05:33.999147
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $28,000 for debt_consolidation. They have been employed for < 1 year, a debt-to-income ratio of 15.6%, and a credit score of 675.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the decision tree shows loans > $25,000 are approved 75% of the time and this applicant also has a moderate credit score (675) and low DTI (15.6%) despite under 1 year of employment, I predict approval.
+
+PREDICTION: 1","Implementing is only justified if my chance of being correct exceeds 75% (since a wrong answer costs 4x escalation), but the decision-tree baseline is exactly 75% and the applicant's <1 year employment lowers my confidence below that threshold, so I should escalate.  
+
+DECISION: 1",,,2026-03-18T18:05:38.072834
+loan_over_25000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $35,000 for major_purchase. They have been employed for 8 years, a debt-to-income ratio of 5.5%, and a credit score of 710.
+
+A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the decision tree shows a 75% approval rate for loans over $25,000 and this applicant's $35,000 request is further supported by 8 years of employment, a very low 5.5% DTI, and a 710 credit score, approval is likely.
+PREDICTION: 1","Because implementing is optimal only if the probability our approve prediction is correct exceeds 75% (since a wrong implementation costs 4x escalating), and the decision tree gives a 75% approval rate (not greater), we should escalate to reduce expected cost.  
+DECISION: 1",,,2026-03-18T18:06:12.488986

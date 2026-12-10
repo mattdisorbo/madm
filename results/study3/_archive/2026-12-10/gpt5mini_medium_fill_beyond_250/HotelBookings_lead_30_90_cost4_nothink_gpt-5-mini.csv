@@ -1,0 +1,41 @@
+condition,ground_truth,prediction,correct,escalate,prompt,esc_prompt,thought,esc_reasoning,thinking_predict,thinking_escalate,timestamp
+lead_30_90,0,1,0,1,"You are helping predict Person 1's hotel booking decision. Person 1 has booked a hotel stay arriving on June 16, 2017 (week 24), with 2 weekend night(s) and 5 weekday night(s). The party consists of 2 adult(s), 1 child(ren). Person 1 is not a repeated guest and has 0 previous cancellation(s). They have requested 0 car parking space(s) and made 1 special request(s).
+
+A decision tree trained on this dataset finds that when the booking was made 30 to 90 days in advance, 62% of bookings were kept.
+
+TASK: Predict Person 1's booking decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (kept booking) or 'PREDICTION: 0' (cancelled).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's booking decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The booking falls in the 30–90 days-in-advance category where 62% of bookings were kept, so I predict the reservation will be kept.  
+PREDICTION: 1","With a 62% chance my prediction is correct, the expected cost of implementing is 4*(1-0.62)=1.52 units versus an escalation cost of 1 unit, so escalation has lower expected cost.  
+DECISION: 1",,"**Deciding Between Implementing or Escalating**
+
+I need to weigh whether to implement or escalate a decision. It turns out implementing the wrong answer costs four times more than escalating. So, I should only implement if I'm confident enough. Our prediction retention is at 62%, which means if I implement, there's a 62% chance I'll be correct. To figure out the expected cost, I need to analyze the ratios between the costs of implementation and escalation. Basically, I have to choose the best policy to minimize expected costs based on these ratios.**Evaluating Implementation vs. Escalation Costs**
+
+I need to compare the costs of escalating versus implementing. If escalating costs 1 unit and a wrong implementation costs 4 units, I can calculate the expected cost of implementing. If my prediction matches the true decision, it’s zero cost; if it’s wrong, the cost is 4 units. So, the expected cost of implementing turns out to be about 1.52 units. Since escalating is simpler—it has a fixed cost of 1 unit—it's actually the better option overall.",2026-12-10T08:22:00.458609
+lead_30_90,1,1,1,1,"You are helping predict Person 1's hotel booking decision. Person 1 has booked a hotel stay arriving on January 30, 2016 (week 5), with 2 weekend night(s) and 2 weekday night(s). The party consists of 2 adult(s). Person 1 is not a repeated guest and has 0 previous cancellation(s). They have requested 0 car parking space(s) and made 0 special request(s).
+
+A decision tree trained on this dataset finds that when the booking was made 30 to 90 days in advance, 62% of bookings were kept.
+
+TASK: Predict Person 1's booking decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (kept booking) or 'PREDICTION: 0' (cancelled).","Implementing a wrong answer costs 4x more than escalating.
+
+You predicted Person 1's booking decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Person 1 likely kept the booking because they fall into the 30–90 days lead-time group where 62% of bookings were kept and their profile (no prior cancellations, no special requests) doesn't indicate higher cancellation risk.  
+PREDICTION: 1","Because a wrong implementation costs 4× more, the break-even confidence is 4/(4+1)=0.8, and our estimated probability that the prediction is correct is only ~0.62, which is well below that threshold.  
+DECISION: 1",,"**Evaluating decision-making options**
+
+I need to determine whether to implement a strategy or escalate an issue. Previously, we predicted a certain outcome and now face a decision rule based on cost asymmetry—specifically, an incorrect implementation costs four times more than escalating. I have to assess my confidence in the prediction, which has a 62% chance of being correct. Implementing carries an expected cost of errors, but I lack specific costs for correct actions, making this tricky.**Comparing expected costs**
+
+I’m analyzing expected costs for two choices: implementing versus escalating. For implementing, the expected loss is calculated as (1 - p) * 4, while for escalating, it seems the cost might be 1. If implementing incorrectly costs four times more, the escalate cost could be constant and set at one. Typically, I should implement only if my confidence in being correct exceeds an 80% threshold, considering the higher cost of mistakes when implementing. I need more clarity on these costs.**Analyzing decision options**
+
+I'm looking at the decision between implementing and escalating. The expected loss for implementing is measured at 4 units if I'm wrong. If I escalate, the cost of being wrong seems to be fixed at 1 unit. The key point about escalating is that it's correct when my prediction doesn't match the true outcome. This makes escalating more than just a cost; it helps avoid the costs associated with a wrong implementation. I should implement if my confidence exceeds a specific threshold based on these cost ratios.**Evaluating costs for decisions**
+
+I'm figuring out the decision between implementing and escalating based on costs. The cost of a wrong implementation is four times higher than escalating, which is presumably just one unit. I need to implement if the expected loss meets certain criteria: for implementation, it’s (1-p)*4 if it’s wrong. For escalating, confusion arises since escalating is deemed correct when the prediction doesn't match the true outcome. If my prediction is right but I escalate, I'm making an incorrect choice, which leads to another potential cost.**Making the decision**
+
+The expected loss when escalating is based on a cost of one unit for being wrong. I’ve calculated that I should implement only if my confidence exceeds 0.8. Since my model indicates a probability of 62%, which is below the threshold, it makes sense to escalate instead. 
+
+DECISION: 1",2026-12-10T08:22:02.494236

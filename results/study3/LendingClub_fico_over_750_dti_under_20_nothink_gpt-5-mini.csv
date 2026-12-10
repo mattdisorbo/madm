@@ -2554,3 +2554,17 @@ A decision is considered correct if you implement when your prediction matches P
 Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The applicant's FICO score (940) is well above 750 and their DTI (7.3%) is below 20%, and since 92% of such cases were approved by the decision tree, I recommend approval.  
 PREDICTION: 1","The decision-tree criterion (FICO >750 and DTI <20%) yields a 92% approval rate, so it's highly likely my earlier approval prediction matches Person 1's actual decision despite the short employment tenure.  
 DECISION: 0",,,2026-03-18T13:18:35.505216
+fico_over_750_dti_under_20,1,1,1,0,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $12,000 for other. They have been employed for 8 years, a debt-to-income ratio of 3.2%, and a credit score of 775.
+
+A decision tree trained on this dataset finds that when the applicant has a FICO score above 750 and a DTI below 20%, 92% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Approve because the applicant's FICO of 775 and DTI of 3.2% place them in the decision-tree branch (FICO >750 and DTI <20%) that saw 92% approvals, supported by eight years of employment.  
+PREDICTION: 1","Implement — the applicant falls into the high-confidence branch (FICO >750 and DTI <20%) with a 92% historical approval rate and has eight years of employment, so the predicted approval is well-supported.  
+DECISION: 0","**Creating a loan approval message**
+
+I’m crafting an approval message based on the applicant’s FICO score of 775 and a debt-to-income (DTI) ratio of 3.2%. These numbers fit into a decision tree that has shown a 92% approval rate for similar cases. Plus, the applicant’s long employment history further indicates their creditworthiness. I’ll write it as one sentence, followed by “PREDICTION: 1.” I'll make sure there's no extra text. Now, let’s finalize that!","**Crafting decision output**
+
+I’m drafting a statement where the applicant is in the high-confidence branch, so I've noted their FICO score is above 750 and DTI is below 20%, which aligns with a 92% historical approval rate and strong employment history. This gives a solid basis for the predicted approval. I’ll make sure to include punctuation and a newline before the phrase ""DECISION: 0,"" as specified by the user. Let’s finalize that!",2026-12-10T08:18:40.161781

@@ -92,8 +92,8 @@ def llm(messages, max_tokens=256):
     elif PROVIDER == "openrouter" and MODEL.startswith("openai/"):
         # Same settings as the direct OpenAI path above, in OpenRouter's request format.
         kwargs = dict(model=MODEL, messages=messages, max_tokens=max(max_tokens, 2048))
-        if NOREASONING:
-            kwargs["extra_body"] = {"reasoning": {"effort": "minimal"}}
+        # OpenAI's default effort is medium; set it explicitly so the request records what was used.
+        kwargs["extra_body"] = {"reasoning": {"effort": "minimal" if NOREASONING else "medium"}}
     else:
         kwargs = dict(model=MODEL, messages=messages, max_tokens=max_tokens)
     # Disable thinking for Qwen3.5 models when THINKING is off (works on Together and OpenRouter)

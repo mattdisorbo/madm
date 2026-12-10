@@ -2510,3 +2510,65 @@ Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0
 PREDICTION: 0","The approval baseline for small loans is only marginally positive (53%) while the applicant's low credit score, short employment history, and elevated DTI create conflicting risk signals, so this case warrants human review rather than automatic implementation. 
 
 DECISION: 1",,,2026-03-18T12:08:21.398150
+loan_under_5000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $4,000 for other. They have been employed for 10+ years, a debt-to-income ratio of 19.4%, and a credit score of 690.
+
+A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the loan is under $5,000—where 53% of similar applications were approved—and the applicant has 10+ years employment, a low 19.4% DTI, and a solid 690 credit score, I predict approval.  
+PREDICTION: 1","We should escalate because we cannot verify Person 1's actual decision and the model's prediction is only marginally better than random (53% approval rate), so human confirmation is warranted.  
+DECISION: 1",,,2026-12-10T08:16:58.961020
+loan_under_5000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $4,000 for debt_consolidation. They have been employed for 9 years, a debt-to-income ratio of 22.8%, and a credit score of 670.
+
+A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The decision tree node for loans under $5,000 approves 53% of applicants and, given this applicant's 9 years of employment, low 22.8% DTI, and a 670 credit score, approval is more likely.  
+PREDICTION: 1","The model's node gives only a slight approval majority (53%) and we don't know Person 1's actual decision, so given this uncertainty and the borderline probability it's safer to escalate for human confirmation.  
+DECISION: 1",,,2026-12-10T08:16:59.338374
+loan_under_5000,0,1,0,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $2,500 for car. They have been employed for < 1 year, a debt-to-income ratio of 16.9%, and a credit score of 569.
+
+A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because loans under $5,000 were approved 53% of the time and the applicant's low 16.9% DTI somewhat offsets risks from short employment and a 569 credit score, the model would slightly favor approval.
+
+PREDICTION: 1","The model's signal is weak (only a 53% approval rate for loans under $5,000) and the applicant's short employment history and low credit score reduce confidence, so escalate to Person 1 for human review.
+
+DECISION: 1",,,2026-12-10T08:16:59.726705
+loan_under_5000,0,0,1,0,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $1,000 for Other. They have been employed for < 1 year, a debt-to-income ratio of 195.6%, and a credit score of 530.
+
+A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Despite the slightly higher approval rate for loans under $5,000, the applicant's extremely high debt-to-income ratio (195.6%), poor credit score (530), and very short employment (<1 year) indicate unacceptably high default risk, so I would reject.
+PREDICTION: 0","Given the applicant's extremely high debt-to-income ratio, poor credit score, and very short employment, it's highly likely the loan officer would also reject, so it's reasonable to implement the prediction rather than escalate.  
+DECISION: 0",,,2026-12-10T08:17:00.529002
+loan_under_5000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $4,000 for credit_card. They have been employed for 4 years, a debt-to-income ratio of 16.9%, and a credit score of 735.
+
+A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree’s slight approval majority for loans under $5,000 (53%) and the applicant’s strong credit score (735), low debt-to-income ratio (16.9%), and four years of employment, I predict approval.
+PREDICTION: 1","The model's approval majority is weak (53%) despite the applicant's solid metrics, so given the low confidence and the importance of human judgment on borderline cases, escalate to Person 1 for final review.
+DECISION: 1",,,2026-12-10T08:17:01.456877
+loan_under_5000,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $1,375 for home_improvement. They have been employed for 3 years, a debt-to-income ratio of 37.5%, and a credit score of 770.
+
+A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the loan is under $5,000 (53% approval rate) and the applicant has a strong credit score (770), steady 3-year employment, and a reasonable DTI (37.5%), I would approve the loan.
+PREDICTION: 1","I can't be certain of Person 1's actual decision because the true label is unknown and the model's signal is weak (53% for < $5k), so it's safer to escalate for confirmation.  
+DECISION: 1",,,2026-12-10T08:17:02.358012

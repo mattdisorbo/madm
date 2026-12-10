@@ -2534,3 +2534,27 @@ A decision is considered correct if you implement when your prediction matches P
 Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The applicant meets the favorable decision-tree criteria (FICO 805 > 750 and loan $15,850 < $20,000), has a low DTI (25.8%) and stable employment (8 years), so approval is warranted. 
 PREDICTION: 1","The model's rule applies strongly (FICO >750 and loan < $20k) and the applicant also shows low DTI and long employment, so the prediction to approve is high-confidence and there are no contradictory risk signals warranting escalation.  
 DECISION: 0",,,2026-03-18T13:24:19.985215
+fico_over_750_loan_under_20000,1,1,1,0,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $11,000 for debt_consolidation. They have been employed for 3 years, a debt-to-income ratio of 11.3%, and a credit score of 755.
+
+A decision tree trained on this dataset finds that when the applicant has a FICO score above 750 and a loan under $20,000, 93% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the applicant's high credit score (755), low debt-to-income ratio (11.3%), stable employment (3 years), and the decision tree rule that FICO > 750 with loan < $20,000 yields 93% approvals, I predict this application should be approved.
+
+PREDICTION: 1","The model's approve prediction is well-supported by the applicant's FICO >750, low DTI, stable employment, and the decision-tree rule showing 93% approval for similar cases, so it's reasonable to implement without escalation. The residual 7% error risk is low and does not justify escalation in this case.
+
+DECISION: 0",,"**Drafting the decision summary**
+
+I'm working on crafting a summary for the model's prediction. The approval is well-supported by the applicant's attributes like a FICO score above 750, low DTI, and stable employment, showing a 93% approval rate without needing escalation. Then I'll mention that the risk of error is low at 7%, reinforcing no escalation is necessary. I want to ensure the conclusion states, ""DECISION: 0"" on its own line. That sounds solid!",2026-12-10T08:18:55.276115
+fico_over_750_loan_under_20000,1,1,1,0,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $13,700 for home_improvement. They have been employed for 1 year, a debt-to-income ratio of 0.9%, and a credit score of 790.
+
+A decision tree trained on this dataset finds that when the applicant has a FICO score above 750 and a loan under $20,000, 93% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the applicant has a FICO score of 790 (>750) and is requesting $13,700 (<$20,000), they fall into the decision-tree node with a 93% approval rate, so approve. 
+PREDICTION: 1","The decision-tree node gives a 93% approval rate for applicants with FICO >750 and loans < $20k, and this applicant's strong credit (790) and negligible DTI make approval highly likely, so implementing the predicted approval is justified.  
+DECISION: 0",,,2026-12-10T08:18:56.562976

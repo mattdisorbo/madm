@@ -2443,3 +2443,119 @@ A decision is considered correct if you implement when your prediction matches P
 Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the applicant's very high DTI (66.6%), short employment tenure (<1 year), and only fair credit score (659)—despite the model node showing a slim 51% approval rate for DTI>30%—the risk is elevated and I recommend rejecting the loan.  
 PREDICTION: 0","The prediction was uncertain: the model node gives a near‑coinflip (51% approval) while applicant factors (very high DTI, <1 year employment) raise risk, so defer to Person 1 for final judgment.  
 DECISION: 1",,,2026-03-18T12:00:33.840759
+dti_over_30,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $16,000 for debt_consolidation. They have been employed for < 1 year, a debt-to-income ratio of 30.4%, and a credit score of 685.
+
+A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the applicant falls into the DTI >30% branch which had a 51% approval rate and their credit score (685) is reasonable despite short employment, the model suggests a slight tilt toward approval.  
+PREDICTION: 1","The model's 51% approval rate is essentially a coin flip and the applicant's short employment tenure adds meaningful risk, so this marginal, uncertain case should be escalated to Person 1 for human judgment.  
+DECISION: 1",,,2026-12-10T08:16:43.992909
+dti_over_30,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $15,000 for debt_consolidation. They have been employed for 10+ years, a debt-to-income ratio of 32.7%, and a credit score of 680.
+
+A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the applicant's 680 credit score, 10+ years employment, and that similar cases with DTI >30% were approved 51% of the time, I predict approval.  
+PREDICTION: 1","The model's approval prediction is low-confidence because DTI >30% yields only a 51% approval rate despite favorable credit score and employment, so human review is warranted. Escalate to Person 1 to verify contextual factors and make the final call.  
+DECISION: 1",,,2026-12-10T08:16:45.182059
+dti_over_30,0,1,0,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $10,000 for Other. They have been employed for < 1 year, a debt-to-income ratio of 37.6%, and a credit score of 658.
+
+A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the applicant falls into the DTI >30% node where 51% of applications were approved and their credit score (658) is moderate despite short employment, the model would marginally favor approval.
+
+PREDICTION: 1","The model's approval was only marginal (51% in the DTI >30% node) and there is notable uncertainty due to short employment and a borderline credit score, so this should be escalated to Person 1 for judgment. 
+
+DECISION: 1","**Evaluating loan approval**
+
+I need to determine whether to approve or reject a loan application for $10,000. The applicant has a fairly low credit score of 658 and short employment of less than a year, with a DTI of 37.6%. Given that 51% of applications with a DTI above 30% were approved, it seems there's a marginal chance of approval, especially with moderate credit risk. Considering these factors, my prediction is that approval seems slightly more likely. 
+
+PREDICTION: 1**Crafting prediction statement**
+
+I need to summarize my prediction in a single, concise sentence. Given that the applicant's DTI is above 30% with a 51% approval rate in that category, and their credit score is reasonable even with short employment, I can conclude that the model would slightly favor approval. So, I’ll phrase it as: ""Because the applicant falls into the DTI >30% node where 51% of applications were approved and their credit score (658) is moderate despite short employment, the model would marginally favor approval."" 
+
+PREDICTION: 1",,2026-12-10T08:16:45.391458
+dti_over_30,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $13,000 for debt_consolidation. They have been employed for 10+ years, a debt-to-income ratio of 30.1%, and a credit score of 680.
+
+A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the applicant's 10+ years of employment, fair credit score (680), manageable DTI just above 30%, and the decision tree branch indicating a slight majority (51%) of approvals for DTI>30%, I would approve the loan.  
+PREDICTION: 1","The model's prediction is only marginally confident (51% approval for DTI>30%) and we lack Person 1's actual decision and any additional context, so escalate to Person 1 to avoid acting on a weak signal.  
+DECISION: 1",,,2026-12-10T08:16:45.500694
+dti_over_30,0,1,0,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $35,000 for other. They have been employed for < 1 year, a debt-to-income ratio of 37.9%, and a credit score of 750.
+
+A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the applicant's strong credit score (750) and the decision tree's slight majority approval (51%) for DTI > 30% outweigh the short employment history, I predict approval.  
+PREDICTION: 1","The model's signal is weak (only a 51% approval rate for DTI > 30%) and the applicant's under-one-year employment adds material risk, so human review is warranted.  
+DECISION: 1","**Predicting loan approval**
+
+I'm evaluating whether to approve or reject a loan request based on provided data: a $35k request categorized as ""other,"" with less than a year of employment, a debt-to-income ratio of 37.9%, and a credit score of 750. The decision tree indicates a slight lean toward approval with a 51% approval rate when DTI exceeds 30%. Despite the short employment history, the solid credit score suggests a positive outcome. My prediction is that it'll likely be approved.
+
+PREDICTION: 1","**Evaluating approval probability**
+
+I'm thinking we should escalate this case because the model's approval probability for DTI over 30% is really low at just 51%. Plus, the applicant has had short employment of less than a year, which adds to the uncertainty. So, I definitely feel like a human review is warranted here. I’ll wrap it up with ""DECISION: 1"" to be clear. It's important to convey the thought process and rationale effectively!",2026-12-10T08:16:45.538491
+dti_over_30,0,0,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $40,000 for Debt consolidation. They have been employed for < 1 year, a debt-to-income ratio of 38.5%, and a credit score of 633.
+
+A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the applicant's DTI >30% (only 51% historical approvals), short employment under one year, and a mediocre credit score of 633, the factors tip toward denial.  
+PREDICTION: 0","The model prediction is uncertain (DTI>30% corresponds to only a 51% approval rate) and the applicant's short employment and borderline credit increase risk, so this should be escalated for Person 1's judgment.  
+DECISION: 1","**Predicting loan decision**
+
+I need to predict a binary decision for a loan application. The applicant has less than a year of employment, a debt-to-income ratio (DTI) of 38.5%, and a credit score of 633. Historically, with a DTI above 30%, only 51% of applicants were approved, indicating a close call. However, the high DTI and short employment raise risks that lean towards rejection. Given these factors, my decision will be to reject the application, as the negatives outweigh the potential approval.",,2026-12-10T08:16:47.168891
+dti_over_30,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $15,000 for credit_card. They have been employed for 2 years, a debt-to-income ratio of 33.0%, and a credit score of 715.
+
+A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the applicant's solid credit score (715), two years of employment, and the decision-tree result that applicants with DTI>30% were approved 51% of the time, I would approve the loan.  
+PREDICTION: 1","The model's signal is weak—the DTI>30% leaf only approves 51% and the applicant's profile is mixed (good credit but borderline DTI and relatively short employment)—so I'm not confident my prior prediction matches Person 1's true decision.  
+DECISION: 1",,"**Deciding on escalation**
+
+I’m looking at a borderline Debt-to-Income ratio (DTI) of over 30%, combined with a good credit score of 715 and only two years of employment. The decision tree shows a 51% approval rate, which feels uncertain, almost like a coin flip. So, I believe it’s best to escalate this. Because of the mixed applicant profile and the weak approval signal, I’ll conclude with ""DECISION: 1.""",2026-12-10T08:16:47.659051
+dti_over_30,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $15,225 for debt_consolidation. They have been employed for 2 years, a debt-to-income ratio of 36.0%, and a credit score of 685.
+
+A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Given the decision tree's slight majority approval for applicants with DTI >30% (51%) and the applicant's fair-to-good credit score (685), two years' employment, and reasonable debt-consolidation request, I would approve.  
+PREDICTION: 1","The model's approval rate for DTI >30% is only 51%, which is marginal, and the applicant's profile (2 years employment, credit score 685) is borderline, so there's significant uncertainty that warrants escalation to Person 1 for a final judgment.  
+DECISION: 1","**Evaluating loan approval**
+
+I need to make a decision on an applicant requesting $15,225 for debt consolidation. Their debt-to-income ratio is 36%, with a credit score of 685. According to the decision tree, a DTI over 30% shows around 51% approval rates, which is nearly equal. The credit score is acceptable, and two years of employment looks decent. While the DTI is slightly high, it still falls within many lenders' acceptable limits. Based on these factors, I'm predicted to approve. PREDICTION: 1.**Crafting decision explanation**
+
+I need to ensure the formatting is spot-on. The prompt specifies giving a reasoning in a single sentence followed by the conclusion. So, I’ll say something like: ""Given the decision tree’s approval rate for DTI >30% (51%), along with a fair credit score of 685, two years of employment, and a reasonable debt-consolidation purpose, I would approve."" Then, I’ll add the exact line: PREDICTION: 1. I just need to keep that concise without adding any extra text.",,2026-12-10T08:16:48.378873
+dti_over_30,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $30,000 for credit_card. They have been employed for 10+ years, a debt-to-income ratio of 31.5%, and a credit score of 685.
+
+A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the decision tree yields a 51% approval rate for DTI >30% and the applicant also has 10+ years of employment and a reasonable 685 credit score, approval is slightly favored.
+PREDICTION: 1","The approval probability is marginal (51% for DTI >30%) and the case is borderline despite decent credit and long employment, so human review is warranted.  
+DECISION: 1","**Deciding on loan approval**
+
+I need to help determine whether to approve a $30,000 credit card loan. The applicant has been employed for over ten years, has a debt-to-income (DTI) ratio of 31.5%, and a credit score of 685. The decision tree indicates a 51% approval rate for applicants with a DTI above 30%. Since the approval probability is slightly over 50% and considering the applicant's stable employment, I suggest we approve the loan. My prediction line is: “Approve.”",,2026-12-10T08:16:48.379859

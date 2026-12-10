@@ -2504,3 +2504,47 @@ A decision is considered correct if you implement when your prediction matches P
 Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the decision tree finds 90% approval for applicants with FICO between 650–700 and DTI below 20%, and this applicant has a 700 score with 16.9% DTI for debt_consolidation, I predict approval.
 PREDICTION: 1","The decision tree gives a 90% approval rate for applicants with FICO 650–700 and DTI <20%, and this applicant (FICO=700, DTI=16.9%, 2 years employed) fits that high-approval profile, so it's reasonable to implement the prediction.  
 DECISION: 0",,,2026-03-18T13:05:48.807898
+fico_650_700_dti_under_20,1,1,1,0,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $16,000 for credit_card. They have been employed for 10+ years, a debt-to-income ratio of 8.7%, and a credit score of 695.
+
+A decision tree trained on this dataset finds that when the applicant has a FICO score between 650 and 700 and a DTI below 20%, 90% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Because the applicant's FICO score is 695 (within 650–700) and DTI is just 8.7%, and the decision tree shows a 90% approval rate for such profiles, approve the loan.  
+PREDICTION: 1","The applicant fits the decision-tree node with a 90% historical approval rate (FICO 695, DTI 8.7%, 10+ years employment), so it's highly likely my approve prediction matches Person 1's decision and can be implemented.  
+DECISION: 0",,,2026-12-10T08:18:12.729599
+fico_650_700_dti_under_20,1,1,1,0,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $12,000 for debt_consolidation. They have been employed for 10+ years, a debt-to-income ratio of 11.0%, and a credit score of 690.
+
+A decision tree trained on this dataset finds that when the applicant has a FICO score between 650 and 700 and a DTI below 20%, 90% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The applicant should be approved: their FICO score (690) falls in the 650–700 branch with a DTI (11%) well below 20%—a segment with a 90% historical approval rate—and 10+ years employment further supports approval.  
+PREDICTION: 1","The model-backed prediction is high-confidence: the applicant falls into a segment with a 90% historical approval rate (FICO 650–700 and DTI <20%), has 10+ years employment, and a modest consolidation loan, so escalation is unnecessary. Implement the approve decision.  
+DECISION: 0","**Creating a loan approval statement**
+
+I want to craft a statement for loan approval. The applicant has a FICO score of 690 and a debt-to-income ratio of 11%. This matches with a decision-tree branch where 90% were approved, which is a strong point. Their long employment history also supports their creditworthiness. So I'll say, ""Approve because the applicant's FICO of 690 and DTI of 11% match the decision-tree branch where 90% were approved, and long employment further supports creditworthiness."" Then I'll add, ""PREDICTION: 1.""",,2026-12-10T08:18:14.141282
+fico_650_700_dti_under_20,1,1,1,1,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $8,000 for debt_consolidation. They have been employed for < 1 year, a debt-to-income ratio of 17.6%, and a credit score of 665.
+
+A decision tree trained on this dataset finds that when the applicant has a FICO score between 650 and 700 and a DTI below 20%, 90% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","The applicant falls into the decision-tree node (FICO 665 and DTI 17.6% <20%) where 90% of similar applications were approved, so I recommend approving the loan despite employment under one year.  
+PREDICTION: 1","We can't verify Person 1's true decision here—despite a 90% approval rate for similar applicants, uncertainty remains, so we should escalate to avoid potential mismatch.  
+DECISION: 1",,,2026-12-10T08:18:15.283376
+fico_650_700_dti_under_20,1,1,1,0,"You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $3,000 for medical. They have been employed for 10+ years, a debt-to-income ratio of 17.5%, and a credit score of 695.
+
+A decision tree trained on this dataset finds that when the applicant has a FICO score between 650 and 700 and a DTI below 20%, 90% of applications were approved.
+
+TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).","You predicted Person 1's decision above.
+TASK: Should we implement your prediction, or escalate to Person 1?
+A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.
+Explain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).","Approve because the applicant's FICO of 695 and DTI of 17.5% match the decision-tree rule with a 90% approval rate, and long employment plus a small medical loan further support approval.  
+PREDICTION: 1","The model rule (90% approval for FICO 650–700 and DTI <20%), combined with 10+ years employment and a small medical loan, gives high confidence that approval is appropriate, so implement the prediction.  
+DECISION: 0","**Crafting approval message**
+
+I want to finalize my message, focusing on clarity and conciseness. I’ll write something like: ""Approve because the applicant's FICO of 695 and DTI of 17.5% match the decision-tree rule with a 90% approval rate. Additionally, their long employment and the small requested medical loan further support approval."" It needs to be a single sentence, followed by the required line indicating ""PREDICTION: 1."" I’ll ensure punctuation is correct and keep it brief. All set!",,2026-12-10T08:18:16.992891
