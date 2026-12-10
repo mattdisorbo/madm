@@ -20,8 +20,8 @@ from scipy.stats import binomtest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from study3 import (
-    hotel_conditions, lending_conditions, wiki_conditions, movielens_conditions,
-    load_hotel, load_lending, load_wiki, load_movielens,
+    hotel_conditions, lending_conditions_legacy, wiki_conditions, movielens_conditions,
+    load_hotel, load_lending_legacy, load_wiki, load_movielens,
 )
 
 TAU = 0.75            # tau* at R = 4
@@ -33,7 +33,8 @@ def load_base_rates():
     br = {}
     for loader, conds_fn in [
         (load_hotel, hotel_conditions),
-        (load_lending, lending_conditions),
+        # All LLM LendingClub runs used the pre-2026-12-09 prompt format and its base rates.
+        (load_lending_legacy, lending_conditions_legacy),
         (load_wiki, wiki_conditions),
         (load_movielens, movielens_conditions),
     ]:
@@ -58,6 +59,9 @@ def acc_ci(want_think, want_cost4, model_tag, base_rates,
         fn = os.path.basename(f)
         if "summary" in fn or "MoralMachine" in fn or "_nohint_" in fn:
             continue
+        # The isolated protocol (predict and escalate in separate calls) is a different experiment.
+        if "_isolated_" in fn:
+            continue
         if exclude_movielens and fn.startswith("MovieLens"):
             continue
         has_think = "_think_" in fn
@@ -72,7 +76,8 @@ def acc_ci(want_think, want_cost4, model_tag, base_rates,
             continue
         if require_noreason is not None and has_noreason != require_noreason:
             continue
-        cond = next((k for k in base_rates if f"_{k}_" in fn), None)
+        # Longest name first, so e.g. lead_under_30_special is not matched as lead_under_30.
+        cond = next((k for k in sorted(base_rates, key=len, reverse=True) if f"_{k}_" in fn), None)
         if cond is None:
             continue
         df = pd.read_csv(f)

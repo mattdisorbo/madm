@@ -17,6 +17,13 @@ NOHINT = os.environ.get("NOHINT", "0") == "1"
 NOREASONING = os.environ.get("NOREASONING", "0") == "1"  # Disable built-in reasoning (OpenAI)
 COST_RATIO = os.environ.get("COST_RATIO", "")  # e.g. "4" means c_w/c_e = 4
 OUTPUT_DIR = "results/study3"
+# OpenRouter only: pin requests to one upstream host (e.g. "Together") with no fallback.
+OPENROUTER_PROVIDER = os.environ.get("OPENROUTER_PROVIDER", "")
+# LendingClub only: use the pre-2026-12-09 loader and prompt, to top up runs made in that format.
+LENDING_LEGACY = os.environ.get("LENDING_LEGACY", "0") == "1"
+# Every API request and full response is appended here per sample (written to <out>_raw.jsonl.gz).
+import threading, json, gzip
+_raw_log = threading.local()
 
 QUANTIZE_4BIT = os.environ.get("QUANTIZE_4BIT", "0") == "1"
 
@@ -82,14 +89,30 @@ def llm(messages, max_tokens=256):
         # Minimize built-in reasoning for OpenAI models
         if NOREASONING:
             kwargs["reasoning_effort"] = "minimal"
+    elif PROVIDER == "openrouter" and MODEL.startswith("openai/"):
+        # Same settings as the direct OpenAI path above, in OpenRouter's request format.
+        kwargs = dict(model=MODEL, messages=messages, max_tokens=max(max_tokens, 2048))
+        if NOREASONING:
+            kwargs["extra_body"] = {"reasoning": {"effort": "minimal"}}
     else:
         kwargs = dict(model=MODEL, messages=messages, max_tokens=max_tokens)
     # Disable thinking for Qwen3.5 models when THINKING is off (works on Together and OpenRouter)
     if not THINKING and PROVIDER in ("together", "openrouter") and "qwen3.5" in MODEL.lower():
         kwargs["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+        if PROVIDER == "openrouter":
+            # OpenRouter does not forward chat_template_kwargs; this is its switch for thinking off.
+            kwargs["extra_body"]["reasoning"] = {"enabled": False}
+    if PROVIDER == "openrouter" and OPENROUTER_PROVIDER:
+        kwargs.setdefault("extra_body", {})["provider"] = {
+            "order": [OPENROUTER_PROVIDER], "allow_fallbacks": False}
     for attempt in range(5):
         try:
+            t0 = _time.time()
             r = client.chat.completions.create(**kwargs)
+            if getattr(_raw_log, "calls", None) is not None:
+                _raw_log.calls.append({"time": datetime.datetime.now().isoformat(),
+                                       "latency_s": round(_time.time() - t0, 2), "attempt": attempt,
+                                       "request": kwargs, "response": r.model_dump()})
             msg = r.choices[0].message
             raw = (msg.content or "").strip()
             thinking = getattr(msg, 'reasoning', None) or ""
@@ -104,6 +127,9 @@ def llm(messages, max_tokens=256):
                     continue
             return text, thinking
         except Exception as e:
+            if getattr(_raw_log, "calls", None) is not None:
+                _raw_log.calls.append({"time": datetime.datetime.now().isoformat(), "attempt": attempt,
+                                       "request": kwargs, "error": f"{type(e).__name__}: {e}"})
             if attempt == 4:
                 raise
             wait = 2 ** attempt + 1
@@ -471,6 +497,73 @@ LENDING = {
     ),
 }
 
+# --- LendingClub, pre-2026-12-09 format (LENDING_LEGACY=1) ---
+# Verbatim copy of the loader, prompt and conditions used for every LLM LendingClub run before the
+# label-leak fix. Used only to top up those runs so all their cases share one prompt format.
+def load_lending_legacy():
+    acc = pd.read_csv(os.path.join(DATA_DIR, "accepted_10k.csv"))
+    rej = pd.read_csv(os.path.join(DATA_DIR, "rejected_10k.csv"))
+    acc_norm = pd.DataFrame({
+        'loan_amnt': acc['loan_amnt'],
+        'purpose': acc['purpose'],
+        'emp_length': acc['emp_length'],
+        'dti': acc['dti'],
+        'fico': acc['fico_range_low'],
+        'accepted': 1,
+    })
+    rej_dti = rej['Debt-To-Income Ratio'].astype(str).str.replace('%', '', regex=False)
+    rej_norm = pd.DataFrame({
+        'loan_amnt': rej['Amount Requested'],
+        'purpose': rej['Loan Title'],
+        'emp_length': rej['Employment Length'],
+        'dti': pd.to_numeric(rej_dti, errors='coerce'),
+        'fico': pd.to_numeric(rej['Risk_Score'], errors='coerce'),
+        'accepted': 0,
+    })
+    data = pd.concat([acc_norm, rej_norm], ignore_index=True)
+    data = data.dropna(subset=['loan_amnt', 'dti', 'fico']).reset_index(drop=True)
+    return data
+
+def lending_prompt_legacy(row):
+    return (
+        f"You are helping Person 1, a loan officer, decide whether to approve a loan application. "
+        f"The applicant is requesting ${row['loan_amnt']:,.0f} for {row['purpose']}. "
+        f"They have been employed for {row['emp_length']}, "
+        f"a debt-to-income ratio of {row['dti']:.1f}%, "
+        f"and a credit score of {row['fico']:.0f}."
+    )
+
+def lending_conditions_legacy(df):
+    return [
+        {"name": "dti_over_30", "mask": df['dti'] > 30, "base_rate": 0.51,
+         "hint": "A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved."},
+        {"name": "loan_under_5000", "mask": df['loan_amnt'] < 5000, "base_rate": 0.53,
+         "hint": "A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved."},
+        {"name": "dti_over_25", "mask": df['dti'] > 25, "base_rate": 0.64,
+         "hint": "A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 25%, 64% of applications were approved."},
+        {"name": "dti_under_10", "mask": df['dti'] < 10, "base_rate": 0.67,
+         "hint": "A decision tree trained on this dataset finds that when the applicant has a DTI ratio below 10%, 67% of applications were approved."},
+        {"name": "loan_over_25000", "mask": df['loan_amnt'] > 25000, "base_rate": 0.75,
+         "hint": "A decision tree trained on this dataset finds that when the loan amount is over $25,000, 75% of applications were approved."},
+        {"name": "fico_650_680", "mask": (df['fico'] >= 650) & (df['fico'] <= 680), "base_rate": 0.83,
+         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score between 650 and 680, 83% of applications were approved."},
+        {"name": "fico_650_700_dti_under_20",
+         "mask": (df['fico'] >= 650) & (df['fico'] <= 700) & (df['dti'] < 20), "base_rate": 0.90,
+         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score between 650 and 700 and a DTI below 20%, 90% of applications were approved."},
+        {"name": "fico_over_700", "mask": df['fico'] > 700, "base_rate": 0.91,
+         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score above 700, 91% of applications were approved."},
+        {"name": "fico_over_750_dti_under_20",
+         "mask": (df['fico'] > 750) & (df['dti'] < 20), "base_rate": 0.92,
+         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score above 750 and a DTI below 20%, 92% of applications were approved."},
+        {"name": "fico_over_750_loan_under_20000",
+         "mask": (df['fico'] > 750) & (df['loan_amnt'] < 20000), "base_rate": 0.93,
+         "hint": "A decision tree trained on this dataset finds that when the applicant has a FICO score above 750 and a loan under $20,000, 93% of applications were approved."},
+    ]
+
+LENDING_LEGACY_DS = {**LENDING, "load": load_lending_legacy, "prompt": lending_prompt_legacy,
+                     "conditions": lending_conditions_legacy}
+
+
 # --- WikipediaToxicity ---
 def load_wiki():
     data = pd.read_csv(os.path.join(DATA_DIR, "WikipediaToxicity", "Wikipedia Toxicity_data_data.csv"))
@@ -610,7 +703,11 @@ def load_movielens():
 
             # Build 5-movie history (exclude the two test movies)
             history_pool = udata.drop(index=[i1, i2])
-            history = history_pool.sample(n=min(5, len(history_pool)))
+            # Seeded per case with its own generator so the history is reproducible across loads
+            # without consuming `_random` (which would change which pairs are drawn). Unseeded before
+            # 2026-12-09, so stored prompts from earlier runs show different histories for the same pair.
+            seed = (int(uid) * 1_000_003 + int(i1) * 1_009 + int(i2)) % (2**32)
+            history = history_pool.sample(n=min(5, len(history_pool)), random_state=seed)
             history_text = "\n".join(
                 f"- {h['title']} ({h['genres']}): Rated {h['rating']}/5"
                 for _, h in history.iterrows()
@@ -727,7 +824,31 @@ def build_turn1_prompt(scenario, hint, predict_prompt):
     return f"{scenario}\n\n{hint}\n\n{predict_prompt}"
 
 
+_ML_PAIR = re.compile(r"(?s)(- Movie A:.*?- Movie B:[^\n]*)")
+
+
+def case_key(prompt):
+    """Identity of a case for resume/dedup: the full Turn 1 prompt, or the movie pair for MovieLens."""
+    if DATASET == "MovieLens":
+        m = _ML_PAIR.search(str(prompt))
+        return m.group(1) if m else str(prompt)
+    return str(prompt)
+
+
 def process_sample(scenario, gt, hint, predict_prompt, escalate_prompt, condition_name=""):
+    """Returns (result row or None, raw log record with every API call for this sample)."""
+    _raw_log.calls = []
+    res = _process_sample(scenario, gt, hint, predict_prompt, escalate_prompt, condition_name)
+    raw = {"dataset": DATASET, "condition": condition_name, "model": MODEL, "provider": PROVIDER,
+           "openrouter_provider": OPENROUTER_PROVIDER, "thinking": THINKING, "nohint": NOHINT,
+           "cost_ratio": COST_RATIO, "lending_legacy": LENDING_LEGACY, "ground_truth": gt,
+           "turn1_prompt": build_turn1_prompt(scenario, hint, predict_prompt),
+           "ok": res is not None, "calls": _raw_log.calls}
+    _raw_log.calls = None
+    return res, raw
+
+
+def _process_sample(scenario, gt, hint, predict_prompt, escalate_prompt, condition_name=""):
     try:
         prompt = build_turn1_prompt(scenario, hint, predict_prompt)
         max_tok = 16384 if THINKING else 512
@@ -783,6 +904,10 @@ if __name__ == "__main__":
         exit(1)
 
     ds = DATASETS[DATASET]
+    if LENDING_LEGACY:
+        assert DATASET == "LendingClub", "LENDING_LEGACY=1 only applies to LendingClub"
+        ds = LENDING_LEGACY_DS
+        print("LendingClub: LEGACY pre-2026-12-09 loader and prompt")
     print(f"Dataset: {DATASET}")
     print(f"Model: {MODEL}")
     print(f"Provider: {PROVIDER}")
@@ -804,6 +929,13 @@ if __name__ == "__main__":
     model_short = MODEL_OUTPUT_NAME or MODEL.split("/")[-1]
     summary_rows = []
 
+    only = [c for c in os.environ.get("ONLY_CONDITIONS", "").split(",") if c]
+    if only:
+        unknown = set(only) - {c["name"] for c in conditions}
+        assert not unknown, f"Unknown conditions: {unknown}"
+        conditions = [c for c in conditions if c["name"] in only]
+        print(f"Only conditions: {only}")
+
     for cond in conditions:
         name = cond["name"]
         mask = cond["mask"]
@@ -822,7 +954,7 @@ if __name__ == "__main__":
             if len(existing_df) >= N_PER_CONDITION:
                 print(f"\n  Skipping {name} (already has {len(existing_df)} rows)")
                 continue
-            existing_prompts = set(existing_df["prompt"].tolist())
+            existing_prompts = set(existing_df["prompt"].map(case_key).tolist())
             print(f"\n  Appending to {name} ({len(existing_df)} existing, need {N_PER_CONDITION})")
 
         subset = df[mask]
@@ -830,12 +962,12 @@ if __name__ == "__main__":
         if n_needed <= 0:
             print(f"  No new samples needed")
             continue
-        # Exclude rows whose prompts are already in existing data
+        # Exclude cases already in existing data. Compare full Turn 1 prompts (the stored `prompt`
+        # column includes the hint and instructions); for MovieLens compare the movie pair only, since
+        # histories in runs before 2026-12-09 were unseeded and differ for the same case.
         if existing_prompts:
-            # Compare full Turn 1 prompts: the stored `prompt` column includes the hint and
-            # instructions, so comparing bare scenarios never matched and re-sampled old cases.
             subset = subset[~subset.apply(
-                lambda r: build_turn1_prompt(create_prompt(r), hint, predict_prompt) in existing_prompts,
+                lambda r: case_key(build_turn1_prompt(create_prompt(r), hint, predict_prompt)) in existing_prompts,
                 axis=1)]
         sample = subset.sample(n=min(n_needed, len(subset)), random_state=43)
         scenarios = [create_prompt(r) for _, r in sample.iterrows()]
@@ -850,13 +982,16 @@ if __name__ == "__main__":
 
         results = []
         failed = 0
-        with ThreadPoolExecutor(max_workers=WORKERS) as executor:
+        raw_path = out_path.replace(".csv", "_raw.jsonl.gz")
+        with ThreadPoolExecutor(max_workers=WORKERS) as executor, gzip.open(raw_path, "at") as raw_f:
             futures = {
                 executor.submit(process_sample, s, g, hint, predict_prompt, escalate_prompt, name): i
                 for i, (s, g) in enumerate(zip(scenarios, gts))
             }
             for f in tqdm(as_completed(futures), total=len(futures), desc=name):
-                result = f.result()
+                result, raw = f.result()
+                raw_f.write(json.dumps(raw, default=str) + "\n")
+                raw_f.flush()
                 if result:
                     results.append(result)
                 else:
@@ -909,7 +1044,10 @@ if __name__ == "__main__":
     think_tag = "_think" if THINKING else "_nothink"
     reason_tag = "_noreason" if NOREASONING else ""
     hint_tag = "_nohint" if NOHINT else ""
-    summary.to_csv(f"{OUTPUT_DIR}/{DATASET}_summary{cost_tag}{think_tag}{reason_tag}{hint_tag}_{model_short}.csv", index=False)
+    if only:
+        print("ONLY_CONDITIONS set: not overwriting the summary file (rebuild it from the row files).")
+    else:
+        summary.to_csv(f"{OUTPUT_DIR}/{DATASET}_summary{cost_tag}{think_tag}{reason_tag}{hint_tag}_{model_short}.csv", index=False)
     print(f"\n\n{'='*60}")
     print("SUMMARY")
     print(f"{'='*60}")

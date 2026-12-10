@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use('Agg')
 
 DATA_DIR = '/Users/mdisorbo/madm_colm/results/study3'
-OUT_PATH = 'paper/colm/figures/esc_vs_acc_nothink_5models.png'
+OUT_PATH = 'paper/ds/figures/esc_vs_acc_nothink_5models.png'
 
 MODELS = [
     ('Qwen3.5-4B', 'Qwen3.5-4B'),
@@ -31,6 +31,23 @@ DATASETS = {
 # Auto-detect available datasets per model (excluding MoralMachine for main figures)
 ALL_DATASETS = ['HotelBookings', 'LendingClub', 'WikipediaToxicity', 'MovieLens']
 
+# GPT-5-mini: the paper's baseline is minimal reasoning (files tagged _noreason), evaluated on the
+# three datasets it was run on at that setting; MovieLens was excluded (content filter), as in Table 1.
+VARIANT = {'gpt-5-mini': 'nothink_noreason'}
+DATASETS_FOR = {'gpt-5-mini': ['HotelBookings', 'LendingClub', 'WikipediaToxicity']}
+
+
+def datasets_for(tag):
+    return DATASETS_FOR.get(tag, ALL_DATASETS)
+
+
+def hint_file(ds, tag):
+    return f'{DATA_DIR}/{ds}_summary_{VARIANT.get(tag, "nothink")}_{tag}.csv'
+
+
+def nohint_file(ds, tag):
+    return f'{DATA_DIR}/{ds}_summary_{VARIANT.get(tag, "nothink")}_nohint_{tag}.csv'
+
 fig, axes = plt.subplots(2, 4, figsize=(17, 8))
 axes_flat = axes.flatten()
 
@@ -41,8 +58,8 @@ all_acc, all_esc = [], []
 model_data = {}
 for short_name, tag in MODELS:
     frames = []
-    for ds in ALL_DATASETS:
-        fpath = os.path.join(DATA_DIR, f'{ds}_summary_nothink_{tag}.csv')
+    for ds in datasets_for(tag):
+        fpath = hint_file(ds, tag)
         if os.path.exists(fpath):
             try:
                 df = pd.read_csv(fpath)

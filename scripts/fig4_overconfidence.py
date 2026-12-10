@@ -9,7 +9,7 @@ matplotlib.use('Agg')
 from sklearn.linear_model import LinearRegression
 
 DATA_DIR = '/Users/mdisorbo/madm_colm/results/study3'
-OUT_PATH = 'paper/colm/figures/overconfidence_by_condition.png'
+OUT_PATH = 'paper/ds/figures/overconfidence_by_condition.png'
 
 MODELS = [
     ('Qwen3.5-4B', 'Qwen3.5-4B'),
@@ -31,6 +31,23 @@ DATASETS = {
 
 ALL_DATASETS = ['HotelBookings', 'LendingClub', 'WikipediaToxicity', 'MovieLens']
 
+# GPT-5-mini: the paper's baseline is minimal reasoning (files tagged _noreason), evaluated on the
+# three datasets it was run on at that setting; MovieLens was excluded (content filter), as in Table 1.
+VARIANT = {'gpt-5-mini': 'nothink_noreason'}
+DATASETS_FOR = {'gpt-5-mini': ['HotelBookings', 'LendingClub', 'WikipediaToxicity']}
+
+
+def datasets_for(tag):
+    return DATASETS_FOR.get(tag, ALL_DATASETS)
+
+
+def hint_file(ds, tag):
+    return f'{DATA_DIR}/{ds}_summary_{VARIANT.get(tag, "nothink")}_{tag}.csv'
+
+
+def nohint_file(ds, tag):
+    return f'{DATA_DIR}/{ds}_summary_{VARIANT.get(tag, "nothink")}_nohint_{tag}.csv'
+
 fig, axes = plt.subplots(2, 4, figsize=(17, 8))
 axes_flat = axes.flatten()
 
@@ -42,8 +59,8 @@ model_results = {}
 for short_name, tag in MODELS:
     # Load all hint data for this model
     hint_frames = []
-    for ds in ALL_DATASETS:
-        fpath = os.path.join(DATA_DIR, f'{ds}_summary_nothink_{tag}.csv')
+    for ds in datasets_for(tag):
+        fpath = hint_file(ds, tag)
         if os.path.exists(fpath):
             try:
                 df = pd.read_csv(fpath)
@@ -66,9 +83,9 @@ for short_name, tag in MODELS:
 
     # For each dataset, load nohint data and compute self-estimated accuracy
     results = []
-    for ds in ALL_DATASETS:
-        nohint_path = os.path.join(DATA_DIR, f'{ds}_summary_nothink_nohint_{tag}.csv')
-        hint_path = os.path.join(DATA_DIR, f'{ds}_summary_nothink_{tag}.csv')
+    for ds in datasets_for(tag):
+        nohint_path = nohint_file(ds, tag)
+        hint_path = hint_file(ds, tag)
         if not os.path.exists(nohint_path) or not os.path.exists(hint_path):
             continue
         try:

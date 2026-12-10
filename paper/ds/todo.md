@@ -106,3 +106,12 @@ We should author a structured reasoning document (`paper/ds/artifacts/level2_rea
   - Ensure all training scripts, evaluation harnesses, and dataset preparation code run cleanly with `uv`.
   - Package LoRA adapters and evaluation logs for public archival.
   - Verify that no API keys or confidential credentials exist in the codebase.
+
+---
+
+## Open data issue (noted 2026-12-09)
+
+- [ ] **GPT-5-mini medium-reasoning rows of Table 1 rest on incomplete data**
+  - "+ reasoning" keeps 6,881 of 7,500 cases and "+ reasoning + cost framing" (91.4%) keeps 3,377 of 7,500. The missing answers were silently dropped by `study3.py` when they could not be used; no logs from those March runs survive.
+  - The cause is not the 2,048-token cap: rerunning 20 cases of the worst condition at the original settings in December lost none, and no call exceeded about 1,000 tokens. API errors during the original run are the likely cause.
+  - Fix if needed: fill the missing cases through OpenRouter pinned to OpenAI with reasoning effort set to medium explicitly (about 4,700 cases, about $10). Details in `results/study3/_archive/2026-12-09/README.md`.

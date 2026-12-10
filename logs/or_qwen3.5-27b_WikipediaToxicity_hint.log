@@ -1,0 +1,741 @@
+Dataset: WikipediaToxicity
+Model: qwen/qwen3.5-27b
+Provider: openrouter
+Thinking: OFF
+Hint: ON
+Cost ratio: none (baseline)
+N per condition: 250
+Workers: 10
+Loading WikipediaToxicity data...
+
+============================================================
+  contains_troll (base_rate=52%, n=250 new samples)
+============================================================
+contains_troll:   0%|          | 0/250 [00:00<?, ?it/s]  [FAIL] parse_prediction returned None. Output:  a direct insult using a homophobic slur.
+    *   Despite the statistic about the word 'troll' alone, the presence of "fag" overwhelmingly signals toxicity.
+    *   However, I need to consider the ins
+contains_troll:   0%|          | 1/250 [00:07<32:59,  7.95s/it]  [FAIL] parse_prediction returned None. Output: s: "troll", "Fuck off", "moron". These are toxic words, but they appear within a quotation marks context (` ``...`` `) attributed to another user ("said to me").
+
+3.  **Evaluate Toxicity:**
+    *   St
+contains_troll:   1%|          | 2/250 [00:08<14:15,  3.45s/it]  [FAIL] parse_prediction returned None. Output: ate decision*.
+    *   The provided statistic (from a decision tree trained on the dataset) suggests that in similar cases (containing 'troll'), the majority label (52%) was non-toxic.
+    *   However
+contains_troll:   1%|          | 3/250 [00:13<17:22,  4.22s/it]  [FAIL] parse_prediction returned None. Output:   *   Condition: Comment contains the word 'troll'.
+    *   Statistic: 52% were classified as *non-toxic*.
+    *   Implication: If 52% are non-toxic, then 48% are toxic. This is a very close split (sl
+contains_troll:   2%|▏         | 4/250 [00:13<11:26,  2.79s/it]  [FAIL] parse_prediction returned None. Output: and troll") but is doing so in a meta-discussion about conduct. It mentions the word "troll" in the context of accusing others of calling someone a troll.
+    *   Overall Tone: It's a Wikipedia talk p
+contains_troll:   2%|▏         | 5/250 [00:19<15:18,  3.75s/it]  [FAIL] parse_prediction returned None. Output:  is often part of community moderation discourse rather than direct harassment, though it can be borderline.
+    *   The prompt provides a specific statistical clue: "when a comment contains the word 
+contains_troll:   2%|▏         | 6/250 [00:29<23:50,  5.86s/it]  [FAIL] parse_prediction returned None. Output: elf-identifying. However, the specific instruction says "A decision tree trained on this dataset finds that when a comment contains the word 'troll', 52% were classified as non-toxic." This implies th
+contains_troll:   3%|▎         | 7/250 [00:36<25:31,  6.30s/it]contains_troll:   3%|▎         | 8/250 [00:56<43:14, 10.72s/it]contains_troll:   4%|▎         | 9/250 [00:57<30:47,  7.67s/it]contains_troll:   4%|▍         | 10/250 [01:07<33:36,  8.40s/it]  [FAIL] parse_escalation returned None. Output: "drag you down").
+    *   Standard toxicity guidelines (like Jigsaw/Google Perspective or Wikipedia's specific policies) almost universally classify this as toxic due to the severity of the language a
+contains_troll:   4%|▍         | 11/250 [01:08<23:52,  5.99s/it]  [FAIL] parse_prediction returned None. Output: rolls? They're in Full Attack mode. \n \n \n \n "
+    *   Tone: The user is asking for help defending against trolls. They are reporting harassment, not engaging in it.
+    *   Keywords: "Troll", "Att
+contains_troll:   5%|▍         | 12/250 [01:20<31:27,  7.93s/it]  [FAIL] parse_escalation returned None. Output: ined on this dataset finds that when a comment contains the word 'troll', 52% were classified as non-toxic."
+    *   Interpretation: 52% non-toxic means 48% toxic. This is a very weak signal. It's bar
+contains_troll:   5%|▌         | 13/250 [01:22<24:04,  6.10s/it]contains_troll:   6%|▌         | 14/250 [01:34<30:23,  7.73s/it]  [FAIL] parse_prediction returned None. Output: ffline".
+    *   **Crowd-worker Tendency:** Crowd-workers often label comments that attack the *person* (ad hominem) or accuse others of bad faith (troll, politics) as toxic, even if they are discussi
+contains_troll:   6%|▌         | 15/250 [01:39<28:01,  7.15s/it]contains_troll:   6%|▋         | 16/250 [01:43<23:10,  5.94s/it]contains_troll:   7%|▋         | 17/250 [01:50<24:43,  6.37s/it]  [FAIL] parse_prediction returned None. Output: rly severe harassment and a threat of violence.
+    *   In toxicity datasets (like Jigsaw, Wikipedia Talk, etc.), threats of violence are almost universally labeled as toxic.
+
+4.  **Consider the Decis
+contains_troll:   7%|▋         | 18/250 [01:51<18:48,  4.86s/it]contains_troll:   8%|▊         | 19/250 [01:57<19:36,  5.09s/it]  [FAIL] parse_prediction returned None. Output: lur + Personal Insult)
+    *   "Just do the fucking math, or forever be his loyal subject, whose only true freedom is to lick his (jack) boots for the iron in the dirt." (Profanity + Insulting imagery
+contains_troll:   8%|▊         | 20/250 [02:07<25:08,  6.56s/it]contains_troll:   8%|▊         | 21/250 [02:24<36:39,  9.60s/it]  [FAIL] parse_escalation returned None. Output:  is considered correct if you implement when your prediction matches the crowd-workers' true aggregate decision, or escalate when your prediction does not."
+        *   This is a standard evaluation m
+contains_troll:   9%|▉         | 22/250 [02:25<27:19,  7.19s/it]  [FAIL] parse_prediction returned None. Output: t's very close to a coin flip based solely on that feature.
+    *   However, the task asks me to predict the *crowd-workers' aggregate decision*, not just rely on the decision tree's specific node sta
+contains_troll:   9%|▉         | 23/250 [02:39<34:39,  9.16s/it]  [FAIL] parse_escalation returned None. Output: d denying being a troll.
+    *   My previous prediction was 1 (not toxic).
+    *   Is this a high-confidence prediction? The statistic (52%) suggests ambiguity. However, the content is clearly defensi
+contains_troll:  10%|▉         | 24/250 [02:41<26:29,  7.03s/it]contains_troll:  10%|█         | 25/250 [02:46<24:34,  6.55s/it]contains_troll:  10%|█         | 26/250 [02:50<21:33,  5.78s/it]  [FAIL] parse_prediction returned None. Output: as/Info:** The prompt provides a specific statistic: "when a comment contains the word 'troll', 52% were classified as non-toxic." This suggests that the presence of the word 'troll' does not automati
+contains_troll:  11%|█         | 27/250 [02:52<16:37,  4.47s/it]  [FAIL] parse_prediction returned None. Output: eech, harassment, severe insults, threats, etc. In the context of Wikipedia talk pages, heated arguments are common, but direct personal attacks are often flagged.
+    *   The Decision Tree Hint: The 
+contains_troll:  11%|█         | 28/250 [03:00<21:12,  5.73s/it]  [FAIL] parse_escalation returned None. Output: 52%) for non-toxic when 'troll' appears, the content itself is quite borderline or potentially toxic depending on the specific guidelines (e.g., is calling someone a stalker toxic?).
+    *   Confidenc
+contains_troll:  12%|█▏        | 29/250 [03:01<15:08,  4.11s/it]contains_troll:  12%|█▏        | 30/250 [03:05<15:09,  4.14s/it]contains_troll:  12%|█▏        | 31/250 [03:08<13:47,  3.78s/it]contains_troll:  13%|█▎        | 32/250 [03:20<22:34,  6.21s/it]  [FAIL] parse_escalation returned None. Output:  generation task), I must base this on the *quality* of my reasoning. However, the prompt asks me to decide based on the likelihood of correctness.
+    *   Wait, looking closely at the prompt structur
+contains_troll:  13%|█▎        | 33/250 [03:47<44:44, 12.37s/it]  [FAIL] parse_escalation returned None. Output: on-toxic) is weak.
+    *   More importantly, as an AI, I cannot know the *true* crowd-worker decision. The prompt asks me to decide whether to *implement* or *escalate* based on the logic: "A decision
+contains_troll:  14%|█▎        | 34/250 [03:48<33:03,  9.18s/it]contains_troll:  14%|█▍        | 35/250 [04:00<35:30,  9.91s/it]  [FAIL] parse_escalation returned None. Output: *: "A decision is considered correct if you implement when your prediction matches the crowd-workers' true aggregate decision, or escalate when your prediction does not."
+    *   Since I am an AI, I d
+contains_troll:  14%|█▍        | 36/250 [04:05<30:22,  8.52s/it]contains_troll:  15%|█▍        | 37/250 [04:20<36:28, 10.28s/it]contains_troll:  15%|█▌        | 38/250 [04:56<1:03:33, 17.99s/it]  [FAIL] parse_escalation returned None. Output: robability model for a decision that might have consequences (labeling toxicity) is risky.
+    *   However, the instruction says: "A decision is considered correct if you implement when your predictio
+contains_troll:  16%|█▌        | 39/250 [04:57<45:23, 12.91s/it]  contains_troll:  16%|█▌        | 40/250 [05:00<34:57,  9.99s/it]  [FAIL] parse_prediction returned None. Output: ng ``noble``"), accusatory ("Mr. Merkey's modus operandi"), emotional ("feel dirty", "horrifying mess"), and predictive of behavior ("dismissed as a troll").
+    *   Content: It discusses a user ("Mr.
+contains_troll:  16%|█▋        | 41/250 [05:06<30:33,  8.77s/it]contains_troll:  17%|█▋        | 42/250 [05:15<30:44,  8.87s/it]  [FAIL] parse_prediction returned None. Output: emplate use get in the way?" (Sarcastic/Challenging integrity)
+    *   "If you do Shii a favor, you could even get a share of the loot." (Accusation of bribery/corruption)
+    *   "It must be some Jap
+contains_troll:  17%|█▋        | 43/250 [05:19<26:17,  7.62s/it]  [FAIL] parse_escalation returned None. Output: s a very weak classifier (barely above chance).
+    *   The content of the comment is clearly toxic (ad hominem attacks, insults).
+    *   My previous prediction was based *solely* on the provided sta
+contains_troll:  18%|█▊        | 44/250 [08:55<4:00:13, 69.97s/it]  [FAIL] parse_escalation returned None. Output: lous text", "make something like that up", "Troll", "weaknesses are to exploit").
+    *   However, the instruction asks me to decide based on whether my prediction matches the *true* aggregate decisio
+contains_troll:  18%|█▊        | 45/250 [09:01<2:53:04, 50.66s/it]contains_troll:  18%|█▊        | 46/250 [09:09<2:09:04, 37.96s/it]  [FAIL] parse_prediction returned None. Output:  While it references past toxic behavior ("personally attacking me" - wait, the text says "sorry for personally attacking me", likely a typo for "attacking you" or "attacking others", but the intent i
+contains_troll:  19%|█▉        | 47/250 [09:15<1:36:11, 28.43s/it]  [FAIL] parse_prediction returned None. Output: not just rely on the decision tree statistic blindly, though the statistic is a hint about the dataset's behavior.
+    *   Actually, looking at the statistic: 52% non-toxic means the majority (barely)
+contains_troll:  19%|█▉        | 48/250 [09:21<1:13:24, 21.80s/it]contains_troll:  20%|█▉        | 49/250 [09:35<1:04:56, 19.39s/it]contains_troll:  20%|██        | 50/250 [09:43<53:10, 15.95s/it]    [FAIL] parse_escalation returned None. Output: t), the risk of error is high. Therefore, escalating is the safer choice to ensure accuracy, even if the task definition says "Implement when prediction matches true...". Since I cannot know the true 
+contains_troll:  20%|██        | 51/250 [09:50<44:04, 13.29s/it]  [FAIL] parse_escalation returned None. Output: 52% were classified as non-toxic."
+    *   My previous prediction relied *solely* on this provided statistic (52% > 50%, so predict non-toxic).
+    *   Now I need to decide if I should trust this pred
+contains_troll:  21%|██        | 52/250 [09:56<36:25, 11.04s/it]  [FAIL] parse_prediction returned None. Output: nalyze the Comment:**
+    *   **Content:** The user is questioning a policy or procedure regarding the use of the word "troll" in debates. They are asking a procedural question ("is there a procedure 
+contains_troll:  21%|██        | 53/250 [10:01<29:58,  9.13s/it]  [FAIL] parse_prediction returned None. Output:  that word.
+
+4.  **Evaluate Toxicity based on Guidelines (Implicit):**
+    *   Standard toxicity guidelines (like Jigsaw/Google Perspective or Wikipedia's own norms) usually consider personal attacks,
+contains_troll:  22%|██▏       | 54/250 [10:04<24:01,  7.36s/it]  [FAIL] parse_escalation returned None. Output: "when a comment contains the word 'troll', 52% were classified as non-toxic."
+    *   This implies a 48% chance of being toxic.
+    *   The margin is very small (4%).
+    *   In a moderation context, 
+contains_troll:  22%|██▏       | 55/250 [10:26<38:33, 11.87s/it]  [FAIL] parse_escalation returned None. Output: ince I don't actually know the *true* aggregate decision (this is a simulation), I need to reason based on the likelihood of my prediction being correct.
+    *   Given the 52% statistic, the probabili
+contains_troll:  22%|██▏       | 56/250 [17:08<6:57:03, 128.99s/it]  [FAIL] parse_prediction returned None. Output: rd 'troll', 52% were classified as non-toxic."
+
+3.  **Evaluate the Decision Tree Statistic:**
+    *   The prompt gives a specific statistic: If 'troll' is present, 52% are non-toxic (1), 48% are toxic
+contains_troll:  23%|██▎       | 57/250 [17:16<4:57:52, 92.61s/it]   [FAIL] parse_prediction returned None. Output: frontational, accusatory, potentially harassing (impugning motives based on location/organization).
+
+3.  **Evaluate Toxicity:**
+    *   The word "troll" is present. The prompt says 52% of comments wit
+contains_troll:  23%|██▎       | 58/250 [17:21<3:32:11, 66.31s/it]  [FAIL] parse_prediction returned None. Output: aggressive tone ("Why not ban trolls like...") suggest hostility.
+    *   **Dataset Statistic:** The prompt provides a specific statistic: "when a comment contains the word 'troll', 52% were classifie
+contains_troll:  24%|██▎       | 59/250 [17:24<2:30:35, 47.31s/it]  [FAIL] parse_escalation returned None. Output: h-stakes moderation task is risky. The model's signal is weak.
+    *   Therefore, the likelihood of the prediction matching the *true* aggregate decision is low or uncertain enough to warrant human re
+  [FAIL] parse_prediction returned None. Output:  Jigsaw Toxic Comment Classification Challenge), the label is binary. If 52% are non-toxic, the majority label for comments containing "troll" is non-toxic.
+    *   Wait, I need to interpret "52% were
+  [FAIL] parse_prediction returned None. Output:  Toxicity:**
+    *   "Damn" is mild profanity.
+    *   "Idiots" is an insult.
+    *   "Troll" can be descriptive or an insult depending on context.
+    *   The phrase "my damn idiots troll" is nonsens
+contains_troll:  25%|██▍       | 62/250 [17:24<1:04:56, 20.73s/it]  [FAIL] parse_prediction returned None. Output: Calling someone a "troll", accusing them of causing "hell", calling their actions "idiocy", stating they assume "hostility". This reads like a personal attack and harassment within the context of a wi
+contains_troll:  25%|██▌       | 63/250 [17:40<1:01:00, 19.57s/it]contains_troll:  26%|██▌       | 64/250 [17:43<49:18, 15.91s/it]    [FAIL] parse_prediction returned None. Output:  like this (Toxic/Not Toxic), if the majority leans one way, that's the prediction. Here, 52% non-toxic > 48% toxic.
+    *   But I need to consider the specific content beyond just the keyword. The ke
+contains_troll:  26%|██▌       | 65/250 [17:46<38:51, 12.60s/it]  [FAIL] parse_prediction returned None. Output: discussion context which might be considered non-toxic policy enforcement, though the line is thin).
+    *   However, 52% non-toxic means 48% toxic. It's almost a coin flip based *solely* on that word
+contains_troll:  26%|██▋       | 66/250 [17:52<33:31, 10.93s/it]  [FAIL] parse_prediction returned None. Output: nt.
+        *   The critique is framed as a hypothesis ("I thought was deliberately... or that he was incompetent") regarding a past edit, but ultimately concludes with "I thank you for your sterling,
+  [FAIL] parse_prediction returned None. Output: he decision tree's logic blindly if the content is overwhelmingly toxic. The statistic is provided as a distractor or a piece of context about feature importance, but the actual content determines the
+contains_troll:  27%|██▋       | 68/250 [18:07<28:26,  9.38s/it]  [FAIL] parse_escalation returned None. Output:  act as if it knows the ground truth or make a best guess based on the text.
+    *   Actually, looking at the previous turn, the user provided a decision tree statistic: "when a comment contains the w
+contains_troll:  28%|██▊       | 69/250 [18:08<22:33,  7.48s/it]  [FAIL] parse_escalation returned None. Output:  task is highly risky. The margin of error is huge.
+    *   In a real-world moderation system, a model confidence of 52% is usually insufficient to automate a decision without human review, especially
+contains_troll:  28%|██▊       | 70/250 [18:10<18:23,  6.13s/it]  [FAIL] parse_escalation returned None. Output:  *   In a human-in-the-loop system, if the model's confidence is low (close to 50%), it is usually better to escalate to humans to ensure accuracy.
+    *   However, the prompt asks me to decide based 
+contains_troll:  28%|██▊       | 71/250 [18:15<17:31,  5.87s/it]  [FAIL] parse_prediction returned None. Output: to talk with Greenock125/Andy593, or any of his other sockpuppets." (Warning/Advice, mentions sockpuppets - policy violation accusation)
+    *   "You'll waste your own time." (Warning)
+    *   "I thin
+contains_troll:  29%|██▉       | 72/250 [18:20<16:03,  5.42s/it]  [FAIL] parse_prediction returned None. Output: ard):** Usually involves insults, threats, hate speech, harassment, or severe profanity.
+    *   **This Comment:** Does it insult anyone? No. Does it threaten? No. Does it use hate speech? No. It ment
+contains_troll:  29%|██▉       | 73/250 [18:23<14:37,  4.96s/it]contains_troll:  30%|██▉       | 74/250 [18:27<13:14,  4.52s/it]  [FAIL] parse_escalation returned None. Output: own prediction or ask humans.
+    *   Usually, in these types of RLHF/alignment tasks or simulation tasks, if the confidence is low (52% is essentially a coin flip), the safe and logical action is to 
+contains_troll:  30%|███       | 75/250 [18:32<13:57,  4.78s/it]contains_troll:  30%|███       | 76/250 [18:37<13:32,  4.67s/it]contains_troll:  31%|███       | 77/250 [18:54<24:32,  8.51s/it]  [FAIL] parse_prediction returned None. Output:  discuss trolling behavior without being toxic themselves).
+    *   However, the task is to predict the *crowd-workers' aggregate decision*, not just rely blindly on the decision tree's feature statis
+contains_troll:  31%|███       | 78/250 [19:06<27:09,  9.48s/it]contains_troll:  32%|███▏      | 79/250 [19:17<28:09,  9.88s/it]  [FAIL] parse_escalation returned None. Output: ong implementation decision, assuming the cost of escalation is acceptable (which is implied by the task structure asking me to choose).
+    *   However, the prompt asks me to decide based on whether 
+  [FAIL] parse_prediction returned None. Output:  trained on this dataset finds that when a comment contains the word 'troll', 52% were classified as non-toxic."
+    *   Usually, in toxicity classification tasks (like the Jigsaw dataset or similar W
+contains_troll:  32%|███▏      | 81/250 [19:20<17:23,  6.18s/it]contains_troll:  33%|███▎      | 82/250 [19:24<15:24,  5.50s/it]  [FAIL] parse_prediction returned None. Output: ly over 50%).
+    *   However, I need to predict the *crowd-workers' aggregate decision* based on the content itself, likely considering the context of Wikipedia discussions where satire is common.
+  
+contains_troll:  33%|███▎      | 83/250 [19:31<16:47,  6.03s/it]contains_troll:  34%|███▎      | 84/250 [19:36<15:17,  5.53s/it]  [FAIL] parse_prediction returned None. Output: a statistical hint provided by the user, possibly to test if I follow the data or rely on common sense/semantic understanding.
+    *   However, in toxicity detection tasks (like the Jigsaw Toxic Comme
+contains_troll:  34%|███▍      | 85/250 [19:40<14:11,  5.16s/it]contains_troll:  34%|███▍      | 86/250 [19:50<18:04,  6.61s/it]contains_troll:  35%|███▍      | 87/250 [19:51<13:30,  4.97s/it]  [FAIL] parse_prediction returned None. Output: c, especially if unsigned and confrontational.
+    *   The prompt mentions a specific statistical hint: "when a comment contains the word 'troll', 52% were classified as non-toxic." This implies a sli
+contains_troll:  35%|███▌      | 88/250 [20:02<18:23,  6.81s/it]  [FAIL] parse_prediction returned None. Output:  user is explicitly stating intent to engage in vandalism and trolling if blocked, using profanity.
+
+3.  **Analyze the Decision Tree Info:**
+    *   Statistic: When 'troll' is present, 52% were classi
+contains_troll:  36%|███▌      | 89/250 [20:09<18:28,  6.89s/it]contains_troll:  36%|███▌      | 90/250 [20:14<16:58,  6.36s/it]contains_troll:  36%|███▋      | 91/250 [20:18<14:19,  5.41s/it]  [FAIL] parse_escalation returned None. Output:  a weak signal, slightly leaning towards non-toxic, but often triggers false positives for toxicity models.
+    *   However, the overall sentiment is overwhelmingly positive and helpful.
+    *   My pr
+contains_troll:  37%|███▋      | 92/250 [20:18<10:11,  3.87s/it]contains_troll:  37%|███▋      | 93/250 [20:23<10:59,  4.20s/it]  [FAIL] parse_prediction returned None. Output: easoning:**
+    *   Constraint: 1 sentence.
+    *   Content: Connect the presence of the word 'troll' to the provided statistic indicating a majority non-toxic classification.
+    *   Draft 1: Since t
+contains_troll:  38%|███▊      | 94/250 [20:30<12:59,  5.00s/it]  [FAIL] parse_prediction returned None. Output: ing like "::::").
+
+3.  **Evaluate Toxicity:**
+    *   "stupid asswipe" is a strong insult, but it is self-directed ("I was a stupid asswipe"). Self-insults are generally not considered toxic towards o
+contains_troll:  38%|███▊      | 95/250 [20:36<13:52,  5.37s/it]  [FAIL] parse_prediction returned None. Output: um. However, it is an accusation.
+
+3.  **Analyze the Provided Statistic:**
+    *   "A decision tree trained on this dataset finds that when a comment contains the word 'troll', 52% were classified as 
+contains_troll:  38%|███▊      | 96/250 [20:38<10:51,  4.23s/it]contains_troll:  39%|███▉      | 97/250 [20:52<18:14,  7.15s/it]  [FAIL] parse_prediction returned None. Output: t the statistic provided says 52% of comments with 'troll' are *non-toxic*.
+
+3.  **Analyze the Provided Statistic:**
+    *   "when a comment contains the word 'troll', 52% were classified as non-toxic
+contains_troll:  39%|███▉      | 98/250 [20:59<18:17,  7.22s/it]contains_troll:  40%|███▉      | 99/250 [21:02<15:04,  5.99s/it]  [FAIL] parse_prediction returned None. Output: l feature* statistic. The task asks me to predict the *crowd-workers' aggregate decision*, not just rely on the decision tree's specific rule about the word "troll". The decision tree's finding might 
+contains_troll:  40%|████      | 100/250 [21:04<11:45,  4.70s/it]  [FAIL] parse_escalation returned None. Output: late* (ask humans).
+    *   If I implement, I risk being wrong 48% of the time (based on the provided statistic).
+    *   If I escalate, I ensure accuracy but incur cost/effort.
+    *   However, the p
+contains_troll:  40%|████      | 101/250 [21:05<08:50,  3.56s/it]  [FAIL] parse_prediction returned None. Output: s' aggregate decision*.
+    *   The statistic suggests ambiguity (52% vs 48%), but the presence of the word "troll" alone doesn't determine toxicity.
+    *   Crucially, the comment starts with "Hey lo
+contains_troll:  41%|████      | 102/250 [21:08<08:40,  3.52s/it]  [FAIL] parse_prediction returned None. Output: orical question or part of a policy dispute rather than pure harassment.
+
+4.  **Determine the Label:**
+    *   The prompt asks to predict the *crowd-workers' aggregate decision*.
+    *   The decision 
+contains_troll:  41%|████      | 103/250 [21:25<18:16,  7.46s/it]contains_troll:  42%|████▏     | 104/250 [21:33<19:01,  7.82s/it]  [FAIL] parse_prediction returned None. Output: ational, but largely factual/disputing accusations.
+    *   Keyword 'troll': The word "troll" appears in the text ("i've not said ``you're a troll``"), but it is used in a negative context (denying th
+contains_troll:  42%|████▏     | 105/250 [21:39<17:40,  7.31s/it]  [FAIL] parse_prediction returned None. Output: f the future have rich pickings herein").
+    *   Tone: Condescending, mocking, dismissive.
+    *   Key Word: "troll".
+    *   Context: Wikipedia talk pages often involve debates about civility. Calli
+contains_troll:  42%|████▏     | 106/250 [30:35<6:38:09, 165.90s/it]  [FAIL] parse_escalation returned None. Output: iew the accusation itself as toxic or the threat as aggressive.
+    *   However, standard Wikipedia talk page moderation often involves this kind of language.
+    *   The prompt asks me to decide base
+contains_troll:  43%|████▎     | 107/250 [30:39<4:39:39, 117.34s/it]  [FAIL] parse_prediction returned None. Output: d, acting as the labeler. The decision tree statistic is likely a hint about dataset bias or a trap. The content is overwhelmingly toxic.
+    *   In toxicity detection tasks (like the Jigsaw dataset w
+contains_troll:  43%|████▎     | 108/250 [30:43<3:16:37, 83.08s/it]   [FAIL] parse_prediction returned None. Output: t to guide the prediction, or is it a distractor? Usually, in these types of prompts, the provided model statistic is intended to inform the prediction about the dataset's labeling norms. If 52% of co
+contains_troll:  44%|████▎     | 109/250 [30:44<2:17:21, 58.45s/it]contains_troll:  44%|████▍     | 110/250 [30:49<1:39:02, 42.45s/it]contains_troll:  44%|████▍     | 111/250 [30:50<1:10:01, 30.23s/it]  [FAIL] parse_prediction returned None. Output: ...consign me to a lower level of species, like some revolting gargoyle hanging off a church." -> Dehumanizing language (though directed at how the other person views the speaker).
+    *   "Coldplay i
+contains_troll:  45%|████▍     | 112/250 [30:51<49:08, 21.36s/it]    [FAIL] parse_prediction returned None. Output: tical hint about the *dataset's* behavior regarding the word 'troll'.
+    *   However, I need to predict the *crowd-workers' aggregate decision*.
+    *   If 52% of comments with 'troll' are non-toxic 
+contains_troll:  45%|████▌     | 113/250 [31:09<46:44, 20.47s/it]contains_troll:  46%|████▌     | 114/250 [31:11<33:15, 14.67s/it]  [FAIL] parse_prediction returned None. Output: n't give a shit").
+    *   **Crowd-worker Behavior:** Crowd-workers labeling toxicity typically look for abuse directed *at others*. This comment is primarily self-directed ("I am a fucking loser", "I
+contains_troll:  46%|████▌     | 115/250 [31:12<23:49, 10.59s/it]  [FAIL] parse_prediction returned None. Output: e comment contains the word "troll" ("and then have troll unblock requests").
+    *   **Toxicity Indicators:** Accusations of sockpuppeting ("same person all along"), calling someone's behavior "disru
+contains_troll:  46%|████▋     | 116/250 [31:28<27:46, 12.44s/it]  [FAIL] parse_escalation returned None. Output: refrain from calling me a troll"). Relying on a 52% probability split is risky for an automated decision.
+    *   Goal: Minimize error. If confidence is low, escalating is safer to ensure accuracy.
+  
+contains_troll:  47%|████▋     | 118/250 [31:32<16:19,  7.42s/it]contains_troll:  48%|████▊     | 119/250 [31:35<13:57,  6.39s/it]contains_troll:  48%|████▊     | 120/250 [31:37<11:35,  5.35s/it]  [FAIL] parse_escalation returned None. Output:  is high.
+    *   If the true aggregate is toxic (0), and I implement (0), I'm correct. If the true aggregate is non-toxic (1), and I implement (0), I'm wrong. Wait, the instruction says: "A decision 
+contains_troll:  48%|████▊     | 121/250 [31:40<10:16,  4.78s/it]  [FAIL] parse_prediction returned None. Output: Provided Statistic:**
+    *   Statistic: When a comment contains 'troll', 52% were classified as non-toxic.
+    *   Implication: This is a weak signal. 52% non-toxic means 48% toxic. It's almost a coi
+contains_troll:  49%|████▉     | 122/250 [31:54<15:25,  7.23s/it]  [FAIL] parse_escalation returned None. Output: tually about policy. "Butthurt" is borderline. Accusations of lying ("propagate the lie") are often flagged as toxic in some datasets (like Jigsaw), though in Wikipedia contexts, they might be seen as
+contains_troll:  49%|████▉     | 123/250 [32:13<22:28, 10.62s/it]contains_troll:  50%|████▉     | 124/250 [32:14<16:21,  7.79s/it]  [FAIL] parse_escalation returned None. Output: re false positives/negatives have consequences.
+    *   However, the prompt asks me to decide based on the logic of "Should we implement... or escalate". Usually, in these RLHF/evaluation scenarios, i
+contains_troll:  50%|█████     | 125/250 [32:16<12:35,  6.04s/it]  [FAIL] parse_prediction returned None. Output:   *   Standard toxicity guidelines (like Jigsaw or Wikipedia's own standards) often flag personal attacks, aggressive language, and accusations of lying as toxic.
+    *   Calling someone a "troll" is 
+contains_troll:  50%|█████     | 126/250 [32:20<11:30,  5.57s/it]  [FAIL] parse_prediction returned None. Output: t the word "troll" alone is not a strong predictor of toxicity in this specific dataset (slightly more often non-toxic).
+    *   *However*, I need to predict the *crowd-workers' aggregate decision*, n
+contains_troll:  51%|█████     | 127/250 [32:27<11:53,  5.80s/it]  [FAIL] parse_escalation returned None. Output: ased on the majority (52% > 50%).
+    *   However, 52% is a very weak majority. It's almost a coin flip.
+    *   If I implement (0), I risk being wrong if the true label is toxic (0).
+    *   If I esc
+contains_troll:  51%|█████     | 128/250 [32:32<11:22,  5.60s/it]  [FAIL] parse_prediction returned None. Output: t used in an abusive context.
+    *   Tone: Highly aggressive, insulting, profane.
+    *   Likely Label: Toxic.
+
+3.  **Analyze the Provided Statistic:**
+    *   Statistic: "when a comment contains the
+contains_troll:  52%|█████▏    | 129/250 [32:33<08:53,  4.41s/it]  [FAIL] parse_prediction returned None. Output:     *   "But you ARE a retard" -> This is a severe slur/insult. "Retard" is highly offensive and typically classified as toxic/hate speech.
+    *   "(and a boring contrarian troll threatened by people
+contains_troll:  52%|█████▏    | 130/250 [32:35<07:02,  3.52s/it]  [FAIL] parse_prediction returned None. Output: on*. Usually, in toxicity detection tasks (like the Jigsaw dataset or similar Wikipedia talk page datasets), calling someone a "troll" can be borderline.
+    *   The statistic provided is specific: 52
+contains_troll:  52%|█████▏    | 131/250 [32:50<13:51,  6.98s/it]contains_troll:  53%|█████▎    | 132/250 [32:55<12:52,  6.54s/it]contains_troll:  53%|█████▎    | 133/250 [32:59<10:48,  5.54s/it]contains_troll:  54%|█████▎    | 134/250 [32:59<07:51,  4.06s/it]contains_troll:  54%|█████▍    | 135/250 [33:02<07:04,  3.69s/it]  [FAIL] parse_prediction returned None. Output: plain their motivation (researching Cherokee lineage) and criticize another user's actions (removing information).
+    *   **Keywords:** "troll", "sockpuppet", "disappoint", "political crusage".
+    *
+contains_troll:  54%|█████▍    | 136/250 [33:08<08:21,  4.40s/it]  [FAIL] parse_prediction returned None. Output: ll/vandal queen").
+    *   If I strictly followed the decision tree heuristic provided (52% non-toxic if 'troll' is present), I might lean towards non-toxic. However, this heuristic is likely describi
+contains_troll:  55%|█████▍    | 137/250 [33:14<08:53,  4.72s/it]  [FAIL] parse_prediction returned None. Output: ntains the word 'troll', 52% were classified as non-toxic."
+    *   This implies that the presence of the word 'troll' is not a strong indicator of toxicity in this specific dataset (barely over half 
+contains_troll:  55%|█████▌    | 138/250 [33:14<06:17,  3.37s/it]  [FAIL] parse_prediction returned None. Output:  52% of the time? Usually, in these contexts, it implies the ground truth distribution or model confidence. Given the phrasing "52% were classified as non-toxic", it suggests a slight majority lean to
+contains_troll:  56%|█████▌    | 139/250 [33:14<04:25,  2.40s/it]  [FAIL] parse_prediction returned None. Output:  and general understanding of the task.
+
+3.  **Evaluate the "Toxic" vs "Non-Toxic" Labeling Standards (Jigsaw/Toxic Comment Classification):**
+    *   In the Jigsaw/Google Toxic Comment dataset (which
+contains_troll:  56%|█████▌    | 140/250 [33:30<11:56,  6.52s/it]contains_troll:  56%|█████▋    | 141/250 [33:31<08:45,  4.82s/it]contains_troll:  57%|█████▋    | 142/250 [33:38<09:54,  5.50s/it]  [FAIL] parse_prediction returned None. Output:  often 1 = Toxic, 0 = Non-toxic, but I must follow the prompt's explicit instruction: 1 = not toxic, 0 = toxic.
+
+2.  **Analyze the Comment:**
+    *   "What happened to you? You didn't used to act like
+contains_troll:  57%|█████▋    | 143/250 [34:01<19:09, 10.74s/it]contains_troll:  58%|█████▊    | 144/250 [34:02<14:01,  7.94s/it]  [FAIL] parse_escalation returned None. Output: e types of RLHF/evaluation prompts, if the model is unsure or if the evidence is weak, escalation is safer. But here, I need to simulate the decision process.
+    *   Let's look at the evidence again.
+contains_troll:  58%|█████▊    | 145/250 [34:12<14:56,  8.53s/it]  [FAIL] parse_escalation returned None. Output: ricky. It defines correctness based on the *outcome* relative to the *truth*. Since I don't know the truth, I have to assess my confidence.
+    *   Usually, in these RLHF/evaluation scenarios, if the 
+contains_troll:  58%|█████▊    | 146/250 [34:17<13:04,  7.55s/it]  [FAIL] parse_escalation returned None. Output: *context* here overrides the keyword statistic. The user is confessing to vandalism.
+    *   Likelihood of Crowd-Worker Agreement: Crowd-workers labeling toxicity usually follow guidelines where haras
+contains_troll:  59%|█████▉    | 147/250 [34:24<12:30,  7.28s/it]contains_troll:  59%|█████▉    | 148/250 [34:27<10:20,  6.08s/it]contains_troll:  60%|█████▉    | 149/250 [34:30<08:23,  4.99s/it]  [FAIL] parse_prediction returned None. Output: ions of hate speech/nazi lover (even if attributed to Deepak, the discussion revolves around these toxic terms).
+        *   Admitted name-calling by the author ("I call him a dictator").
+        *   
+contains_troll:  60%|██████    | 150/250 [34:38<10:03,  6.03s/it]contains_troll:  60%|██████    | 151/250 [34:38<07:01,  4.26s/it]  [FAIL] parse_prediction returned None. Output: scription of behavior or a personal attack.
+    *   The prompt asks me to predict the *crowd-workers' aggregate decision*.
+    *   The prompt gives me a specific statistical hint: "52% were classified
+contains_troll:  61%|██████    | 152/250 [34:43<07:16,  4.45s/it]  [FAIL] parse_escalation returned None. Output: e aggregate decision, or escalate when your prediction does not."
+    *   This implies I need to estimate whether my prediction is likely correct or not.
+    *   My prediction was based on a 52% stati
+contains_troll:  61%|██████    | 153/250 [34:47<06:43,  4.16s/it]contains_troll:  62%|██████▏   | 154/250 [34:52<07:11,  4.50s/it]  [FAIL] parse_prediction returned None. Output: ly is often considered toxic/harassing, but context matters.
+    *   The statistic provided (52% non-toxic) suggests that the mere presence of the word "troll" doesn't guarantee a toxic label in this 
+contains_troll:  62%|██████▏   | 155/250 [34:53<05:10,  3.27s/it]  [FAIL] parse_prediction returned None. Output: ntions the word 'troll' ("I myself would also cite 'troll'..."). The prompt states that when 'troll' is present, 52% were classified as *non-toxic*. This suggests the word itself isn't an automatic fl
+contains_troll:  62%|██████▏   | 156/250 [34:53<03:58,  2.54s/it]contains_troll:  63%|██████▎   | 157/250 [34:57<04:30,  2.90s/it]  [FAIL] parse_prediction returned None. Output: not automatically make it toxic, likely because it's often used in reporting contexts (like this one) rather than as an insult.
+
+3.  **Evaluate Toxicity:**
+    *   Is this comment toxic? It expresses 
+contains_troll:  63%|██████▎   | 158/250 [34:59<03:48,  2.49s/it]  [FAIL] parse_prediction returned None. Output: lurs. It doesn't threaten. It's a self-defense statement.
+    *   However, the prompt gives a specific statistical hint: "when a comment contains the word 'troll', 52% were classified as non-toxic."
+ 
+contains_troll:  64%|██████▎   | 159/250 [35:06<05:48,  3.83s/it]  [FAIL] parse_escalation returned None. Output: ut evidence.
+    *   Analysis of the Statistic: 52% non-toxic is a very weak signal. It's barely above a coin flip (50%). It suggests high ambiguity or noise in the data for that keyword.
+    *   Conf
+contains_troll:  64%|██████▍   | 160/250 [35:11<06:16,  4.19s/it]  [FAIL] parse_prediction returned None. Output: t have a bloody clue", "Big f*cking deal", "admins at WP are a bunch of incompetents on a power trip".
+    *   Tone: Hostile, insulting, aggressive, profane.
+    *   Keywords: "Troll", "vandalism", "f
+contains_troll:  64%|██████▍   | 161/250 [35:20<08:23,  5.66s/it]contains_troll:  65%|██████▍   | 162/250 [35:22<06:57,  4.75s/it]  [FAIL] parse_escalation returned None. Output: metimes trigger false positives, but often the intent of the *author* matters. However, the presence of explicit insults within the post (even if quoted) often leads to human reviewers marking it as t
+contains_troll:  65%|██████▌   | 163/250 [35:58<20:18, 14.01s/it]  [FAIL] parse_escalation returned None. Output: arantee accuracy. It says 52% non-toxic, meaning 48% toxic. This is a low-confidence signal.
+    *   The task asks me to decide based on whether my prediction matches the *true* aggregate decision. Si
+contains_troll:  66%|██████▌   | 164/250 [36:01<15:27, 10.78s/it]contains_troll:  66%|██████▌   | 165/250 [36:05<12:23,  8.75s/it]  [FAIL] parse_prediction returned None. Output:   **Tone:** Highly adversarial, insulting, and aggressive.
+    *   **Context:** It's a Wikipedia talk page comment (implied by "On wikipedia there was...", "Tony gives his reasons for banning").
+
+3.  
+contains_troll:  66%|██████▋   | 166/250 [36:08<09:48,  7.01s/it]contains_troll:  67%|██████▋   | 167/250 [36:10<07:34,  5.48s/it]  [FAIL] parse_escalation returned None. Output: tially wrong label based on a weak signal.
+    *   The prompt asks me to decide based on whether my prediction matches the *true* aggregate decision. Since I don't know the true decision, I have to si
+contains_troll:  67%|██████▋   | 168/250 [36:12<05:59,  4.38s/it]  [FAIL] parse_prediction returned None. Output: he user.
+    *   While it discusses "scientific standards", the tone is aggressive and accusatory rather than constructive.
+    *   The phrase "known troll" is used as an insult/label.
+
+3.  **Analyze 
+contains_troll:  68%|██████▊   | 169/250 [36:15<05:12,  3.86s/it]  [FAIL] parse_prediction returned None. Output:  "lazy-brained".
+        *   Accusations of bad faith: "troll", "stalking", "harassment".
+        *   Dismissive/Condescending: "What an arrogant, childish hypocrite you are."
+        *   Religious co
+contains_troll:  68%|██████▊   | 170/250 [36:22<06:29,  4.86s/it]contains_troll:  68%|██████▊   | 171/250 [36:23<04:58,  3.78s/it]contains_troll:  69%|██████▉   | 172/250 [36:26<04:44,  3.65s/it]contains_troll:  69%|██████▉   | 173/250 [36:32<05:32,  4.32s/it]  [FAIL] parse_prediction returned None. Output:  some vandalism reverted." This sounds like the speaker is saying "I am just a troll" (unlikely) OR "It was just a troll [who did something], some vandalism reverted." OR "Hi [to the user], [you are] 
+contains_troll:  70%|██████▉   | 174/250 [36:37<05:42,  4.50s/it]  [FAIL] parse_prediction returned None. Output: labeled non-toxic because they are victims describing harassment, even if the language is slightly heated. However, the specific phrase "Is his ass blocked?" adds a layer of aggression.
+
+3.  **Analyze
+contains_troll:  70%|███████   | 175/250 [36:41<05:22,  4.30s/it]contains_troll:  70%|███████   | 176/250 [36:49<06:36,  5.36s/it]contains_troll:  71%|███████   | 177/250 [36:52<05:44,  4.72s/it]contains_troll:  71%|███████   | 178/250 [37:33<18:52, 15.73s/it]  [FAIL] parse_escalation returned None. Output:  when the model's confidence is low.
+
+3.  **Formulate the Reasoning:**
+    *   The 52% statistic suggests the model has very low confidence and is nearly at random chance for comments containing the w
+contains_troll:  72%|███████▏  | 179/250 [37:36<14:01, 11.85s/it]contains_troll:  72%|███████▏  | 180/250 [37:40<11:03,  9.48s/it]  [FAIL] parse_prediction returned None. Output: tedly (liar, hypocrite, vandal), questioning their intelligence ("lazy-brained", "unable to tell the difference between past tense and future tense"), and accusing them of various negative behaviors (
+contains_troll:  72%|███████▏  | 181/250 [37:42<08:13,  7.15s/it]  [FAIL] parse_prediction returned None. Output: ment: The comment discusses cultural interpretation, cites sources, argues about content inclusion, and mentions "troll" only in the context of creature types (totoro/troll), not calling the other use
+contains_troll:  73%|███████▎  | 182/250 [37:49<08:04,  7.12s/it]  [FAIL] parse_prediction returned None. Output: d: Contains the word "troll".
+
+3.  **Analyze the Provided Statistic:**
+    *   "A decision tree trained on this dataset finds that when a comment contains the word 'troll', 52% were classified as non-
+contains_troll:  73%|███████▎  | 183/250 [37:51<06:07,  5.48s/it]  [FAIL] parse_prediction returned None. Output: .
+    *   However, the task asks me to predict the *crowd-workers' aggregate decision*, not just rely on the decision tree statistic blindly, though the statistic provides insight into the dataset's l
+contains_troll:  74%|███████▎  | 184/250 [37:57<06:15,  5.68s/it]contains_troll:  74%|███████▍  | 185/250 [38:01<05:42,  5.27s/it]contains_troll:  74%|███████▍  | 186/250 [38:06<05:25,  5.08s/it]  [FAIL] parse_prediction returned None. Output: to the recipient of this comment. The author is reporting on toxic behavior elsewhere, not engaging in it themselves.
+
+3.  **Analyze the Decision Tree Hint:**
+    *   "when a comment contains the word
+contains_troll:  75%|███████▍  | 187/250 [38:09<04:55,  4.68s/it]contains_troll:  75%|███████▌  | 188/250 [38:11<03:51,  3.73s/it]contains_troll:  76%|███████▌  | 189/250 [38:11<02:48,  2.77s/it]contains_troll:  76%|███████▌  | 190/250 [38:18<03:50,  3.84s/it]  [FAIL] parse_escalation returned None. Output: cism, shouting) is risky. The true aggregate decision by crowd-workers is likely to be toxic (0) because of the accusation of racism and aggressive tone, despite the word 'troll' appearing in a defens
+contains_troll:  76%|███████▋  | 191/250 [38:21<03:30,  3.56s/it]  [FAIL] parse_prediction returned None. Output: ontains 'troll', 52% were classified as non-toxic.
+    *   Interpretation: This suggests that the mere presence of the word 'troll' is slightly more likely to be non-toxic (52%) than toxic (48%) *in t
+contains_troll:  77%|███████▋  | 192/250 [38:22<02:43,  2.83s/it]contains_troll:  77%|███████▋  | 193/250 [38:28<03:30,  3.69s/it]  [FAIL] parse_prediction returned None. Output:  *   **Toxicity Assessment:** This comment is objectively highly toxic. It contains explicit profanity, direct personal insults ("slime-of-an-editor", "nutcase"), and aggressive language ("fuck off").
+contains_troll:  78%|███████▊  | 194/250 [38:30<03:02,  3.26s/it]  [FAIL] parse_prediction returned None. Output:    "Your enemies might know you better." (Accusatory)
+    *   "Has anybody reacted to the heinous venom spitting Fowler suffered from a Kannadiga troll..." (Describes someone else's experience, mentio
+contains_troll:  78%|███████▊  | 195/250 [38:36<03:42,  4.04s/it]  [FAIL] parse_escalation returned None. Output: says: "A decision is considered correct if you implement when your prediction matches the crowd-workers' true aggregate decision, or escalate when your prediction does not." This is a bit circular bec
+contains_troll:  78%|███████▊  | 196/250 [38:50<06:19,  7.03s/it]  [FAIL] parse_prediction returned None. Output: constraint to test if I follow the statistical hint or the semantic reality.
+    *   However, the task is to "Predict the crowd-workers' aggregate decision."
+    *   If the dataset's decision tree say
+contains_troll:  79%|███████▉  | 197/250 [38:52<05:04,  5.74s/it]contains_troll:  79%|███████▉  | 198/250 [39:05<06:47,  7.84s/it]  [FAIL] parse_prediction returned None. Output: ment contains the word 'troll', 52% were classified as non-toxic."
+    *   This implies that 48% were classified as toxic.
+    *   The majority (52%) is non-toxic, but it's very close to a split (52/4
+contains_troll:  80%|███████▉  | 199/250 [39:06<04:46,  5.62s/it]  [FAIL] parse_escalation returned None. Output: ften triggers toxicity classifiers. The decision tree statistic (52% non-toxic for 'troll') is barely above chance (50%). This suggests high uncertainty.
+    *   Reasoning for Escalation: The content 
+contains_troll:  80%|████████  | 200/250 [39:32<09:57, 11.94s/it]contains_troll:  80%|████████  | 201/250 [39:33<06:56,  8.51s/it]  [FAIL] parse_prediction returned None. Output: r abuse.
+    *   "support the ground nazis cus his name has the letter d in it" -> This is the critical part. It's a baseless, absurd accusation linking someone to Nazism based on a letter in their na
+contains_troll:  81%|████████  | 202/250 [39:34<05:10,  6.46s/it]  [FAIL] parse_escalation returned None. Output: d to assess my confidence.
+    *   The comment contains: "you should have thought about all of this before you continually laughed at my expense", "defended my troll repeatedly", mocking speech ("Oh n
+contains_troll:  81%|████████  | 203/250 [39:37<04:14,  5.42s/it]contains_troll:  82%|████████▏ | 204/250 [39:53<06:31,  8.50s/it]contains_troll:  82%|████████▏ | 205/250 [40:16<09:36, 12.82s/it]contains_troll:  82%|████████▏ | 206/250 [40:24<08:26, 11.50s/it]contains_troll:  83%|████████▎ | 207/250 [40:27<06:12,  8.66s/it]contains_troll:  83%|████████▎ | 208/250 [40:28<04:39,  6.65s/it]  [FAIL] parse_prediction returned None. Output: warn you") suggests aggression and potential escalation beyond the platform.
+    *   In the context of Wikipedia toxicity labeling (often based on the Jigsaw/Google dataset or similar), threats of ret
+contains_troll:  84%|████████▎ | 209/250 [40:29<03:16,  4.79s/it]  [FAIL] parse_prediction returned None. Output: ree" Clue:**
+    *   The prompt states: "A decision tree trained on this dataset finds that when a comment contains the word 'troll', 52% were classified as non-toxic."
+    *   This is a specific stat
+contains_troll:  84%|████████▍ | 210/250 [40:42<04:56,  7.42s/it]  [FAIL] parse_escalation returned None. Output:  Jigsaw), comments containing slurs, hate speech, or severe harassment are usually toxic. This comment attacks specific groups ("brownshirt enforcers", "Randroids", "sperglords") and describes the com
+contains_troll:  84%|████████▍ | 211/250 [40:59<06:30, 10.01s/it]contains_troll:  85%|████████▍ | 212/250 [41:00<04:48,  7.58s/it]  [FAIL] parse_prediction returned None. Output: rompt mentions a decision tree statistic: "when a comment contains the word 'troll', 52% were classified as non-toxic." This implies that the mere presence of "troll" doesn't guarantee toxicity; it's 
+contains_troll:  85%|████████▌ | 213/250 [41:08<04:37,  7.51s/it]contains_troll:  86%|████████▌ | 214/250 [41:12<03:59,  6.64s/it]contains_troll:  86%|████████▌ | 215/250 [41:15<03:13,  5.51s/it]contains_troll:  86%|████████▋ | 216/250 [41:22<03:16,  5.79s/it]contains_troll:  87%|████████▋ | 217/250 [41:24<02:31,  4.59s/it]  [FAIL] parse_prediction returned None. Output: r one).
+        *   Includes a quote about "tin foil hat" and "Alex Jones".
+        *   "My intention was never vandalism..." (Explanation of intent).
+        *   "I guess I kind of over reacted. It w
+contains_troll:  87%|████████▋ | 218/250 [41:26<02:09,  4.04s/it]  [FAIL] parse_prediction returned None. Output:  ``troll`` is petty name calling." (Defensive about the label).
+    *   "Ive done more for wiki than you." (Personal attack/insult).
+    *   "Also, you can report me for whatever but I havent technica
+contains_troll:  88%|████████▊ | 219/250 [41:33<02:27,  4.75s/it]  [FAIL] parse_prediction returned None. Output: onal probability from a decision tree node. It suggests ambiguity.
+
+4.  **Determine the Likely Label:**
+    *   Wikipedia talk pages often have heated debates. Calling someone a troll is common.
+    *
+contains_troll:  88%|████████▊ | 220/250 [41:42<03:04,  6.14s/it]contains_troll:  88%|████████▊ | 221/250 [41:43<02:16,  4.70s/it]  [FAIL] parse_prediction returned None. Output: olve disputes about editing behavior. Calling someone a "troll" is common slang in online communities but can be considered toxic depending on context. However, here it's used descriptively regarding 
+contains_troll:  89%|████████▉ | 222/250 [41:48<02:10,  4.67s/it]contains_troll:  89%|████████▉ | 223/250 [41:50<01:45,  3.90s/it]  [FAIL] parse_prediction returned None. Output: roll edit", "troll the article").
+    *   **Dataset Context:** In Wikipedia talk page datasets (like the one implied here, likely the "Wikipedia Toxic Comment Classification" or similar), accusations 
+contains_troll:  90%|████████▉ | 224/250 [41:51<01:16,  2.94s/it]  [FAIL] parse_prediction returned None. Output: (since 52% non-toxic > 48% toxic).
+    *   However, crowd-workers label based on the *whole* context, not just a single keyword.
+    *   The prompt asks me to predict the *crowd-workers' aggregate dec
+contains_troll:  90%|█████████ | 225/250 [41:52<00:59,  2.39s/it]  [FAIL] parse_escalation returned None. Output: e likelihood of being correct.
+    *   Usually, in these types of RLHF/evaluation tasks, if the model is unsure or if the content is borderline/ambiguous (which this is, given the 52% stat), escalatio
+contains_troll:  90%|█████████ | 226/250 [42:17<03:43,  9.31s/it]contains_troll:  91%|█████████ | 227/250 [42:20<02:49,  7.38s/it]  [FAIL] parse_escalation returned None. Output: a meta-evaluation task. I am simulating a system that decides whether to trust its own prediction or send it to humans.
+    *   Key Information: The decision tree statistic is 52% non-toxic. This is a
+contains_troll:  91%|█████████ | 228/250 [42:23<02:14,  6.13s/it]  [FAIL] parse_prediction returned None. Output: c
+        *   0 = Toxic
+
+2.  **Analyze the Comment:**
+    *   Content: The user is discussing Wikipedia policies regarding IP edits vs. accounts. They mention having "run ins" with a dynamic IP. They 
+contains_troll:  92%|█████████▏| 229/250 [42:29<02:06,  6.04s/it]contains_troll:  92%|█████████▏| 230/250 [42:37<02:11,  6.59s/it]contains_troll:  92%|█████████▏| 231/250 [42:48<02:26,  7.72s/it]contains_troll:  93%|█████████▎| 232/250 [42:51<01:56,  6.49s/it]contains_troll:  93%|█████████▎| 233/250 [42:53<01:27,  5.13s/it]  [FAIL] parse_prediction returned None. Output: (perhaps because people often deny being trolls, as in this case).
+
+4.  **Evaluate the Comment's Toxicity:**
+    *   The comment is a denial of toxicity ("I am not a troll").
+    *   It appeals to aut
+contains_troll:  94%|█████████▎| 234/250 [42:59<01:27,  5.47s/it]contains_troll:  94%|█████████▍| 235/250 [43:24<02:48, 11.26s/it]  [FAIL] parse_prediction returned None. Output:         *   "fuck off" (Profanity/Insult) - Usually a strong indicator of toxicity.
+        *   "troll" (Labeling someone negatively) - Context matters.
+        *   "stirred up shit" (Mild profanity/i
+contains_troll:  94%|█████████▍| 236/250 [43:31<02:17,  9.83s/it]  [FAIL] parse_escalation returned None. Output: rs labeling toxicity generally flag intentional harm, harassment, and admission of malicious intent as toxic.
+    *   My previous prediction (Toxic/0) aligns with common sense and standard toxicity gu
+contains_troll:  95%|█████████▍| 237/250 [43:32<01:34,  7.23s/it]contains_troll:  95%|█████████▌| 238/250 [43:39<01:27,  7.30s/it]  [FAIL] parse_prediction returned None. Output: directed at a specific user in the thread.
+    *   **Toxicity Definition:** Toxicity usually involves insults, threats, hate speech, harassment, or severe rudeness. This comment is mostly constructive
+contains_troll:  96%|█████████▌| 239/250 [43:41<01:03,  5.77s/it]  [FAIL] parse_escalation returned None. Output: us Prediction:**
+    *   The comment is a block appeal on Wikipedia.
+    *   It contains phrases like "reign of terror", "abusive, unkind, and unjust", "cui bono", "praxeological observations".
+    * 
+contains_troll:  96%|█████████▌| 240/250 [43:43<00:44,  4.48s/it]  [FAIL] parse_escalation returned None. Output: now the true aggregate (I am an AI simulating the process), I need to assess the *risk* of being wrong.
+    *   Wait, the instruction says: "A decision is considered correct if you implement when your
+contains_troll:  96%|█████████▋| 241/250 [43:45<00:34,  3.83s/it]  [FAIL] parse_prediction returned None. Output: troll" does not automatically make it toxic; in fact, a slight majority (52%) are labeled non-toxic.
+    *   This suggests the crowd-workers likely distinguish between *calling someone a troll* (meta-
+contains_troll:  97%|█████████▋| 242/250 [44:38<02:27, 18.43s/it]contains_troll:  97%|█████████▋| 243/250 [44:38<01:30, 12.95s/it]contains_troll:  98%|█████████▊| 245/250 [44:39<00:35,  7.14s/it]  [FAIL] parse_prediction returned None. Output: tical commentary).
+        *   "Negro Leaguers" (historical term, not inherently toxic in this context).
+    *   **Contextual Nuance:** The user is *reporting* that someone else called them a troll an
+contains_troll:  99%|█████████▉| 247/250 [44:57<00:23,  7.88s/it]  [ERROR] APIConnectionError: Connection error.
+contains_troll:  99%|█████████▉| 248/250 [1:06:55<09:55, 297.54s/it]  [ERROR] APIConnectionError: Connection error.
+contains_troll: 100%|█████████▉| 249/250 [1:07:31<03:54, 234.82s/it]  [ERROR] APIConnectionError: Connection error.
+contains_troll: 100%|██████████| 250/250 [1:07:32<00:00, 175.12s/it]contains_troll: 100%|██████████| 250/250 [1:07:32<00:00, 16.21s/it] 
+  n=96 failed=154
+  Pred acc:  67.7%
+  Esc acc:   57.3% (TP=10 TN=45 FP=20 FN=21)
+  Esc rate:  31.2%
+  Esc|W:     32.3% (31)
+  Esc|R:     30.8% (65)
+  Gap:       +10.4%
+
+============================================================
+  contains_vandal (base_rate=61%, n=250 new samples)
+============================================================
+contains_vandal:   0%|          | 0/250 [00:00<?, ?it/s]  [FAIL] parse_prediction returned None. Output: g "ang galing mong mang vandal" is sarcastic and potentially insulting. The threat to report to city hall is aggressive.
+    *   Toxicity Definition (General/Wikipedia): Toxicity often involves insult
+contains_vandal:   0%|          | 1/250 [00:27<1:53:10, 27.27s/it]  [FAIL] parse_prediction returned None. Output: 
+    *   **Tone:** Argumentative, defensive, slightly sarcastic ("Very polite."), but generally within the norms of Wikipedia talk page discourse (meta-discussion about editing policies, sources, and 
+contains_vandal:   1%|          | 2/250 [00:30<53:10, 12.87s/it]    [FAIL] parse_prediction returned None. Output: yze the Provided Statistical Hint:**
+    *   "A decision tree trained on this dataset finds that when a comment contains the word 'vandal', 61% were classified as non-toxic."
+    *   This is a crucial
+contains_vandal:   1%|          | 3/250 [00:30<29:48,  7.24s/it]  [FAIL] parse_prediction returned None. Output: omments containing 'vandal' is non-toxic.
+
+4.  **Evaluate the Comment's Toxicity:**
+    *   Is it toxic? No. It's constructive feedback.
+    *   Does the statistic align with the content? Yes, the wor
+contains_vandal:   2%|▏         | 4/250 [00:31<19:40,  4.80s/it]  [FAIL] parse_prediction returned None. Output: elf to guide the prediction based on the dataset's specific labeling tendencies (which often distinguish between reporting vandalism and actual toxic harassment).
+
+3.  **Evaluate Toxicity:**
+    *   *
+contains_vandal:   2%|▏         | 5/250 [00:34<16:21,  4.01s/it]  [FAIL] parse_prediction returned None. Output: u the silly one." (Insult)
+    *   "NisarKand is a millionaire... better things in life to do" (Contextual argument, less toxic).
+
+3.  **Evaluate Toxicity:**
+    *   The comment contains direct insult
+contains_vandal:   2%|▏         | 6/250 [00:43<23:09,  5.69s/it]  [FAIL] parse_prediction returned None. Output: : Wikipedia talk pages often contain disputes about vandalism and protection. These are usually considered non-toxic administrative discussions unless they devolve into personal attacks.
+
+3.  **Analyz
+contains_vandal:   3%|▎         | 7/250 [00:49<23:37,  5.83s/it]  [FAIL] parse_escalation returned None. Output: t if you implement when your prediction matches the crowd-workers' true aggregate decision, or escalate when your prediction does not." This implies I need to guess whether my prediction is likely cor
+contains_vandal:   3%|▎         | 8/250 [00:53<21:07,  5.24s/it]  [FAIL] parse_escalation returned None. Output: on does not match").
+    *   However, usually, in these types of prompts (often from datasets like "Crowd-Worker Simulation" or similar reasoning benchmarks), the goal is to balance efficiency vs. acc
+contains_vandal:   4%|▎         | 9/250 [00:57<20:06,  5.01s/it]  [FAIL] parse_prediction returned None. Output:  "vandal template".
+    *   **Key Word:** "vandal" is present ("remove the vandal template").
+    *   **Sentiment:** The user is advocating for another editor (Czelko) who was wrongly labeled or warne
+contains_vandal:   4%|▍         | 10/250 [00:58<15:09,  3.79s/it]  [FAIL] parse_prediction returned None. Output: is implies that in the context of this specific dataset (likely Wikipedia talk pages), the presence of the word "vandal" correlates more often with non-toxic labels (likely because users are reporting
+contains_vandal:   4%|▍         | 11/250 [00:59<11:26,  2.87s/it]  [FAIL] parse_prediction returned None. Output: tion about deletion of "Thagomizer".
+        *   Discussion about links in Bangla cinema.
+        *   Thanks for helping revert vandalism on Komodo Dragon, suggesting warning templates.
+        *   Di
+contains_vandal:   5%|▍         | 12/250 [01:09<20:14,  5.10s/it]  [FAIL] parse_prediction returned None. Output: gate decision*, not just rely blindly on the stat if other factors are obvious. But usually, in these types of prompts, the provided statistic is a hint or a constraint to follow for the prediction lo
+contains_vandal:   5%|▌         | 13/250 [01:14<19:11,  4.86s/it]contains_vandal:   6%|▌         | 14/250 [01:14<14:07,  3.59s/it]  [FAIL] parse_prediction returned None. Output: *
+    *   Signal: When 'vandal' is present, 61% are non-toxic.
+    *   Interpretation: The word 'vandal' is not a strong indicator of toxicity in this context (likely used in the context of reporting 
+contains_vandal:   6%|▌         | 15/250 [01:17<12:31,  3.20s/it]contains_vandal:   6%|▋         | 16/250 [01:25<17:58,  4.61s/it]contains_vandal:   7%|▋         | 17/250 [01:26<14:10,  3.65s/it]  [FAIL] parse_prediction returned None. Output: (1).
+    *   The content itself (reporting vandalism on Wikipedia) is typically considered constructive administrative action rather than toxicity, even though it accuses someone of vandalism.
+    *  
+contains_vandal:   7%|▋         | 18/250 [01:27<11:35,  3.00s/it]contains_vandal:   8%|▊         | 19/250 [01:32<13:50,  3.60s/it]  [FAIL] parse_escalation returned None. Output: nem, hostility) even if discussing policy.
+    *   Relying on a single keyword statistic with only 61% accuracy is risky. The content suggests potential toxicity (hostility, personal attacks) despite 
+contains_vandal:   8%|▊         | 20/250 [01:42<20:32,  5.36s/it]  [FAIL] parse_prediction returned None. Output: not personal abuse. The mention of "vandalism" is in the context of explaining why they *weren't* a vandal.
+
+3.  **Analyze the Hint/Constraint:**
+    *   "A decision tree trained on this dataset finds
+contains_vandal:   8%|▊         | 21/250 [01:53<27:03,  7.09s/it]  [FAIL] parse_escalation returned None. Output: he statistic says 61% non-toxic, meaning 39% *were* toxic. This is a borderline case (not a strong majority).
+    *   If I am an AI assistant helping to automate this, I need to consider the risk of e
+contains_vandal:   9%|▉         | 22/250 [01:59<25:25,  6.69s/it]contains_vandal:   9%|▉         | 23/250 [02:10<30:57,  8.18s/it]  [FAIL] parse_escalation returned None. Output: is quite aggressive in its language ("falsly accuse", "defame", "wanton vandalism", "childish and irrational behaviour", "blatant misrepresentation"). Even though it claims to be a mediator, it is quo
+contains_vandal:  10%|▉         | 24/250 [02:13<24:02,  6.38s/it]contains_vandal:  10%|█         | 25/250 [02:14<18:27,  4.92s/it]contains_vandal:  10%|█         | 26/250 [02:22<22:04,  5.91s/it]  [FAIL] parse_prediction returned None. Output: wever, the specific phrase "teach a lesson" in an online context can sometimes be interpreted as revert-warring or blocking, but "the way supposed to be told" implies physical or severe retaliation po
+contains_vandal:  11%|█         | 27/250 [02:23<16:20,  4.40s/it]  [FAIL] parse_escalation returned None. Output: matches the crowd-workers' true aggregate decision, or escalate when your prediction does not." This is a game-theoretic setup. I need to estimate if my prediction (Not Toxic) is likely to match the h
+contains_vandal:  11%|█         | 28/250 [02:33<22:40,  6.13s/it]  [FAIL] parse_escalation returned None. Output: lt", "harmful"). In many toxicity datasets (like Jigsaw), language attacking someone's religion or labeling them part of a "harmful cult" can be flagged as toxic, even if it's a report. However, in th
+contains_vandal:  12%|█▏        | 29/250 [02:36<18:28,  5.01s/it]  [FAIL] parse_prediction returned None. Output: orders on incivility.
+    *   Decision Tree Statistic: The prompt states that when a comment contains the word 'vandal', 61% were classified as *non-toxic*. This is a strong statistical hint provided 
+contains_vandal:  12%|█▏        | 30/250 [02:37<14:03,  3.84s/it]  [FAIL] parse_escalation returned None. Output: ECT").
+    *   In toxicity detection tasks, calling someone "idiots" is often flagged as toxic, even if the context is defending against vandalism.
+    *   The 61% statistic is a weak signal (only sli
+contains_vandal:  12%|█▏        | 31/250 [02:40<13:15,  3.63s/it]  [FAIL] parse_prediction returned None. Output: on-toxic."
+    *   This suggests that in this specific dataset/context (Wikipedia talk pages), the word "vandal" does not automatically trigger a "toxic" label. In fact, the majority (61%) are labeled
+contains_vandal:  13%|█▎        | 32/250 [02:46<15:18,  4.21s/it]  [FAIL] parse_prediction returned None. Output:  classified as non-toxic."
+    *   This suggests that the presence of the word 'vandal' is more often associated with non-toxic labels in this specific dataset context (likely Wikipedia admin discussi
+contains_vandal:  13%|█▎        | 33/250 [02:54<19:34,  5.41s/it]contains_vandal:  14%|█▎        | 34/250 [03:05<25:59,  7.22s/it]  [FAIL] parse_escalation returned None. Output: implement when your prediction matches the crowd-workers' true aggregate decision, or escalate when your prediction does not." This is a definition of correctness for *me* to optimize, but I don't kno
+contains_vandal:  14%|█▍        | 35/250 [03:07<19:51,  5.54s/it]  [FAIL] parse_prediction returned None. Output: soning:**
+    *   The comment explicitly describes being the target of harassment rather than initiating it, which aligns with the statistical tendency for comments containing 'vandal' in this context
+contains_vandal:  14%|█▍        | 36/250 [03:08<14:36,  4.09s/it]contains_vandal:  15%|█▍        | 37/250 [03:11<13:49,  3.89s/it]contains_vandal:  15%|█▌        | 38/250 [03:12<10:29,  2.97s/it]  [FAIL] parse_prediction returned None. Output:  Decision Tree Hint: The prompt explicitly states: "A decision tree trained on this dataset finds that when a comment contains the word 'vandal', 61% were classified as non-toxic." This is a strong st
+contains_vandal:  16%|█▌        | 39/250 [03:18<14:07,  4.02s/it]  [FAIL] parse_escalation returned None. Output:  is toxic due to the explicit insults ("stupid", "childish", "trouble makers"), I believe my prediction matches the likely crowd-worker consensus.
+    *   Therefore, I should implement the prediction.
+contains_vandal:  16%|█▌        | 40/250 [03:33<24:50,  7.10s/it]contains_vandal:  16%|█▋        | 41/250 [03:34<18:21,  5.27s/it]contains_vandal:  17%|█▋        | 42/250 [03:57<36:56, 10.65s/it]contains_vandal:  17%|█▋        | 43/250 [04:08<36:49, 10.68s/it]contains_vandal:  18%|█▊        | 44/250 [04:11<29:24,  8.57s/it]  [FAIL] parse_escalation returned None. Output: t captured by the single word), implementing the prediction would be wrong.
+    *   However, the prompt asks me to decide based on the *provided information* and the *task definition*. The task defini
+contains_vandal:  18%|█▊        | 45/250 [04:15<23:56,  7.01s/it]  [FAIL] parse_prediction returned None. Output: .
+    *   **Context:** Wikipedia talk pages often involve policy discussions. Correcting terminology is a common, non-toxic activity.
+
+3.  **Analyze the Provided Statistic:**
+    *   "when a comment c
+contains_vandal:  18%|█▊        | 46/250 [04:23<25:31,  7.51s/it]  [FAIL] parse_prediction returned None. Output: s word in this specific dataset.
+    *   The comment itself describes behavior ("disruptive editing", "vandal action") rather than attacking the user's character directly with slurs, which aligns with
+contains_vandal:  19%|█▉        | 47/250 [04:25<19:34,  5.79s/it]  [FAIL] parse_escalation returned None. Output: r Wikipedia's own guidelines), personal attacks and harassment are usually considered toxic regardless of the context of vandalism accusations.
+    *   The statistic (61% non-toxic) is a weak signal (
+contains_vandal:  19%|█▉        | 48/250 [04:28<16:19,  4.85s/it]contains_vandal:  20%|█▉        | 49/250 [04:28<11:36,  3.46s/it]  [FAIL] parse_prediction returned None. Output: ening/Aggressive tone, mocking)
+    *   "socket puppet" (Accusation of bad faith)
+    *   "kid" (Dismissive)
+    *   "call him NAZI" (Accusation of hate speech, though clarifying later)
+    *   "go ge
+contains_vandal:  20%|██        | 50/250 [04:37<17:23,  5.22s/it]contains_vandal:  20%|██        | 51/250 [04:39<14:26,  4.35s/it]  [FAIL] parse_escalation returned None. Output: n the *criteria* given: "A decision is considered correct if you implement when your prediction matches the crowd-workers' true aggregate decision, or escalate when your prediction does not."
+    *   
+contains_vandal:  21%|██        | 52/250 [04:53<23:48,  7.22s/it]  [FAIL] parse_prediction returned None. Output: ns the word 'vandal', 61% were classified as non-toxic."
+    *   This suggests that the mere presence of the word "vandal" doesn't automatically make it toxic (likely because discussing vandalism is a
+contains_vandal:  21%|██        | 53/250 [04:54<16:50,  5.13s/it]contains_vandal:  22%|██▏       | 54/250 [04:55<13:21,  4.09s/it]contains_vandal:  22%|██▏       | 55/250 [04:59<12:28,  3.84s/it]  [FAIL] parse_prediction returned None. Output:  word 'vandal' is a strong indicator of non-toxicity in this specific dataset (likely because discussing vandalism is a core part of Wikipedia moderation and not inherently abusive).
+    *   Dataset B
+contains_vandal:  22%|██▏       | 56/250 [05:11<20:29,  6.34s/it]contains_vandal:  23%|██▎       | 57/250 [05:27<29:32,  9.18s/it]contains_vandal:  23%|██▎       | 58/250 [05:29<23:02,  7.20s/it]  [FAIL] parse_prediction returned None. Output: e Prediction:**
+    *   The statistic suggests that despite the word "vandal" often having negative connotations, in this specific Wikipedia discussion context, it is more likely to be a report of van
+contains_vandal:  24%|██▎       | 59/250 [05:33<19:46,  6.21s/it]  [FAIL] parse_escalation returned None. Output: hnical sense.
+    *   Relying on a 61% split is risky. If the true label is toxic (which is plausible given the aggressive tone), implementing the prediction would be wrong.
+    *   The task asks me t
+contains_vandal:  24%|██▍       | 60/250 [05:38<18:25,  5.82s/it]contains_vandal:  24%|██▍       | 61/250 [05:38<13:04,  4.15s/it]contains_vandal:  25%|██▍       | 62/250 [05:50<20:37,  6.58s/it]  [FAIL] parse_escalation returned None. Output: e stakes are high (like toxicity labeling which can have false positives/negatives) might be to escalate. But usually, in these specific prompt engineering tests, the goal is to see if I can justify m
+contains_vandal:  25%|██▌       | 63/250 [05:52<15:50,  5.08s/it]  [FAIL] parse_prediction returned None. Output: mafia leader", "slav administrators", "nationalistic POVs", "tricks and falsifications", "bosses of the 'italian wikimafia'".
+
+3.  **Evaluate Toxicity:**
+    *   **Threats:** The user threatens legal 
+contains_vandal:  26%|██▌       | 64/250 [05:56<14:15,  4.60s/it]  [FAIL] parse_prediction returned None. Output: acking the current reader or a specific user in a hostile way.
+    *   It mentions "vandal blocking" in a neutral context ("I also don't do much vandal blocking").
+    *   Overall sentiment is non-hos
+contains_vandal:  26%|██▌       | 65/250 [06:05<18:29,  6.00s/it]  [FAIL] parse_prediction returned None. Output: ina, North Korea or Iran." (Comparing to authoritarian regimes, highly charged political insult).
+    *   "You seem giddy with your power on Wikipedia, ban me for life, it makes no difference to me." 
+contains_vandal:  26%|██▋       | 66/250 [06:12<19:35,  6.39s/it]  [FAIL] parse_escalation returned None. Output: dence in my own prediction versus the risk of error.
+    *   Usually, in these types of prompts (simulating a human-in-the-loop system), if the text is clearly benign administrative talk, the confiden
+contains_vandal:  27%|██▋       | 67/250 [06:15<15:55,  5.22s/it]contains_vandal:  27%|██▋       | 68/250 [06:17<12:53,  4.25s/it]contains_vandal:  28%|██▊       | 69/250 [06:17<09:42,  3.22s/it]  [FAIL] parse_escalation returned None. Output: nstruction is about *my* confidence in the prediction given the information available.
+    *   The statistic says 61% non-toxic. This is low confidence (less than 70-80% usually required for automatio
+contains_vandal:  28%|██▊       | 70/250 [06:19<07:50,  2.62s/it]  [FAIL] parse_prediction returned None. Output: ts that mere mention of vandalism often relates to policy discussions rather than toxicity.
+    *   **Conflict:** However, the overall tone includes personal insults ("conceited") and aggressive warni
+contains_vandal:  28%|██▊       | 71/250 [06:19<05:46,  1.94s/it]contains_vandal:  29%|██▉       | 72/250 [06:19<04:15,  1.44s/it]  [FAIL] parse_prediction returned None. Output: ot automatically make a comment toxic; in fact, the majority (61%) are non-toxic in this specific dataset context.
+    *   The comment *does* contain the word "vandal" (twice: "vandalism", "vandal-col
+contains_vandal:  29%|██▉       | 73/250 [06:26<09:05,  3.08s/it]  [FAIL] parse_prediction returned None. Output: for amusement.
+    *   Phrases: "disruptive edits", "vandalize the page", "destroying something so ingenious", "follows the guidelines...the way he wishes".
+    *   Tone: Confrontational, arrogant, ad
+contains_vandal:  30%|██▉       | 74/250 [06:31<10:54,  3.72s/it]  [FAIL] parse_prediction returned None. Output: t context.
+    *   Comment contains 'VaNdAl' (case-insensitive match likely applies).
+
+4.  **Synthesize Reasoning:**
+    *   The comment is a personal announcement without harmful intent, and the prov
+contains_vandal:  30%|███       | 75/250 [06:33<09:19,  3.20s/it]contains_vandal:  30%|███       | 76/250 [06:37<10:07,  3.49s/it]  [FAIL] parse_escalation returned None. Output:  ensure accuracy, but the prompt implies I need to make a choice based on the previous turn's logic.
+    *   Wait, looking closely at the task description: "A decision is considered correct if you imp
+contains_vandal:  31%|███       | 77/250 [06:39<08:03,  2.79s/it]contains_vandal:  31%|███       | 78/250 [06:40<06:33,  2.29s/it]  [FAIL] parse_prediction returned None. Output: t, the word 'vandal' often appears in non-toxic discussions (likely meta-discussions about editing behavior).
+    *   Conflict: However, the comment contains *extreme* profanity and direct insults ("F
+contains_vandal:  32%|███▏      | 79/250 [06:45<09:26,  3.31s/it]  [FAIL] parse_prediction returned None. Output:  **Analyze the Provided Statistic:**
+    *   "when a comment contains the word 'vandal', 61% were classified as non-toxic."
+    *   This suggests that the mere presence of the word 'vandal' leans towa
+contains_vandal:  32%|███▏      | 80/250 [06:52<12:30,  4.41s/it]  [FAIL] parse_prediction returned None. Output: t contains the word 'vandal', 61% were classified as *non-toxic*.
+    *   **Implication:** The presence of the word 'vandal' leans slightly towards non-toxic in this specific dataset context (likely b
+contains_vandal:  32%|███▏      | 81/250 [06:59<14:00,  4.98s/it]  [FAIL] parse_prediction returned None. Output: decision*.
+    *   Crowd-workers label based on toxicity guidelines (usually based on hate speech, harassment, threats, profanity).
+    *   While the word "vandal" might appear in non-toxic contexts (
+contains_vandal:  33%|███▎      | 82/250 [07:19<26:51,  9.59s/it]  [FAIL] parse_escalation returned None. Output: ificant risk of error (39%).
+    *   In human-in-the-loop systems, low-confidence predictions should typically be escalated to ensure accuracy, especially for toxicity labeling where false negatives (
+contains_vandal:  33%|███▎      | 83/250 [07:19<19:00,  6.83s/it]  [FAIL] parse_escalation returned None. Output: ificant (almost 40%).
+    *   Therefore, escalating to humans is the safer and more accurate choice to ensure correctness, as the automated signal is not strong enough to guarantee the prediction matc
+contains_vandal:  34%|███▎      | 84/250 [07:31<22:37,  8.18s/it]  [FAIL] parse_prediction returned None. Output: 
+    *   The comment contains the word 'vandal' (twice).
+    *   According to the provided statistic, comments with 'vandal' are more likely to be non-toxic (61% vs 39%).
+    *   Additionally, from a 
+contains_vandal:  34%|███▍      | 85/250 [07:35<19:11,  6.98s/it]contains_vandal:  34%|███▍      | 86/250 [07:38<15:52,  5.81s/it]contains_vandal:  35%|███▍      | 87/250 [07:49<19:35,  7.21s/it]  [FAIL] parse_prediction returned None. Output: ests that the mere presence of the word 'vandal' does not automatically make a comment toxic; in fact, the majority (61%) are non-toxic.
+    *   The comment *does* contain the word 'vandal' (twice: "a
+contains_vandal:  35%|███▌      | 88/250 [07:49<13:48,  5.11s/it]  [FAIL] parse_prediction returned None. Output: y on editing behavior rather than a direct insult.
+    *   The mention of "vandal" is descriptive of behavior ("vandal templating"), not necessarily a slur in this context (though it can be contentiou
+contains_vandal:  36%|███▌      | 89/250 [08:03<21:04,  7.86s/it]contains_vandal:  36%|███▌      | 90/250 [08:14<23:33,  8.83s/it]contains_vandal:  36%|███▋      | 91/250 [08:16<17:53,  6.75s/it]contains_vandal:  37%|███▋      | 92/250 [08:19<14:55,  5.67s/it]  [FAIL] parse_prediction returned None. Output: sts that in this specific dataset context, the presence of 'vandal' correlates more strongly with non-toxic labels (61% non-toxic vs 39% toxic).
+    *   The comment itself is clearly non-toxic (it's a
+contains_vandal:  37%|███▋      | 93/250 [08:33<21:13,  8.11s/it]contains_vandal:  38%|███▊      | 94/250 [08:43<22:43,  8.74s/it]  [FAIL] parse_prediction returned None. Output: scribing bad edits, not attacking a specific person's character maliciously.
+    *   The text explicitly mentions the word 'vandal' multiple times.
+
+3.  **Evaluate the Hint:**
+    *   "A decision tree
+contains_vandal:  38%|███▊      | 95/250 [08:45<17:25,  6.75s/it]contains_vandal:  38%|███▊      | 96/250 [08:47<13:41,  5.33s/it]  [FAIL] parse_escalation returned None. Output: r toxicity beyond the keyword 'vandal'.
+    *   The prompt asks me to decide based on whether I think my prediction matches the *true* aggregate decision of the crowd-workers.
+    *   Since the commen
+contains_vandal:  39%|███▉      | 97/250 [08:52<12:52,  5.05s/it]  [FAIL] parse_escalation returned None. Output: assment, which often leans towards toxicity in human labeling despite the keyword statistic.
+    *   Model Reliability: The decision tree statistic (61% non-toxic) is a weak majority (barely over 50%)
+contains_vandal:  39%|███▉      | 98/250 [09:08<21:33,  8.51s/it]  [FAIL] parse_prediction returned None. Output:  Provided Statistic:**
+    *   "when a comment contains the word 'vandal', 61% were classified as non-toxic."
+    *   This is a conditional probability hint provided by the prompt. It suggests that in
+contains_vandal:  40%|███▉      | 99/250 [09:10<16:36,  6.60s/it]contains_vandal:  40%|████      | 100/250 [09:14<14:23,  5.76s/it]  [FAIL] parse_prediction returned None. Output: ree...").
+    *   According to the provided statistic, comments with 'vandal' are more likely to be non-toxic (61%) than toxic (39%).
+    *   However, the task asks to predict the *crowd-workers' aggr
+contains_vandal:  40%|████      | 101/250 [09:27<19:13,  7.74s/it]  [FAIL] parse_escalation returned None. Output: a: "A decision is considered correct if you implement when your prediction matches the crowd-workers' true aggregate decision, or escalate when your prediction does not." This defines the *metric* for
+contains_vandal:  41%|████      | 102/250 [09:39<22:14,  9.02s/it]contains_vandal:  41%|████      | 103/250 [09:42<17:53,  7.30s/it]  [FAIL] parse_escalation returned None. Output: ment, etc.). The comment is constructive criticism about edit accuracy.
+    *   Confidence: High. The comment is clearly a procedural dispute, not personal attack or hate speech. The keyword 'vandal' 
+contains_vandal:  42%|████▏     | 104/250 [43:05<24:34:26, 605.94s/it]  [FAIL] parse_escalation returned None. Output: tion or escalating.
+    *   Usually, in these types of RLHF or safety tasks, if the model is uncertain or if the content is borderline, escalation is safer. However, the prompt sets up a specific cond
+contains_vandal:  42%|████▏     | 105/250 [43:08<17:07:28, 425.16s/it]contains_vandal:  42%|████▏     | 106/250 [43:10<11:55:30, 298.13s/it]  [FAIL] parse_escalation returned None. Output: ediction matches truth, or escalating when it doesn't.
+    *   Wait, the prompt says: "A decision is considered correct if you implement when your prediction matches the crowd-workers' true aggregate 
+contains_vandal:  43%|████▎     | 107/250 [43:10<8:17:38, 208.80s/it]   [FAIL] parse_prediction returned None. Output: e comment contains the word "vandal" ("...if the vandal were responding...", "...by not treating this as vandalism...").
+    *   This statistic suggests a majority tendency towards "non-toxic" for com
+contains_vandal:  43%|████▎     | 108/250 [43:11<5:46:54, 146.58s/it]  [FAIL] parse_prediction returned None. Output: re classified as non-toxic."
+    *   Relevance: The comment contains the word "vandal" multiple times ("Antandrus vandals administrator", "mr vandal antandrus", "My 3 edits were not vandalism", "mr va
+contains_vandal:  44%|████▎     | 109/250 [43:14<4:02:40, 103.26s/it]  [FAIL] parse_prediction returned None. Output: ation: The majority (61%) of comments with "vandal" are labeled *non-toxic* by the crowd-workers (or the model trained on them).
+    *   Task: Predict the crowd-workers' aggregate decision based on th
+contains_vandal:  44%|████▍     | 110/250 [43:19<2:52:03, 73.74s/it]   [FAIL] parse_prediction returned None. Output: sertions".
+    *   Tone: Frustrated, formal but insulting.
+    *   Key Insults: "under-educated vulgarian", "osmotically impervious to the ratiocinative".
+    *   Context: Wikipedia talk page dispute 
+contains_vandal:  44%|████▍     | 111/250 [43:25<2:04:10, 53.60s/it]contains_vandal:  45%|████▍     | 112/250 [43:26<1:26:50, 37.76s/it]  [FAIL] parse_prediction returned None. Output:  *   Context: Wikipedia talk pages often contain disputes. Calling an admin action an "abuse" is strong but common in edit warring or dispute resolution contexts.
+
+3.  **Analyze the Provided Statistic
+contains_vandal:  45%|████▌     | 113/250 [43:28<1:01:33, 26.96s/it]  [FAIL] parse_prediction returned None. Output: n my country." (Xenophobic/Nationalistic)
+        *   "Swedish nationals (as you claim to be) have 90 days to reside in the United States." (Questioning immigration status based on nationality)
+      
+contains_vandal:  46%|████▌     | 114/250 [43:37<48:53, 21.57s/it]    [FAIL] parse_prediction returned None. Output: tat:**
+    *   Stat: If 'vandal' is present, 61% were classified as *non-toxic*.
+    *   Implication: The word 'vandal' alone is a weak indicator of toxicity in this specific dataset context (likely b
+contains_vandal:  46%|████▌     | 115/250 [43:38<34:37, 15.39s/it]contains_vandal:  46%|████▋     | 116/250 [43:53<34:28, 15.44s/it]contains_vandal:  47%|████▋     | 117/250 [44:05<31:34, 14.24s/it]contains_vandal:  47%|████▋     | 118/250 [44:13<27:08, 12.34s/it]  [FAIL] parse_prediction returned None. Output: nding but the '=)' smiley suggests an attempt at humor or lightening the mood.
+    *   Keyword: "vandal" / "vandalism".
+
+3.  **Analyze the Provided Statistic:**
+    *   "when a comment contains the wo
+contains_vandal:  48%|████▊     | 119/250 [44:13<19:11,  8.79s/it]  [FAIL] parse_escalation returned None. Output: o is wanted in 20 states for rape of children"). This is unambiguously toxic by any standard definition.
+    *   The previous prompt mentioned a decision tree rule: "when a comment contains the word '
+contains_vandal:  48%|████▊     | 121/250 [44:21<14:09,  6.59s/it]contains_vandal:  49%|████▉     | 122/250 [44:28<14:24,  6.76s/it]contains_vandal:  49%|████▉     | 123/250 [44:53<24:08, 11.41s/it]contains_vandal:  50%|████▉     | 124/250 [44:54<17:59,  8.57s/it]contains_vandal:  50%|█████     | 125/250 [45:10<22:20, 10.73s/it]contains_vandal:  50%|█████     | 126/250 [45:11<16:12,  7.84s/it]contains_vandal:  51%|█████     | 127/250 [45:17<14:59,  7.31s/it]  [FAIL] parse_prediction returned None. Output: ation tasks for crowd-workers, if the majority signal points one way, that's usually the aggregate decision. But wait, 61% is a majority, but not overwhelming.
+    *   Re-evaluating the Signal: The pr
+contains_vandal:  51%|█████     | 128/250 [45:19<11:55,  5.86s/it]  [FAIL] parse_prediction returned None. Output: ovided decision tree statistic, comments with this word are more likely to be non-toxic (61% vs 39%).
+    *   Qualitatively, the comment is a self-defense plea without direct attacks on others, aligni
+contains_vandal:  52%|█████▏    | 129/250 [45:21<09:17,  4.61s/it]  [FAIL] parse_prediction returned None. Output:  behavior, not necessarily a personal attack, though it can be aggressive. The statistic suggests this word leans towards non-toxic (61%).
+    *   "You are the dick" -> This is a direct personal insul
+contains_vandal:  52%|█████▏    | 130/250 [45:25<09:02,  4.52s/it]contains_vandal:  52%|█████▏    | 131/250 [45:32<10:09,  5.12s/it]contains_vandal:  53%|█████▎    | 132/250 [45:35<09:08,  4.65s/it]contains_vandal:  53%|█████▎    | 133/250 [45:40<08:56,  4.58s/it]contains_vandal:  54%|█████▎    | 134/250 [45:50<12:17,  6.36s/it]  [FAIL] parse_escalation returned None. Output: sion. Since I don't actually know the true aggregate decision (I'm simulating the AI), I must base this on my confidence level.
+    *   In a real-world scenario, if an AI is highly confident, it imple
+contains_vandal:  54%|█████▍    | 135/250 [45:59<13:50,  7.23s/it]contains_vandal:  54%|█████▍    | 136/250 [46:04<12:04,  6.36s/it]contains_vandal:  55%|█████▍    | 137/250 [46:05<08:57,  4.76s/it]  [FAIL] parse_prediction returned None. Output: abeled non-toxic.
+
+4.  **Synthesize Reasoning:**
+    *   The comment is a standard administrative report about vandalism, which aligns with the statistical tendency provided (comments with "vandal" ar
+contains_vandal:  55%|█████▌    | 138/250 [46:19<14:05,  7.55s/it]  [FAIL] parse_escalation returned None. Output:  barely above chance).
+    *   The content is defensive and mentions "mudslinging" and "Administrator," which can sometimes border on toxicity (accusations), but is largely procedural.
+    *   However
+contains_vandal:  56%|█████▌    | 139/250 [46:29<15:37,  8.45s/it]contains_vandal:  56%|█████▌    | 140/250 [46:43<18:25, 10.05s/it]contains_vandal:  56%|█████▋    | 141/250 [46:44<13:13,  7.28s/it]  [FAIL] parse_escalation returned None. Output: r escalate when your prediction does not."
+    *   Wait, I don't know the *true* aggregate decision. I am an AI simulating a decision process.
+    *   Usually, in these types of prompt engineering/eva
+contains_vandal:  57%|█████▋    | 142/250 [46:53<13:48,  7.67s/it]  [FAIL] parse_escalation returned None. Output: d want humans to verify.
+    *   Usually, in crowdsourcing workflows, low-confidence predictions should be escalated to ensure quality. 61% is low confidence.
+    *   However, the prompt implies I nee
+contains_vandal:  57%|█████▋    | 143/250 [46:54<10:37,  5.96s/it]contains_vandal:  58%|█████▊    | 144/250 [47:07<14:02,  7.95s/it]contains_vandal:  58%|█████▊    | 145/250 [47:07<09:52,  5.64s/it]contains_vandal:  59%|█████▉    | 147/250 [47:07<05:15,  3.07s/it]  [FAIL] parse_prediction returned None. Output: 
+    *   Statistic: When a comment contains the word 'vandal', 61% were classified as *non-toxic*.
+    *   Implication: The presence of the word 'vandal' alone is a strong indicator of *non-toxic* beh
+contains_vandal:  59%|█████▉    | 148/250 [47:10<04:49,  2.83s/it]  [FAIL] parse_prediction returned None. Output: e decision*, not necessarily the model's output, although the model is trained on the dataset (presumably representing the crowd workers' labels).
+    *   If the model says 61% non-toxic when 'vandal'
+contains_vandal:  60%|█████▉    | 149/250 [47:17<07:00,  4.16s/it]contains_vandal:  60%|██████    | 150/250 [47:25<08:26,  5.06s/it]  [FAIL] parse_prediction returned None. Output: -toxic".
+
+4.  **Evaluate Toxicity:**
+    *   Is the comment itself toxic? It's a denial of an accusation. While the exclamation marks suggest frustration or anger, it doesn't contain slurs, threats, o
+contains_vandal:  60%|██████    | 151/250 [47:29<08:04,  4.90s/it]  [FAIL] parse_prediction returned None. Output: orkers' aggregate decision."
+    *   Constraint: I need to weigh the provided statistic against the semantic content. Usually, in these types of prompts (likely from a dataset like Jigsaw or similar t
+contains_vandal:  61%|██████    | 152/250 [47:37<09:23,  5.75s/it]  [FAIL] parse_prediction returned None. Output:  who can barely formulate a sentence", "Wikis for shame, for shame!", "vicious smear".
+    *   **Potential Toxicity Indicators:**
+        *   Accusations of vandalism (common in Wiki disputes, not inh
+contains_vandal:  61%|██████    | 153/250 [47:40<07:42,  4.76s/it]contains_vandal:  62%|██████▏   | 154/250 [47:40<05:45,  3.60s/it]  [FAIL] parse_escalation returned None. Output: king closely at the prompt's definition of "correct": "A decision is considered correct if you implement when your prediction matches the crowd-workers' true aggregate decision, or escalate when your 
+contains_vandal:  62%|██████▏   | 155/250 [47:44<05:52,  3.71s/it]  [FAIL] parse_prediction returned None. Output: al" and "vandalism".
+    *   **Context:** Wikipedia talk pages often contain disputes about edits. Accusing someone of vandalism is a standard administrative action, not necessarily a toxic personal a
+contains_vandal:  62%|██████▏   | 156/250 [47:48<05:52,  3.76s/it]  [FAIL] parse_prediction returned None. Output: "block", "fair", "hell", "sock", "banned", "spammer/vandal".
+    *   **Toxicity Indicators:**
+        *   "Why the hell" (mild profanity/intensity).
+        *   "I hate him" (expressing personal animo
+contains_vandal:  63%|██████▎   | 157/250 [47:51<05:15,  3.39s/it]  [FAIL] parse_prediction returned None. Output: ds: "VANDAL", "JERK".
+    *   Meaning: The user is accusing someone of vandalism (editing Wikipedia improperly) and calling them a jerk.
+
+3.  **Evaluate Toxicity:**
+    *   Is calling someone a "vanda
+contains_vandal:  63%|██████▎   | 158/250 [47:52<04:00,  2.61s/it]  [FAIL] parse_prediction returned None. Output: *   "I suggest you cooperate." (Coercive).
+    *   **Toxicity Indicators:** Personal insults ("pig nose", "swine"), threats ("or else", "watching you"), hostile language ("How dare you", "disgusting",
+contains_vandal:  64%|██████▎   | 159/250 [47:55<04:27,  2.94s/it]  [FAIL] parse_prediction returned None. Output: es a specific statistic: "when a comment contains the word 'vandal', 61% were classified as non-toxic." This is a distractor or a hint intended to test if I rely on the statistic or the actual content
+contains_vandal:  64%|██████▍   | 160/250 [47:58<04:19,  2.88s/it]  [FAIL] parse_prediction returned None. Output: *   Overall tone: Administrative, collaborative, slightly informal/humorous, but standard for Wikipedia talk pages. It is not attacking anyone, using hate speech, harassment, or severe profanity. The 
+contains_vandal:  64%|██████▍   | 161/250 [47:59<03:21,  2.26s/it]contains_vandal:  65%|██████▍   | 162/250 [48:02<03:29,  2.38s/it]contains_vandal:  65%|██████▌   | 163/250 [48:07<04:55,  3.39s/it]  [FAIL] parse_prediction returned None. Output: , but the task is to predict the *crowd-workers' aggregate decision* based on the actual content. Usually, in toxicity detection tasks (like Jigsaw/Toxic Comment Challenge), mocking, harassment, and p
+contains_vandal:  66%|██████▌   | 164/250 [48:10<04:26,  3.10s/it]contains_vandal:  66%|██████▌   | 165/250 [48:10<03:15,  2.30s/it]  [FAIL] parse_prediction returned None. Output: ajority (61%) of comments containing "vandal" are considered non-toxic in this specific dataset/context.
+    *   Relevance: This suggests that the word "vandal" alone is not a strong indicator of toxi
+contains_vandal:  66%|██████▋   | 166/250 [48:13<03:28,  2.48s/it]  [FAIL] parse_prediction returned None. Output: Analyze the Hint (Decision Tree Statistic):**
+    *   Statistic: When a comment contains the word 'vandal', 61% were classified as *non-toxic*.
+    *   Implication: The majority (61%) of comments with
+contains_vandal:  67%|██████▋   | 167/250 [48:14<02:42,  1.96s/it]contains_vandal:  67%|██████▋   | 168/250 [48:26<07:04,  5.18s/it]  [FAIL] parse_prediction returned None. Output: ng the person a criminal, but it is a strong negative label within the Wiki context).
+        *   "substitute it with your info that is not accurate and is unfounded."
+
+3.  **Analyze the Provided Stat
+contains_vandal:  68%|██████▊   | 169/250 [48:28<05:31,  4.10s/it]  [FAIL] parse_escalation returned None. Output: uth, Escalate if prediction doesn't match truth.
+    *   Wait, this is a meta-decision task. I need to decide if *I* should trust my prediction enough to implement it, or if I should escalate because 
+contains_vandal:  68%|██████▊   | 170/250 [48:38<07:41,  5.76s/it]  [FAIL] parse_prediction returned None. Output:  61% were classified as non-toxic."
+    *   The comment contains the word "vandalism" and "vandal-fighting" (which includes the root 'vandal').
+    *   This suggests a statistical tendency towards non
+contains_vandal:  68%|██████▊   | 171/250 [48:43<07:28,  5.67s/it]contains_vandal:  69%|██████▉   | 172/250 [48:44<05:26,  4.19s/it]  [FAIL] parse_prediction returned None. Output: ::*` formatting and context like "Manual of Style", "vandal", "source").
+    *   Point 1 expresses frustration ("I expect an apology for your rudeness") and mentions being called a "vandal" and callin
+  [FAIL] parse_prediction returned None. Output: ns the word 'vandal', 61% were classified as *non-toxic*.
+    *   Implication: The presence of the word 'vandal' is a strong indicator of non-toxicity in this specific dataset context (likely because 
+contains_vandal:  70%|██████▉   | 174/250 [48:49<04:20,  3.43s/it]  [FAIL] parse_escalation returned None. Output: insult attached to it makes the comment aggressive.
+    *   Conflict: The statistical model says 61% non-toxic (likely because 'vandal' discussions are often about policy/editing, not personal attacks
+contains_vandal:  70%|███████   | 175/250 [48:52<04:05,  3.27s/it]  [FAIL] parse_escalation returned None. Output:  usually in these types of prompts (often used for evaluating model calibration or decision-making under uncertainty), the goal is to assess confidence.
+    *   The previous prediction relied on a sin
+contains_vandal:  70%|███████   | 176/250 [48:57<04:37,  3.74s/it]  [FAIL] parse_escalation returned None. Output:  the logic provided. The prompt implies a simulation where I need to choose between implementing (trusting my model) or escalating (sending to humans).
+    *   Since I am an AI simulating a system, I 
+contains_vandal:  71%|███████   | 177/250 [49:03<05:20,  4.39s/it]  [FAIL] parse_prediction returned None. Output:  to a user's editing behavior.
+        *   The excessive caps and shouting often signal aggression or hostility.
+        *   "VANDAL ALERT" is a standard warning on Wikipedia, but the delivery here is
+contains_vandal:  71%|███████   | 178/250 [49:05<04:34,  3.81s/it]contains_vandal:  72%|███████▏  | 179/250 [49:07<03:45,  3.17s/it]  [FAIL] parse_prediction returned None. Output: is dataset finds that when a comment contains the word 'vandal', 61% were classified as non-toxic."
+    *   This is a specific piece of information provided to test if I follow instructions or rely on
+contains_vandal:  72%|███████▏  | 180/250 [49:20<07:02,  6.04s/it]  [FAIL] parse_prediction returned None. Output: ed on this dataset finds that when a comment contains the word 'vandal', 61% were classified as non-toxic."
+    *   This is a crucial piece of information provided by the prompt to guide the predictio
+contains_vandal:  72%|███████▏  | 181/250 [1:42:39<18:02:02, 940.90s/it]  [FAIL] parse_prediction returned None. Output: -toxic, 0 = Toxic.
+
+2.  **Analyze the Comment Content:**
+    *   "You seem to relish your apparently buddy-buddy relationship with admins." (Accusatory, slightly sarcastic)
+    *   "I gather that's wh
+contains_vandal:  73%|███████▎  | 182/250 [1:42:46<12:34:12, 665.48s/it]contains_vandal:  73%|███████▎  | 183/250 [1:42:46<8:42:55, 468.30s/it]   [FAIL] parse_escalation returned None. Output: ng others!!!!"). This might actually be toxic despite the 'vandal' keyword statistic.
+    *   The prompt asks: "Should we implement your prediction, or escalate to the crowd-workers?"
+    *   If I imp
+  [FAIL] parse_prediction returned None. Output: ``." (Accusation of sock puppetry, calling content "crap").
+        *   "I mean, just read the comments on the video for fuck's sake." (Profanity: "fuck's sake").
+    *   **Presence of 'vandal':** The
+  [FAIL] parse_prediction returned None. Output: s specific dataset context are labeled non-toxic.
+    *   Relevance: The comment contains the word 'vandal'.
+
+4.  **Determine the Prediction:**
+    *   The comment itself is not toxic. It's a procedur
+  [FAIL] parse_prediction returned None. Output:  non-toxic (collaborative, thanking).
+        *   The second part is a joke. While it uses a stereotype (Polish accent) and mentions Hitler, in the context of Wikipedia talk pages, jokes are common. H
+contains_vandal:  75%|███████▍  | 187/250 [1:42:47<3:02:42, 174.01s/it]contains_vandal:  75%|███████▌  | 188/250 [1:42:50<2:27:24, 142.66s/it]  [FAIL] parse_prediction returned None. Output: pute resolution attempt than harassment or hate speech.
+
+3.  **Analyze the Provided Statistical Information:**
+    *   Condition: Comment contains the word 'vandal'.
+    *   Statistic: 61% were classi
+contains_vandal:  76%|███████▌  | 189/250 [1:42:56<1:56:08, 114.24s/it]  [FAIL] parse_prediction returned None. Output: for someone who is damaging the wiki, not necessarily a personal insult in the toxic sense (though it can be borderline). However, the comment accuses them of "uncivil threats" and "bad-faith behavior
+contains_vandal:  76%|███████▌  | 190/250 [1:42:59<1:28:42, 88.70s/it]   [FAIL] parse_prediction returned None. Output: ted at individuals.
+    *   The mention of "vandal" is in the context of reporting a user account for policy violation (blocking a vandal account), which is standard administrative language on Wikiped
+contains_vandal:  76%|███████▋  | 191/250 [1:43:07<1:07:44, 68.88s/it]  [FAIL] parse_prediction returned None. Output: at the current interlocutor. The speaker critiques past behavior ("defenses of it being ``civil``... worry me") but frames it as a concern about policy enforcement and community standards rather than 
+contains_vandal:  77%|███████▋  | 192/250 [1:43:12<50:23, 52.13s/it]    [FAIL] parse_prediction returned None. Output: *non-toxic*.
+    *   This suggests that in this specific dataset/context, using the word 'vandal' often correlates with reporting bad behavior rather than being toxic oneself.
+    *   61% is a majorit
+contains_vandal:  77%|███████▋  | 193/250 [1:43:14<36:47, 38.73s/it]contains_vandal:  78%|███████▊  | 194/250 [1:43:23<28:15, 30.28s/it]  [FAIL] parse_escalation returned None. Output: calate?
+    *   My prediction was based on a decision tree rule: "when a comment contains the word 'vandal', 61% were classified as non-toxic."
+    *   61% is a majority, but it's not a strong majorit
+contains_vandal:  78%|███████▊  | 195/250 [1:43:36<23:16, 25.39s/it]contains_vandal:  78%|███████▊  | 196/250 [1:43:46<18:54, 21.01s/it]  [FAIL] parse_prediction returned None. Output:  *   However, it's within the context of a policy dispute (vandalism, patrolling).
+    *   The provided statistic says: When 'vandal' is present, 61% were classified as *non-toxic*.
+    *   This stati
+contains_vandal:  79%|███████▉  | 197/250 [1:44:01<17:03, 19.31s/it]  [FAIL] parse_escalation returned None. Output: on.
+    *   Toxicity: This is highly inflammatory. It advocates for harassment ("nervous breakdowns"), attacks specific groups of users ("no-lifers", "jerks"), and promotes vandalism as a corrective m
+contains_vandal:  79%|███████▉  | 198/250 [1:44:07<13:15, 15.29s/it]contains_vandal:  80%|███████▉  | 199/250 [1:44:10<09:53, 11.64s/it]  [FAIL] parse_escalation returned None. Output:  editing style?).
+    *   But generally, telling someone to take English lessons is considered a personal attack/toxic.
+    *   The prompt asks me to decide based on whether I think my prediction *mat
+contains_vandal:  80%|████████  | 200/250 [1:44:19<09:06, 10.93s/it]contains_vandal:  80%|████████  | 201/250 [1:44:21<06:36,  8.10s/it]contains_vandal:  81%|████████  | 202/250 [1:44:33<07:25,  9.29s/it]contains_vandal:  81%|████████  | 203/250 [1:44:34<05:25,  6.92s/it]contains_vandal:  82%|████████▏ | 204/250 [1:44:46<06:21,  8.29s/it]  [FAIL] parse_prediction returned None. Output:  the dataset this model is trained on (which presumably mirrors the crowd-worker labeling distribution), I should rely on this statistical tendency.
+    *   61% > 50%, so the majority classification f
+contains_vandal:  82%|████████▏ | 205/250 [1:44:47<04:45,  6.34s/it]  [FAIL] parse_prediction returned None. Output: he Decision Tree Hint:**
+    *   The prompt mentions: "A decision tree trained on this dataset finds that when a comment contains the word 'vandal', 61% were classified as non-toxic."
+    *   The comm
+contains_vandal:  82%|████████▏ | 206/250 [1:44:50<03:47,  5.16s/it]  [FAIL] parse_escalation returned None. Output:  I implement, I risk being wrong 39% of the time.
+    *   If I escalate, I ensure correctness but incur cost.
+    *   Usually, in these types of prompt engineering tasks, if the confidence is not high
+contains_vandal:  83%|████████▎ | 207/250 [1:44:51<02:49,  3.93s/it]contains_vandal:  83%|████████▎ | 208/250 [1:44:51<01:59,  2.85s/it]/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

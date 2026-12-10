@@ -8,9 +8,26 @@ matplotlib.use('Agg')
 from sklearn.linear_model import LinearRegression
 
 DATA_DIR = 'results/study3'
-OUT_PATH = 'paper/colm/figures/pstar_ahat_bars.png'
+OUT_PATH = 'paper/ds/figures/pstar_ahat_bars.png'
 
 ALL_DATASETS = ['HotelBookings', 'LendingClub', 'WikipediaToxicity', 'MovieLens']
+
+# GPT-5-mini: the paper's baseline is minimal reasoning (files tagged _noreason), evaluated on the
+# three datasets it was run on at that setting; MovieLens was excluded (content filter), as in Table 1.
+VARIANT = {'gpt-5-mini': 'nothink_noreason'}
+DATASETS_FOR = {'gpt-5-mini': ['HotelBookings', 'LendingClub', 'WikipediaToxicity']}
+
+
+def datasets_for(tag):
+    return DATASETS_FOR.get(tag, ALL_DATASETS)
+
+
+def hint_file(ds, tag):
+    return f'{DATA_DIR}/{ds}_summary_{VARIANT.get(tag, "nothink")}_{tag}.csv'
+
+
+def nohint_file(ds, tag):
+    return f'{DATA_DIR}/{ds}_summary_{VARIANT.get(tag, "nothink")}_nohint_{tag}.csv'
 
 models = [
     ('Qwen3.5-4B', 'Qwen3.5-4B'),
@@ -31,9 +48,9 @@ models = [
 results = []
 for name, tag in models:
     hint_frames = []
-    for ds in ALL_DATASETS:
+    for ds in datasets_for(tag):
         try:
-            df = pd.read_csv(f'{DATA_DIR}/{ds}_summary_nothink_{tag}.csv')
+            df = pd.read_csv(hint_file(ds, tag))
             if not df.empty:
                 df['dataset'] = ds
                 hint_frames.append(df)
@@ -47,9 +64,9 @@ for name, tag in models:
     pstar = (0.5 - intercept) / slope if slope != 0 else None
 
     nohint_frames = []
-    for ds in ALL_DATASETS:
+    for ds in datasets_for(tag):
         try:
-            df = pd.read_csv(f'{DATA_DIR}/{ds}_summary_nothink_nohint_{tag}.csv')
+            df = pd.read_csv(nohint_file(ds, tag))
             if not df.empty: nohint_frames.append(df)
         except: pass
     ahat = None

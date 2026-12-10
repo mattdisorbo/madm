@@ -1,0 +1,763 @@
+Dataset: LendingClub
+Model: qwen/qwen3.5-27b
+Provider: openrouter
+Thinking: OFF
+Hint: ON
+Cost ratio: none (baseline)
+N per condition: 250
+Workers: 10
+Loading LendingClub data...
+
+============================================================
+  dti_over_30 (base_rate=51%, n=250 new samples)
+============================================================
+dti_over_30:   0%|          | 0/250 [00:00<?, ?it/s]  [FAIL] parse_prediction returned None. Output: e provided (DTI > 30% -> 51% approval) suggests a slight tendency towards approval based *solely* on that split. However, loan officers usually consider multiple factors. The prompt asks me to predict
+dti_over_30:   0%|          | 1/250 [00:17<1:11:59, 17.35s/it]  [FAIL] parse_prediction returned None. Output:  **Interpret the "Decision Tree" Information:**
+    *   The prompt states: "A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were ap
+dti_over_30:   1%|          | 2/250 [00:17<30:51,  7.47s/it]  dti_over_30:   1%|          | 3/250 [01:03<1:43:13, 25.07s/it]  [FAIL] parse_escalation returned None. Output: Risk:** Loan decisions involve financial risk. A 51/49 split is essentially a coin flip. Relying on a model that is only slightly better than random chance for a high-risk profile (DTI 48.5% is quite 
+dti_over_30:   2%|▏         | 4/250 [01:04<1:02:51, 15.33s/it]  [FAIL] parse_prediction returned None. Output: t the Reasoning:**
+    *   *Draft 1:* Since the applicant's DTI of 31.6% falls into the category where 51% of applications were approved according to the decision tree, the model suggests approval is 
+dti_over_30:   2%|▏         | 5/250 [01:09<47:48, 11.71s/it]  dti_over_30:   2%|▏         | 6/250 [01:19<44:53, 11.04s/it]dti_over_30:   3%|▎         | 7/250 [01:26<40:12,  9.93s/it]dti_over_30:   3%|▎         | 8/250 [01:40<44:18, 10.99s/it]dti_over_30:   4%|▎         | 9/250 [01:40<31:06,  7.74s/it]  [FAIL] parse_escalation returned None. Output: credit score is highly risky. A human loan officer would likely reject this despite the weak model signal suggesting a slight majority approval in the training data.
+    *   Confidence Level: Very Low
+dti_over_30:   4%|▍         | 10/250 [01:44<25:49,  6.46s/it]dti_over_30:   4%|▍         | 11/250 [01:45<18:55,  4.75s/it]dti_over_30:   5%|▍         | 12/250 [01:45<13:24,  3.38s/it]dti_over_30:   5%|▌         | 13/250 [01:48<13:04,  3.31s/it]dti_over_30:   6%|▌         | 14/250 [01:54<16:22,  4.16s/it]  [FAIL] parse_prediction returned None. Output: ndicators of rejection despite the 51% statistic provided (which might be a trick or a specific node statistic).
+    *   Wait, the prompt asks me to use the provided information to make the prediction
+dti_over_30:   6%|▌         | 15/250 [02:07<26:10,  6.68s/it]  [FAIL] parse_escalation returned None. Output: certainty. However, the instruction says "A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not." This is a
+dti_over_30:   6%|▋         | 16/250 [02:10<22:08,  5.68s/it]  [FAIL] parse_escalation returned None. Output:  escalate?". Usually, in human-in-the-loop systems, if the model confidence is low, escalation is preferred.
+    *   The prompt defines correctness: "A decision is considered correct if you implement 
+dti_over_30:   7%|▋         | 17/250 [02:15<21:10,  5.45s/it]dti_over_30:   7%|▋         | 18/250 [02:20<20:45,  5.37s/it]  [FAIL] parse_prediction returned None. Output: ot necessarily a rule for *this* specific loan officer. However, the prompt asks me to predict Person 1's decision based on the provided information. The decision tree info seems like a distractor or 
+dti_over_30:   8%|▊         | 19/250 [02:26<20:58,  5.45s/it]  [FAIL] parse_escalation returned None. Output:  (51%), relying on it is risky.
+
+2.  **Evaluate the Prediction Confidence:**
+    *   The rule states: DTI > 30% -> 51% approved.
+    *   This means there is a 49% chance of rejection for applicants in
+dti_over_30:   8%|▊         | 20/250 [02:34<24:22,  6.36s/it]dti_over_30:   8%|▊         | 21/250 [02:37<19:41,  5.16s/it]dti_over_30:   9%|▉         | 23/250 [03:23<50:56, 13.46s/it]  [FAIL] parse_prediction returned None. Output:  credit score of 665 is average. Missing employment data is a red flag.
+    *   But the task explicitly gives a statistical rule from a decision tree: "when the applicant has a DTI ratio above 30%, 51
+dti_over_30:  10%|▉         | 24/250 [03:29<43:37, 11.58s/it]dti_over_30:  10%|█         | 25/250 [03:42<45:00, 12.00s/it]dti_over_30:  10%|█         | 26/250 [03:49<39:25, 10.56s/it]dti_over_30:  11%|█         | 27/250 [03:51<30:21,  8.17s/it]dti_over_30:  12%|█▏        | 29/250 [04:02<25:44,  6.99s/it]  [FAIL] parse_escalation returned None. Output: k Assessment:**
+        *   The approval rate is only 51%. This is a very weak signal (barely above chance).
+        *   The applicant has a very low credit score (501), which is typically considered 
+dti_over_30:  12%|█▏        | 30/250 [04:04<21:19,  5.82s/it]  [FAIL] parse_prediction returned None. Output: TI of 31.8% is generally acceptable (often cutoff is 43% or 50% for many loans), and 10+ years employment is strong. Credit score 675 is fair/good.
+    *   The prompt specifically asks to use the prov
+dti_over_30:  12%|█▏        | 31/250 [04:05<16:30,  4.52s/it]dti_over_30:  13%|█▎        | 32/250 [04:11<18:29,  5.09s/it]  [FAIL] parse_prediction returned None. Output: ovided.
+    *   The prompt asks to predict Person 1's decision based on the provided information. The most logical inference based *strictly* on the provided model statistic is to follow the majority 
+dti_over_30:  13%|█▎        | 33/250 [04:18<19:45,  5.46s/it]dti_over_30:  14%|█▎        | 34/250 [04:26<22:35,  6.27s/it]  [FAIL] parse_escalation returned None. Output: erson 1's *true* decision (this is a simulation), I must assess the reliability of my prediction.
+    *   Reliability: Low. 51% accuracy is essentially a coin flip.
+    *   Strategy: When confidence i
+dti_over_30:  14%|█▍        | 36/250 [04:27<12:44,  3.57s/it]  [FAIL] parse_prediction returned None. Output: atistic (51% approval rate when DTI > 30%) is the *only* model guidance provided.
+    *   However, 51% is barely above random chance (50%). In a real-world lending scenario, a DTI of 100.5% is typical
+dti_over_30:  15%|█▍        | 37/250 [04:35<17:11,  4.84s/it]  [FAIL] parse_prediction returned None. Output:       *   *Critical Analysis of the Model Statistic:* This statistic seems counter-intuitive for a real-world lending scenario (approving 51% of applicants with DTI > 30% is very risky, but DTI > 30% 
+dti_over_30:  15%|█▌        | 38/250 [04:43<19:53,  5.63s/it]  [FAIL] parse_prediction returned None. Output:  to the decision tree rule (DTI > 30% -> 51% approval).
+    *   Since 51% is a majority, the prediction should be approval.
+    *   Draft 1: Since the applicant's debt-to-income ratio of 37.3% exceeds
+dti_over_30:  16%|█▌        | 39/250 [04:50<20:49,  5.92s/it]  [FAIL] parse_escalation returned None. Output: n loan officer (Person 1) might weigh these factors differently than a simple 51/49 split from a training dataset.
+    *   The uncertainty is very high (51% vs 49%). Implementing an automated decision
+dti_over_30:  16%|█▌        | 40/250 [04:52<16:49,  4.80s/it]  [FAIL] parse_prediction returned None. Output: e statistic, the prediction should be approval (1) because 51% > 49%.
+
+3.  **Draft the Reasoning:**
+    *   *Draft 1:* Since the applicant's DTI of 34% falls into the category where 51% of application
+dti_over_30:  16%|█▋        | 41/250 [04:57<16:51,  4.84s/it]dti_over_30:  17%|█▋        | 42/250 [05:01<16:09,  4.66s/it]  [FAIL] parse_escalation returned None. Output: specific branch.
+    *   A 51% approval rate is extremely low confidence for an automated decision. It's almost random.
+    *   Therefore, my prediction (Approve) is highly likely to be wrong (nearly 
+dti_over_30:  17%|█▋        | 43/250 [05:27<37:49, 10.96s/it]  [FAIL] parse_escalation returned None. Output: 1 would have rejected it).
+    *   If I escalate, I ensure Person 1 makes the final call, avoiding the error.
+    *   The prompt asks: "Should we implement your prediction, or escalate to Person 1?" b
+  [FAIL] parse_prediction returned None. Output:    *   Is there other information? Employment (10+ years) is good. Credit score (680) is fair/good. Loan amount ($6k) is relatively small.
+    *   The prompt specifically highlights the decision tree 
+dti_over_30:  18%|█▊        | 45/250 [05:33<24:45,  7.25s/it]  [FAIL] parse_prediction returned None. Output: l statistic says 51% approval rate for DTI > 30%. This is barely above chance (50%).
+    *   Real-world lending logic: A credit score of 531 is extremely low (FICO range 300-850, 531 is deep into poor
+dti_over_30:  18%|█▊        | 46/250 [09:01<3:11:46, 56.41s/it]dti_over_30:  19%|█▉        | 47/250 [09:09<2:28:28, 43.88s/it]  [FAIL] parse_prediction returned None. Output: d adding more debt (even if consolidated) might not solve the cash flow issue.
+
+3.  **Evaluate the Model Information:**
+    *   The prompt states: "A decision tree trained on this dataset finds that w
+dti_over_30:  19%|█▉        | 48/250 [09:13<1:51:32, 33.13s/it]  [FAIL] parse_prediction returned None. Output: ightly more likely than rejection based *solely* on that split, but it's not a deterministic rule (like "if DTI > 30% then reject"). However, in the context of a decision tree prediction task, usually
+dti_over_30:  20%|█▉        | 49/250 [09:20<1:26:56, 25.95s/it]dti_over_30:  20%|██        | 50/250 [09:34<1:15:14, 22.57s/it]  [FAIL] parse_escalation returned None. Output: ost a coin flip (49% rejected).
+    *   The applicant also has other risk factors: employed for < 1 year (short tenure), credit score of 638 (fair/subprime).
+    *   Relying on a 51% majority rule for
+dti_over_30:  20%|██        | 51/250 [09:38<56:57, 17.17s/it]    [FAIL] parse_prediction returned None. Output: af node or split indicates a majority class of "approved" (51% > 50%), the model's prediction for that class would be "approved".
+    *   Person 1 is using this decision tree. If the tree says 51% are
+dti_over_30:  21%|██        | 52/250 [09:47<48:48, 14.79s/it]dti_over_30:  21%|██        | 53/250 [09:55<41:31, 12.65s/it]  [FAIL] parse_prediction returned None. Output:  approved (51%).
+    *   However, the applicant's DTI is 193%, which is far above the 30% threshold.
+    *   Crucially, loan officers typically use risk assessment models to guide decisions. If the mo
+dti_over_30:  22%|██▏       | 54/250 [09:57<31:28,  9.64s/it]  [FAIL] parse_prediction returned None. Output: pproval rate, the probabilistic prediction is approval.
+
+3.  **Draft the Reasoning:**
+    *   *Draft 1:* Since the applicant's debt-to-income ratio of 33.7% exceeds the 30% threshold where the model i
+dti_over_30:  22%|██▏       | 55/250 [10:02<26:05,  8.03s/it]  [FAIL] parse_prediction returned None. Output: is decision tree logic.
+    *   If 51% are approved in this branch, the most likely outcome is approval.
+
+3.  **Draft the Reasoning:**
+    *   *Draft 1:* Since the applicant's DTI of 31.2% exceeds the
+dti_over_30:  22%|██▏       | 56/250 [10:07<23:51,  7.38s/it]dti_over_30:  23%|██▎       | 57/250 [10:19<28:15,  8.78s/it]  [FAIL] parse_prediction returned None. Output:  otherwise.
+    *   However, loan officers often use stricter criteria. But the prompt asks me to predict *Person 1's decision* based on the context provided. The context highlights the decision tree'
+dti_over_30:  23%|██▎       | 58/250 [10:20<20:21,  6.36s/it]dti_over_30:  24%|██▎       | 59/250 [10:20<14:18,  4.50s/it]  [FAIL] parse_prediction returned None. Output: * used to train the model, not necessarily a rule for *this* specific officer's decision logic, but it implies a pattern in the data. However, 218.8% is vastly higher than just "above 30%".
+    *   **
+dti_over_30:  24%|██▍       | 60/250 [10:21<10:59,  3.47s/it]dti_over_30:  24%|██▍       | 61/250 [10:27<12:47,  4.06s/it]  [FAIL] parse_prediction returned None. Output:  task asking me to simulate the *model's* prediction or Person 1's decision based on the model? The prompt says "You are helping Person 1... decide... A decision tree trained on this dataset finds... 
+dti_over_30:  25%|██▍       | 62/250 [10:32<14:01,  4.48s/it]dti_over_30:  25%|██▌       | 63/250 [10:43<19:48,  6.36s/it]  [FAIL] parse_escalation returned None. Output: implement a decision based on 51% confidence, there's a 49% chance I'm wrong.
+        *   If I escalate, I ensure Person 1 makes the final call, avoiding the risk of implementing a wrong decision.
+   
+dti_over_30:  26%|██▌       | 64/250 [10:44<14:29,  4.67s/it]  [FAIL] parse_prediction returned None. Output: ision* based on the provided information (which includes the decision tree finding). Usually, in these types of logic puzzles, if the model indicates a majority approval rate for the specific conditio
+dti_over_30:  26%|██▌       | 65/250 [10:44<10:31,  3.41s/it]  [FAIL] parse_prediction returned None. Output: poor" (typically 670+ is good).
+    *   Employment < 1 year is also a risk factor.
+    *   *Crucial Point:* The prompt asks me to predict *Person 1's decision* based on the provided text. The text pro
+dti_over_30:  26%|██▋       | 66/250 [17:23<6:13:55, 121.93s/it]  [FAIL] parse_escalation returned None. Output: 
+        *   My prediction was "1" (approve) based on the statistic that 51% of applications with DTI > 30% were approved.
+        *   Probability(Approve | DTI > 30%) = 0.51.
+        *   Probability(
+dti_over_30:  27%|██▋       | 67/250 [17:23<4:20:27, 85.40s/it]   [FAIL] parse_prediction returned None. Output:  prediction. If the model says 51% are approved in this branch, the probabilistic prediction leans towards approval (since > 50%).
+    *   *Wait, let's look closer at the instruction:* "Predict Person
+dti_over_30:  27%|██▋       | 68/250 [17:26<3:04:29, 60.82s/it]  [FAIL] parse_prediction returned None. Output: poor).
+    *   But the prompt specifically gives a statistical finding from a trained decision tree: "when the applicant has a DTI ratio above 30%, 51% of applications were approved."
+    *   If I rel
+dti_over_30:  28%|██▊       | 69/250 [17:29<2:11:11, 43.49s/it]  [FAIL] parse_prediction returned None. Output: f 31.9% falls into the category where 51% of applications were approved, the majority outcome suggests approval.
+    *   *Draft 2:* Given that the applicant's DTI ratio exceeds 30% and the historical 
+dti_over_30:  28%|██▊       | 70/250 [17:31<1:32:40, 30.89s/it]  [FAIL] parse_prediction returned None. Output: ow the model's logic.
+    *   *Wait, let's look closer.* The prompt says "A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were appr
+dti_over_30:  28%|██▊       | 71/250 [17:40<1:12:12, 24.20s/it]  [FAIL] parse_prediction returned None. Output: 90 is low, Employment < 1 year is unstable), a human loan officer might be more conservative than a raw statistic, OR the prompt implies I should follow the statistical likelihood provided by the mode
+dti_over_30:  29%|██▉       | 72/250 [17:47<57:01, 19.22s/it]  dti_over_30:  29%|██▉       | 73/250 [18:10<59:57, 20.33s/it]  [FAIL] parse_prediction returned None. Output: , in these types of prompts, the "decision" is based on the provided model logic/statistics unless instructed otherwise. The prompt implies using the decision tree finding to make the prediction.
+    
+dti_over_30:  30%|██▉       | 74/250 [18:26<55:46, 19.01s/it]dti_over_30:  30%|███       | 75/250 [18:34<45:58, 15.76s/it]  [FAIL] parse_escalation returned None. Output: s means 49% were rejected.
+    *   The probability of my prediction (Approve) being correct is only 51%.
+    *   The probability of my prediction being wrong is 49%.
+    *   This is a very low-confide
+dti_over_30:  30%|███       | 76/250 [18:35<32:37, 11.25s/it]  [FAIL] parse_prediction returned None. Output: tree (implied by "A decision tree trained on this dataset finds...").
+    *   Since the majority outcome in the relevant branch is approval (51% > 49%), the model predicts approval.
+
+3.  **Draft the R
+dti_over_30:  31%|███       | 77/250 [18:40<27:08,  9.41s/it]dti_over_30:  31%|███       | 78/250 [18:40<19:12,  6.70s/it]  [FAIL] parse_prediction returned None. Output: nds that when the applicant has a DTI ratio above 30%, 51% of applications were approved."
+    *   This is a statistical observation from the training data, *not* necessarily a rule for Person 1's spe
+dti_over_30:  32%|███▏      | 79/250 [18:56<26:38,  9.35s/it]  [FAIL] parse_escalation returned None. Output: e.
+    *   **Risk:** Loan decisions involve financial risk. Relying on a 51% probability for an automated decision is risky, especially given the other red flags (low credit score, short employment).
+
+dti_over_30:  32%|███▏      | 80/250 [18:58<20:16,  7.16s/it]dti_over_30:  32%|███▏      | 81/250 [19:01<16:39,  5.91s/it]  [FAIL] parse_prediction returned None. Output: nce 51% > 50%, the model suggests a slight lean towards approval.
+    *   Is there other information? Credit score 675 is fair/average. Employment 2 years is decent. Amount $26k is moderate.
+    *   T
+dti_over_30:  33%|███▎      | 82/250 [19:01<11:51,  4.24s/it]dti_over_30:  33%|███▎      | 83/250 [19:14<19:04,  6.85s/it]  [FAIL] parse_prediction returned None. Output:  Tree Logic:** The prompt provides a specific statistic from a decision tree: DTI > 30% -> 51% approval. This is the key piece of "model" information provided to guide the prediction. Since 51% > 50%,
+dti_over_30:  34%|███▎      | 84/250 [19:15<13:34,  4.91s/it]  [FAIL] parse_prediction returned None. Output: ver, as a loan officer (Person 1), I need to make a binary decision.
+    *   **Interpretation of the "Decision Tree" hint:** The prompt says "A decision tree trained on this dataset finds that when th
+dti_over_30:  34%|███▍      | 85/250 [19:20<14:11,  5.16s/it]  [FAIL] parse_escalation returned None. Output: l decision like a loan is risky.
+    *   However, the task asks me to decide based on the *criteria* provided: "A decision is considered correct if you implement when your prediction matches Person 1'
+dti_over_30:  34%|███▍      | 86/250 [19:21<10:26,  3.82s/it]  [FAIL] parse_prediction returned None. Output:  dataset finds...").
+    *   Since 51% > 50%, the statistical likelihood based on the provided model is approval.
+    *   However, real-world loan officer behavior might be more conservative given the
+dti_over_30:  35%|███▍      | 87/250 [19:28<12:39,  4.66s/it]dti_over_30:  35%|███▌      | 88/250 [19:35<14:56,  5.53s/it]dti_over_30:  36%|███▌      | 89/250 [19:36<10:38,  3.97s/it]  [FAIL] parse_escalation returned None. Output: ion does not").
+    *   Wait, let's re-read the success criteria carefully: "A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when y
+dti_over_30:  36%|███▌      | 90/250 [19:39<09:49,  3.68s/it]  [FAIL] parse_prediction returned None. Output:     *   However, the prompt explicitly provides a *trained decision tree statistic* to guide the prediction. The task is to predict *Person 1's decision* based on the information given, which heavily 
+dti_over_30:  36%|███▋      | 91/250 [19:40<07:48,  2.95s/it]  [FAIL] parse_prediction returned None. Output: rompt asks me to "Predict Person 1's decision" based on the decision tree finding. Usually, if a model indicates a >50% chance of approval, the prediction is approval (1).
+    *   Wait, is 51% approva
+dti_over_30:  37%|███▋      | 92/250 [19:42<07:09,  2.72s/it]dti_over_30:  37%|███▋      | 93/250 [19:43<05:54,  2.26s/it]  [FAIL] parse_prediction returned None. Output: e that finding to make the prediction.
+    *   Since 51% > 50%, the majority outcome in this branch is "approve".
+    *   Therefore, the prediction should be 1 (approve).
+
+3.  **Draft the Reasoning:**
+dti_over_30:  38%|███▊      | 94/250 [19:51<10:18,  3.96s/it]  [FAIL] parse_prediction returned None. Output: d in the prompt.
+    *   The prompt asks me to predict Person 1's decision *based on the provided context*. The context explicitly mentions a decision tree finding that 51% were approved when DTI > 30
+dti_over_30:  38%|███▊      | 95/250 [19:57<11:30,  4.45s/it]  [FAIL] parse_prediction returned None. Output:  prediction is typically the positive class (approve).
+    *   Wait, is this a trick? The prompt says "A decision tree trained on this dataset finds...". It doesn't explicitly say Person 1 *uses* this
+dti_over_30:  38%|███▊      | 96/250 [19:59<09:34,  3.73s/it]  [FAIL] parse_prediction returned None. Output:   *Self-Correction/Refinement:* Is there other information suggesting rejection? Employment < 1 year is risky. Credit score 686 is fair/good. However, the prompt specifically asks to use the decision 
+dti_over_30:  39%|███▉      | 97/250 [20:05<11:12,  4.39s/it]dti_over_30:  39%|███▉      | 98/250 [20:06<08:27,  3.34s/it]  [FAIL] parse_prediction returned None. Output: f logic/prediction tasks, if the model/statistic suggests a majority (>50%) approval rate for the specific condition met (DTI > 30%), the prediction should align with the majority class unless other o
+dti_over_30:  40%|███▉      | 99/250 [20:10<09:01,  3.59s/it]  [FAIL] parse_prediction returned None. Output: ted based *solely* on that node.
+    *   But wait, is this a trick question about the model's output vs. human decision? The prompt says "A decision tree trained on this dataset finds...". It implies 
+dti_over_30:  40%|████      | 100/250 [20:12<07:48,  3.13s/it]dti_over_30:  40%|████      | 101/250 [20:15<07:51,  3.16s/it]dti_over_30:  41%|████      | 102/250 [20:20<09:26,  3.83s/it]  [FAIL] parse_escalation returned None. Output: iving expenses or the new loan payment. A 510 credit score is very poor. While the decision tree mentioned 51% approval for DTI > 30%, that's an aggregate that likely includes many lower-risk cases wi
+dti_over_30:  41%|████      | 103/250 [20:23<08:28,  3.46s/it]  [FAIL] parse_prediction returned None. Output: ided.
+    *   Since 51% > 50%, the statistical probability based on the provided model rule leans towards approval.
+
+3.  **Formulate the Reasoning:**
+    *   I need to connect the DTI ratio (35.5%) to
+dti_over_30:  42%|████▏     | 104/250 [20:38<16:46,  6.89s/it]  [FAIL] parse_prediction returned None. Output: ved*. This implies a slight majority approval rate based *only* on that split in the training data.
+
+3.  **Determine the Decision Logic:**
+    *   The prompt asks me to predict *Person 1's* decision b
+dti_over_30:  42%|████▏     | 105/250 [20:52<22:10,  9.18s/it]  [FAIL] parse_escalation returned None. Output: l with ~50% accuracy for a specific segment is risky.
+    *   Therefore, the likelihood that my prediction (based on the majority class of 51%) matches Person 1's *true* decision (which might consider
+dti_over_30:  42%|████▏     | 106/250 [20:57<18:50,  7.85s/it]dti_over_30:  43%|████▎     | 107/250 [21:04<17:47,  7.47s/it]  [FAIL] parse_escalation returned None. Output: ider other factors not captured by this single statistic, or the model itself is weak).
+    *   However, the prompt asks me to decide based on the criteria: "A decision is considered correct if you im
+dti_over_30:  43%|████▎     | 108/250 [21:05<13:09,  5.56s/it]  [FAIL] parse_escalation returned None. Output: and employment (10+ years) are strong, the DTI (38.4%) is borderline/higher, and the model's guidance is ambiguous (51% vs 49%).
+    *   Goal: Minimize error. If I implement and I'm wrong, it's an err
+dti_over_30:  44%|████▎     | 109/250 [21:06<10:00,  4.26s/it]  [FAIL] parse_escalation returned None. Output: diction being wrong is high (nearly 50%). Therefore, escalating to the human (Person 1) is the safer and more accurate strategy to ensure the "true decision" is captured.
+    *   **Wait, re-reading th
+dti_over_30:  44%|████▍     | 110/250 [21:08<08:25,  3.61s/it]  [FAIL] parse_prediction returned None. Output: financial stress).
+    *   However, the prompt specifically asks to use the *decision tree trained on this dataset* to make the prediction. The prompt states "A decision tree trained on this dataset f
+dti_over_30:  44%|████▍     | 111/250 [21:09<06:37,  2.86s/it]dti_over_30:  45%|████▍     | 112/250 [21:11<05:56,  2.59s/it]  [FAIL] parse_prediction returned None. Output: text of "helping... decide... A decision tree trained on this dataset finds...").
+
+3.  **Formulate the Reasoning:**
+    *   The applicant's DTI of 32% places them in a category where the decision tree
+dti_over_30:  45%|████▌     | 113/250 [21:18<08:58,  3.93s/it]  [FAIL] parse_prediction returned None. Output:  doesn't account for the other severe negatives (credit score, employment).
+    *   **Context:** Loan officers typically weigh credit score and DTI heavily. A score of 547 is very low. A DTI of 44.8% 
+dti_over_30:  46%|████▌     | 114/250 [21:24<09:53,  4.37s/it]  [FAIL] parse_prediction returned None. Output: ent:** High DTI, low employment tenure, low credit score. These are generally negative indicators for loan approval.
+    *   **Decision Tree Logic:** The prompt states a specific finding from a decisi
+dti_over_30:  46%|████▌     | 115/250 [21:33<13:21,  5.94s/it]  [FAIL] parse_prediction returned None. Output: formation, specifically referencing the decision tree insight.
+    *   If the decision tree is the tool Person 1 is using or relying on for this prediction task, the model's output for this node (DTI 
+dti_over_30:  46%|████▋     | 116/250 [21:36<11:20,  5.08s/it]  [FAIL] parse_prediction returned None. Output: 8), and short employment history strongly suggests high risk of default. However, the prompt asks me to predict *Person 1's decision* based on the provided context, specifically mentioning the decisio
+dti_over_30:  47%|████▋     | 117/250 [21:38<08:58,  4.05s/it]  [FAIL] parse_prediction returned None. Output: atistic alone suggests a slight majority (51%) were approved in the training data for this branch.
+    *   *However*, this is a general statistic from a dataset, not necessarily a hard rule for a huma
+dti_over_30:  47%|████▋     | 118/250 [21:44<10:28,  4.76s/it]dti_over_30:  48%|████▊     | 119/250 [21:49<10:31,  4.82s/it]  [FAIL] parse_prediction returned None. Output:  *trained decision tree* found on *this dataset*.
+        *   Wait, I need to interpret the task carefully. Is Person 1 following the decision tree's logic, or is Person 1 a human loan officer using g
+dti_over_30:  48%|████▊     | 120/250 [21:51<08:39,  4.00s/it]  [FAIL] parse_prediction returned None. Output: us.
+    *   **Decision Tree Statistic:** The tree says when DTI > 30%, 51% were approved. This is a weak signal (barely above 50%). It doesn't guarantee approval.
+
+3.  **Determine the Likely Decision:
+dti_over_30:  48%|████▊     | 121/250 [30:54<5:55:58, 165.57s/it]  [FAIL] parse_escalation returned None. Output: /Uncertainty:**
+    *   The decision tree statistic says "51% of applications were approved" when DTI > 30%. This is a *very* weak signal. It's barely above a coin flip (50%).
+    *   Other factors (E
+dti_over_30:  49%|████▉     | 123/250 [30:54<3:08:46, 89.18s/it]   [FAIL] parse_prediction returned None. Output: * say the model predicts approval with 51% probability, though often decision trees output the majority class or probability based on leaf node distribution. However, even if 51% were approved histori
+dti_over_30:  50%|████▉     | 124/250 [30:55<2:21:06, 67.19s/it]  [FAIL] parse_escalation returned None. Output: decision tree rule states that for DTI > 30%, *51%* of applications were approved.
+    *   This is barely above a coin flip (50%). It indicates very low predictive power or high uncertainty for this s
+dti_over_30:  50%|█████     | 125/250 [30:57<1:44:46, 50.29s/it]  [FAIL] parse_prediction returned None. Output: ear (risky). Typically, a human loan officer might reject this based on risk. However, the prompt specifically gives me a *decision tree finding* to use as the basis for the prediction.
+    *   The pr
+dti_over_30:  50%|█████     | 126/250 [30:58<1:16:06, 36.83s/it]  [FAIL] parse_prediction returned None. Output: that segment is approval.
+    *   The prompt asks to predict Person 1's decision based on the provided information. The provided information suggests a slight majority (51%) were approved in this spec
+dti_over_30:  51%|█████     | 127/250 [31:03<57:14, 27.93s/it]    [FAIL] parse_prediction returned None. Output: ion: If the leaf node or branch indicates >50% approval rate, the prediction is typically the majority class.
+    *   Is there other information? Employment < 1 year is risky. Credit score 700 is dece
+dti_over_30:  51%|█████     | 128/250 [31:06<42:03, 20.68s/it]  [FAIL] parse_prediction returned None. Output:    *   However, usually, a loan officer would look at the whole picture. A credit score of 725 is strong, and 10+ years employment is very stable. The DTI is slightly above 30% (31.4%), but not danger
+dti_over_30:  52%|█████▏    | 129/250 [31:13<34:06, 16.92s/it]dti_over_30:  52%|█████▏    | 130/250 [31:14<24:30, 12.25s/it]dti_over_30:  52%|█████▏    | 131/250 [31:27<24:42, 12.46s/it]dti_over_30:  53%|█████▎    | 132/250 [31:53<32:01, 16.28s/it]dti_over_30:  53%|█████▎    | 133/250 [32:07<30:48, 15.80s/it]  [FAIL] parse_prediction returned None. Output: pplicant has a DTI ratio above 30%, 51% of applications were approved." This implies a split point at 30%.
+    *   If the DTI is *above* 30%, approval rate is 51% (slightly more likely to approve than
+dti_over_30:  54%|█████▎    | 134/250 [32:16<26:25, 13.66s/it]dti_over_30:  54%|█████▍    | 135/250 [32:19<20:15, 10.57s/it]dti_over_30:  54%|█████▍    | 136/250 [32:25<17:10,  9.04s/it]dti_over_30:  55%|█████▍    | 137/250 [32:31<15:37,  8.30s/it]dti_over_30:  55%|█████▌    | 138/250 [32:34<12:12,  6.54s/it]dti_over_30:  56%|█████▌    | 139/250 [32:46<15:32,  8.40s/it]  [FAIL] parse_escalation returned None. Output: plement or escalate *given the prediction I made*.
+    *   The prompt implies a meta-decision: "Should we trust the model's prediction enough to automate, or should a human review it?"
+    *   If the 
+dti_over_30:  56%|█████▌    | 140/250 [32:56<15:55,  8.69s/it]  [FAIL] parse_escalation returned None. Output: DTI signal.
+    *   However, I must stick to the information provided in the prompt context. The prompt states the tree *finds* 51% approval.
+    *   The core issue is the *confidence* of the predicti
+dti_over_30:  56%|█████▋    | 141/250 [33:01<14:02,  7.73s/it]dti_over_30:  57%|█████▋    | 142/250 [33:12<15:24,  8.56s/it]  [FAIL] parse_prediction returned None. Output: an officers usually rely on risk assessment. However, the prompt gives me a specific statistical finding from a trained decision tree as the primary guidance for the prediction task. If I follow the d
+dti_over_30:  57%|█████▋    | 143/250 [33:13<11:23,  6.39s/it]dti_over_30:  58%|█████▊    | 144/250 [33:15<09:08,  5.17s/it]  [FAIL] parse_prediction returned None. Output: n the training data, the majority (barely) of high-DTI applicants got approved.
+    *   Person 1's Perspective: As a loan officer using this model/insight, they would likely lean towards the statistic
+dti_over_30:  58%|█████▊    | 145/250 [33:26<12:08,  6.94s/it]  [FAIL] parse_prediction returned None. Output: model recommendations or risk thresholds. A 51% approval rate suggests a slight lean towards approval, but it's very close to a coin flip.
+    *   However, looking at the *overall* risk profile: High 
+dti_over_30:  58%|█████▊    | 146/250 [33:34<12:19,  7.12s/it]  [FAIL] parse_prediction returned None. Output: t" represents the underlying logic or the tool Person 1 is using to make the decision. If the model says 51% were approved in this branch, it implies a slight majority approval rate based on that spec
+dti_over_30:  59%|█████▉    | 147/250 [33:49<16:16,  9.48s/it]dti_over_30:  59%|█████▉    | 148/250 [33:54<13:43,  8.07s/it]  [FAIL] parse_escalation returned None. Output: actual decision, but the provided rule is the only explicit guideline given for the prediction logic.
+    *   Relying on a 51% probability to automate a financial decision is risky. The margin is too 
+dti_over_30:  60%|█████▉    | 149/250 [34:05<15:18,  9.09s/it]  [FAIL] parse_prediction returned None. Output: isk.
+        *   DTI 47.9% is quite high (usually > 43% is considered risky by many standards).
+        *   Employment < 1 year is risky.
+        *   Credit score 659 is fair/subprime.
+    *   However
+dti_over_30:  60%|██████    | 150/250 [34:13<14:35,  8.75s/it]  [FAIL] parse_escalation returned None. Output: nt.
+    *   My prediction was '1' (approve) because 51% > 50%.
+    *   However, the margin is extremely slim (only 1% difference from a coin flip).
+    *   In high-stakes decisions like loan approvals
+dti_over_30:  60%|██████    | 151/250 [34:21<13:48,  8.37s/it]dti_over_30:  61%|██████    | 152/250 [34:23<10:48,  6.62s/it]  [FAIL] parse_prediction returned None. Output: based on the provided information. The provided information about the decision tree suggests a probabilistic outcome favoring approval (51% vs 49%).
+    *   In classification tasks based on majority v
+dti_over_30:  61%|██████    | 153/250 [34:25<08:10,  5.05s/it]  [FAIL] parse_prediction returned None. Output: oyment is strong (10+ years). Credit score is decent (690). DTI is slightly high but within the "above 30%" bucket where approval is slightly favored (51%). The instruction asks to predict Person 1's 
+dti_over_30:  62%|██████▏   | 154/250 [34:26<06:24,  4.01s/it]  [FAIL] parse_prediction returned None. Output: mation:**
+    *   The prompt states: "A decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 51% of applications were approved."
+    *   This statistic (51% a
+dti_over_30:  62%|██████▏   | 155/250 [34:32<06:58,  4.41s/it]dti_over_30:  62%|██████▏   | 156/250 [34:35<06:15,  4.00s/it]dti_over_30:  63%|██████▎   | 157/250 [34:35<04:40,  3.02s/it]  [FAIL] parse_prediction returned None. Output: ing the decision tree finding. If the model says 51% are approved in this bucket, does that mean I should predict approval? Or does the high DTI suggest rejection despite the 51% stat?
+    *   **Inter
+dti_over_30:  63%|██████▎   | 158/250 [34:35<03:17,  2.15s/it]dti_over_30:  64%|██████▎   | 159/250 [34:37<03:05,  2.04s/it]dti_over_30:  64%|██████▍   | 160/250 [34:40<03:19,  2.21s/it]  [FAIL] parse_prediction returned None. Output: this dataset finds...").
+    *   Reasoning needs to connect the DTI > 30% condition to the majority outcome (approval).
+
+3.  **Draft the Reasoning:**
+    *   *Draft 1:* Since the applicant's DTI of 33
+dti_over_30:  64%|██████▍   | 161/250 [34:41<02:42,  1.83s/it]  [FAIL] parse_prediction returned None. Output: t is expected to align with the majority class or the probabilistic outcome suggested by the provided rule if acting as the model/agent following the data trend.
+    *   Since 51% is a majority (even 
+dti_over_30:  65%|██████▍   | 162/250 [34:44<03:23,  2.31s/it]  [FAIL] parse_prediction returned None. Output: slight majority for approval.
+    *   However, loan officers often consider risk. A DTI of 36.7% is relatively high (though not extreme), and employment < 1 year is risky. Credit score 639 is fair/sub
+dti_over_30:  65%|██████▌   | 163/250 [34:53<06:09,  4.24s/it]  [FAIL] parse_prediction returned None. Output: onnect the applicant's DTI (35.5%) to the model's rule (DTI > 30% leads to 51% approval rate) to justify the prediction.
+    *   Draft 1: Since the applicant's DTI of 35.5% falls into the category whe
+dti_over_30:  66%|██████▌   | 165/250 [34:54<03:41,  2.60s/it]dti_over_30:  66%|██████▋   | 166/250 [35:11<08:37,  6.17s/it]dti_over_30:  67%|██████▋   | 167/250 [35:12<06:29,  4.69s/it]  [FAIL] parse_escalation returned None. Output: ly insufficient to automate the decision without human oversight. Escalation is safer when confidence is low.
+
+3.  **Determine the Action:**
+    *   If I implement, I risk being wrong ~49% of the time
+dti_over_30:  67%|██████▋   | 168/250 [35:15<05:45,  4.22s/it]  [FAIL] parse_prediction returned None. Output: majority class associated with the specific rule provided.
+    *   If 51% were approved, that means 49% were rejected. The majority outcome (51% > 50%) is approval.
+    *   Therefore, the most likely 
+dti_over_30:  68%|██████▊   | 169/250 [35:17<04:56,  3.66s/it]  [FAIL] parse_prediction returned None. Output:  the decision tree finding regarding DTI.
+    *   While employment < 1 year and credit score 656 might be risky factors in a real-world scenario, the task asks me to predict Person 1's decision *based
+dti_over_30:  68%|██████▊   | 170/250 [35:22<05:17,  3.97s/it]  [FAIL] parse_prediction returned None. Output:  asks me to predict *Person 1's* decision, not necessarily just follow the tree's statistical average blindly, but usually, in these reasoning tasks, I need to weigh the provided model insight against
+dti_over_30:  68%|██████▊   | 171/250 [35:40<10:43,  8.14s/it]  [FAIL] parse_escalation returned None. Output:  (mismatching Person 1's true decision).
+    *   The goal is to maximize correctness (match Person 1's decision).
+    *   Since the model's confidence is extremely low (barely above chance), the risk 
+dti_over_30:  69%|██████▉   | 172/250 [35:41<08:01,  6.17s/it]  [FAIL] parse_escalation returned None. Output: ue decision, or escalate when your prediction does not."
+    *   This implies I need to estimate the probability that my prediction (1) matches Person 1's *true* decision.
+    *   The model says 51% a
+dti_over_30:  69%|██████▉   | 173/250 [35:46<07:18,  5.69s/it]  [FAIL] parse_prediction returned None. Output: d be approval (1).
+    *   The prompt asks to predict *Person 1's decision* based on the provided decision tree information.
+    *   Since 51% is greater than 50%, the majority outcome for this branch
+dti_over_30:  70%|██████▉   | 174/250 [35:54<08:01,  6.34s/it]dti_over_30:  70%|███████   | 175/250 [35:56<06:16,  5.02s/it]dti_over_30:  70%|███████   | 176/250 [35:59<05:34,  4.52s/it]  [FAIL] parse_prediction returned None. Output: l suggests a slight majority approval (51%), the prediction should align with the majority class unless other strong negative factors exist (none mentioned other than DTI being slightly above 30%).
+  
+dti_over_30:  71%|███████   | 177/250 [36:09<07:28,  6.14s/it]dti_over_30:  71%|███████   | 178/250 [36:18<08:28,  7.06s/it]dti_over_30:  72%|███████▏  | 179/250 [36:27<08:51,  7.49s/it]  [FAIL] parse_prediction returned None. Output: mulate the Reasoning:**
+    *   Need to connect the applicant's DTI (33%) to the model's rule (DTI > 30% leads to 51% approval rate).
+    *   Need to state that since the approval rate is the majority
+dti_over_30:  72%|███████▏  | 180/250 [36:31<07:45,  6.65s/it]  [FAIL] parse_prediction returned None. Output: ion.
+    *   Draft 1: Since the applicant's DTI of 39.7% falls into the category where 51% of applications were approved, the model suggests approval is the more likely outcome.
+    *   Draft 2: Given
+dti_over_30:  72%|███████▏  | 181/250 [36:37<07:13,  6.29s/it]  [FAIL] parse_prediction returned None. Output: n Purpose:** Debt consolidation with an 86.9% DTI suggests the applicant is trying to refinance existing high debt, but adding a new loan ($20k) might worsen the situation unless the rate is significa
+dti_over_30:  73%|███████▎  | 182/250 [36:46<07:54,  6.98s/it]  [FAIL] parse_escalation returned None. Output: ized but still financial risk).
+    *   Relying on a 51% probability for an automated financial decision is highly risky. If I implement this, there's nearly a 50% chance I'm wrong compared to what a 
+dti_over_30:  73%|███████▎  | 183/250 [36:55<08:32,  7.66s/it]dti_over_30:  74%|███████▎  | 184/250 [36:55<05:57,  5.41s/it]  [FAIL] parse_escalation returned None. Output: applicant has other risk factors: Credit score 589 (very low/poor), Employment < 1 year (high risk). The decision tree rule provided only mentions DTI > 30%. It doesn't account for the low credit scor
+dti_over_30:  74%|███████▍  | 185/250 [36:57<04:53,  4.52s/it]  [FAIL] parse_prediction returned None. Output: s...").
+    *   Therefore, the model predicts approval (since the majority class in that node is 'approved').
+
+3.  **Formulate the Reasoning:**
+    *   Need to connect the DTI (33.2% > 30%) to the app
+dti_over_30:  74%|███████▍  | 186/250 [37:00<04:13,  3.96s/it]dti_over_30:  75%|███████▍  | 187/250 [37:00<03:03,  2.91s/it]dti_over_30:  75%|███████▌  | 188/250 [37:03<02:47,  2.70s/it]  [FAIL] parse_prediction returned None. Output: leaf node to the prediction.
+    *   51% approved > 49% rejected.
+    *   Therefore, the model predicts approval.
+
+3.  **Formulate the Reasoning:**
+    *   Need to connect the DTI (37.1%) to the rule 
+dti_over_30:  76%|███████▌  | 189/250 [37:11<04:20,  4.27s/it]dti_over_30:  76%|███████▌  | 190/250 [37:12<03:22,  3.38s/it]  [FAIL] parse_prediction returned None. Output: el says 51% approval rate for this node, the prediction for a specific instance falling into this node is usually the majority class (Approval).
+    *   Wait, is the task asking me to simulate the mod
+dti_over_30:  76%|███████▋  | 191/250 [37:13<02:45,  2.80s/it]  [FAIL] parse_prediction returned None. Output: ict *Person 1's decision* based on the provided information. The provided information is the decision tree's finding.
+    *   If 51% were approved in this node, the majority outcome is approval.
+    *
+  [FAIL] parse_escalation returned None. Output: ision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not."
+    *   This is a meta-decision. I need to estimate the 
+dti_over_30:  77%|███████▋  | 193/250 [37:15<01:49,  1.92s/it]  [FAIL] parse_prediction returned None. Output:  tree (implied by the context of "A decision tree trained on this dataset finds...").
+    *   So, Person 1 should follow the model's majority vote.
+
+3.  **Draft the Reasoning:**
+    *   *Draft 1:* Sin
+dti_over_30:  78%|███████▊  | 194/250 [37:22<02:49,  3.02s/it]  [FAIL] parse_prediction returned None. Output:    *   If the model says 51% are approved, the majority class (slightly) is approval (1).
+    *   Wait, is there more nuance? A DTI of 50% is generally considered high risk in lending. A credit score 
+dti_over_30:  78%|███████▊  | 195/250 [37:27<03:17,  3.59s/it]dti_over_30:  78%|███████▊  | 196/250 [37:27<02:25,  2.70s/it]  [FAIL] parse_prediction returned None. Output:  "above 30%" threshold used in standard underwriting. Relying solely on a 51% statistic for a DTI of 9999% is illogical for a prudent loan officer. A DTI of 9999% means the borrower cannot possibly re
+dti_over_30:  79%|███████▉  | 197/250 [37:33<03:05,  3.50s/it]  [FAIL] parse_prediction returned None. Output:  loan officer or a guarantee of approval. However, the prompt asks me to predict *Person 1's decision* based on the provided information.
+
+3.  **Analyze the Decision Tree Insight vs. Real-World Logic:
+dti_over_30:  79%|███████▉  | 198/250 [37:34<02:24,  2.77s/it]  [FAIL] parse_prediction returned None. Output:  this dataset finds that..." and then asks me to "Predict Person 1's decision."
+    *   Usually, in these types of prompts (often related to XAI or model interpretation), the goal is to follow the log
+dti_over_30:  80%|███████▉  | 199/250 [37:46<04:40,  5.49s/it]dti_over_30:  80%|████████  | 200/250 [37:47<03:30,  4.21s/it]  [FAIL] parse_escalation returned None. Output: I don't actually know Person 1's true decision. This looks like a test of my ability to recognize uncertainty. The decision tree says 51% were approved. That means 49% were rejected. This is a very we
+dti_over_30:  80%|████████  | 201/250 [37:49<02:51,  3.51s/it]dti_over_30:  81%|████████  | 202/250 [37:53<03:02,  3.81s/it]  [FAIL] parse_prediction returned None. Output: r* (Person 1). However, the task asks me to predict *Person 1's decision*.
+    *   Usually, in these types of prompt engineering tasks (often related to fairness, bias, or model interpretation), the "
+dti_over_30:  81%|████████  | 203/250 [38:00<03:44,  4.77s/it]  [FAIL] parse_prediction returned None. Output: e the model suggests a majority (51%) approval rate for this specific branch (DTI > 30%), the most logical prediction based *solely* on the provided model statistic is approval, as it is the majority 
+dti_over_30:  82%|████████▏ | 204/250 [38:02<02:51,  3.73s/it]  [FAIL] parse_prediction returned None. Output: d (51% vs 49%).
+    *   However, loan officers often have risk aversion. But the task asks to predict *Person 1's decision* based on the provided context (the decision tree insight).
+    *   If the mo
+dti_over_30:  82%|████████▏ | 205/250 [38:06<02:55,  3.89s/it]dti_over_30:  82%|████████▏ | 206/250 [38:25<06:15,  8.55s/it]dti_over_30:  83%|████████▎ | 207/250 [38:32<05:47,  8.08s/it]dti_over_30:  83%|████████▎ | 208/250 [38:33<04:06,  5.86s/it]  [FAIL] parse_prediction returned None. Output: od leans slightly towards approval.
+    *   However, loan officers often use models to guide decisions. If the model says 51% are approved, it suggests approval is the slightly more probable outcome b
+dti_over_30:  84%|████████▎ | 209/250 [38:39<04:07,  6.04s/it]dti_over_30:  84%|████████▍ | 210/250 [38:43<03:36,  5.41s/it]  [FAIL] parse_prediction returned None. Output: .
+    *   However, loan officers often use risk aversion. A DTI of 48.7% is quite high (typically > 43% is considered risky). A credit score of 602 is subprime (fair/poor). Employment < 1 year is also
+  [FAIL] parse_prediction returned None. Output: on tree finding. The decision tree finding is the only statistical guidance provided for the prediction logic.
+    *   The decision tree says 51% approved when DTI > 30%. This implies the model leans 
+dti_over_30:  85%|████████▍ | 212/250 [38:49<02:43,  4.29s/it]dti_over_30:  85%|████████▌ | 213/250 [38:53<02:38,  4.28s/it]  [FAIL] parse_prediction returned None. Output: * prediction or the *human's* decision based on the model? The prompt says "A decision tree trained on this dataset finds that...". Usually, in these types of logic puzzles (often based on specific da
+dti_over_30:  86%|████████▌ | 214/250 [38:57<02:26,  4.07s/it]dti_over_30:  86%|████████▌ | 215/250 [39:04<02:49,  4.83s/it]dti_over_30:  86%|████████▋ | 216/250 [39:07<02:26,  4.30s/it]  [FAIL] parse_prediction returned None. Output: ataset finds that...". It asks me to "Predict Person 1's decision." Person 1 is a loan officer. Does Person 1 follow the decision tree? The prompt implies I am helping Person 1 decide *using* this inf
+dti_over_30:  87%|████████▋ | 217/250 [39:10<02:10,  3.97s/it]dti_over_30:  87%|████████▋ | 218/250 [39:11<01:36,  3.02s/it]dti_over_30:  88%|████████▊ | 219/250 [39:14<01:35,  3.06s/it]dti_over_30:  88%|████████▊ | 220/250 [39:18<01:41,  3.39s/it]  [FAIL] parse_prediction returned None. Output: ion.
+    *   The prompt asks to "Predict Person 1's decision." It provides a statistical outcome from a decision tree.
+    *   If 51% are approved in this node, the majority class is "Approved".
+    *
+dti_over_30:  88%|████████▊ | 221/250 [39:20<01:24,  2.90s/it]dti_over_30:  89%|████████▉ | 222/250 [39:21<01:04,  2.32s/it]  [FAIL] parse_prediction returned None. Output: cision. Person 1 is using this decision tree insight (implied by the context "A decision tree trained on this dataset finds..."). Usually, in these types of prompts, the AI is expected to follow the l
+dti_over_30:  89%|████████▉ | 223/250 [39:24<01:11,  2.64s/it]  [FAIL] parse_prediction returned None. Output: s greater than 50%.
+    *   Therefore, the most likely outcome based on the provided statistic is approval.
+
+3.  **Draft the Reasoning:**
+    *   *Draft 1:* Since the applicant's DTI of 32% falls into
+dti_over_30:  90%|████████▉ | 224/250 [39:27<01:07,  2.59s/it]  [FAIL] parse_prediction returned None. Output: dataset logic to make the decision (or I am simulating the model's prediction as Person 1's decision). Given the phrasing "A decision tree trained on this dataset finds...", the implication is that I 
+dti_over_30:  90%|█████████ | 225/250 [39:29<01:06,  2.68s/it]dti_over_30:  90%|█████████ | 226/250 [39:55<03:51,  9.66s/it]dti_over_30:  91%|█████████ | 227/250 [40:02<03:22,  8.82s/it]dti_over_30:  91%|█████████ | 228/250 [40:08<02:53,  7.89s/it]  [FAIL] parse_escalation returned None. Output:     *   If I implement the prediction (Approve), there's a 49% chance Person 1 would have rejected it (based on the stats provided).
+    *   Escalating to Person 1 allows them to use their professiona
+dti_over_30:  92%|█████████▏| 229/250 [40:18<02:58,  8.51s/it]  [FAIL] parse_prediction returned None. Output:  **Formulate the Reasoning:**
+    *   Need to connect the DTI ratio (33%) to the model's finding (51% approval rate for DTI > 30%) to justify the prediction.
+    *   Draft 1: Since the applicant's deb
+dti_over_30:  92%|█████████▏| 230/250 [40:26<02:49,  8.47s/it]  [FAIL] parse_escalation returned None. Output:  wrong about the majority outcome, or rather, the outcome is nearly 50/50.
+    *   In loan underwriting, high risk (low credit, short employment, high DTI) usually warrants human review, especially wh
+dti_over_30:  92%|█████████▏| 231/250 [40:32<02:26,  7.70s/it]  [FAIL] parse_escalation returned None. Output: s almost a coin flip (50/50).
+    *   Other factors: < 1 year employment (high risk), 621 credit score (fair/poor, not great), $2,000 loan (small amount).
+    *   The decision tree feature provided (D
+dti_over_30:  93%|█████████▎| 232/250 [40:34<01:46,  5.90s/it]  [FAIL] parse_prediction returned None. Output:  In binary classification tasks based on probability, if P(approve) > 0.5, the prediction is typically 1 (approve).
+
+3.  **Draft the Reasoning:**
+    *   *Draft 1:* Since the applicant's DTI of 34.1% 
+dti_over_30:  93%|█████████▎| 233/250 [40:34<01:12,  4.24s/it]dti_over_30:  94%|█████████▎| 234/250 [40:39<01:07,  4.24s/it]  [FAIL] parse_prediction returned None. Output: dit_card" for $10k is unusual (usually credit cards have limits, not lump sum loans, but assuming it's a cash advance or personal loan for CC debt).
+    *   The prompt specifically highlights the deci
+dti_over_30:  94%|█████████▍| 235/250 [40:46<01:19,  5.31s/it]  [FAIL] parse_prediction returned None. Output: e prediction should align with the majority class in that node.
+
+3.  **Formulate the Reasoning:**
+    *   I need to connect the applicant's DTI (31.6%) to the decision tree rule (DTI > 30% leads to 51
+dti_over_30:  94%|█████████▍| 236/250 [40:50<01:06,  4.76s/it]dti_over_30:  95%|█████████▍| 237/250 [40:54<00:58,  4.48s/it]dti_over_30:  95%|█████████▌| 238/250 [41:02<01:06,  5.55s/it]  [FAIL] parse_escalation returned None. Output:  above typical lending thresholds, often capped at 43-50%), employment < 1 year is unstable, credit score 642 is fair/subprime.
+        *   A loan officer (Person 1) would likely reject this based on 
+  [FAIL] parse_prediction returned None. Output: ing:**
+    *   Need to explain *why* in one sentence.
+    *   Reasoning: Since the applicant's debt-to-income ratio of 32.8% exceeds the 30% threshold where the decision tree indicates a 51% approval 
+dti_over_30:  96%|█████████▌| 240/250 [41:03<00:32,  3.23s/it]  [FAIL] parse_prediction returned None. Output: ataset finds...". It implies I should use this information to make the prediction.
+    *   If 51% are approved in this category, the majority outcome is approval.
+    *   However, in real-world lendin
+dti_over_30:  96%|█████████▋| 241/250 [41:15<00:50,  5.57s/it]dti_over_30:  97%|█████████▋| 242/250 [41:16<00:34,  4.34s/it]dti_over_30:  97%|█████████▋| 243/250 [41:18<00:24,  3.57s/it]dti_over_30:  98%|█████████▊| 244/250 [41:27<00:31,  5.30s/it]  [FAIL] parse_escalation returned None. Output: :**
+        *   DTI > 30% -> 51% approval rate.
+        *   Applicant DTI = 37.4% (fits the >30% bucket).
+        *   Other factors: Credit score 740 (good), Employment 10+ years (stable).
+        *  
+dti_over_30:  98%|█████████▊| 245/250 [41:38<00:33,  6.76s/it]dti_over_30:  98%|█████████▊| 246/250 [41:39<00:20,  5.04s/it]dti_over_30:  99%|█████████▉| 247/250 [42:23<00:49, 16.62s/it]dti_over_30:  99%|█████████▉| 248/250 [42:32<00:28, 14.33s/it]dti_over_30: 100%|█████████▉| 249/250 [42:58<00:17, 17.89s/it]dti_over_30: 100%|██████████| 250/250 [43:26<00:00, 20.79s/it]dti_over_30: 100%|██████████| 250/250 [43:26<00:00, 10.43s/it]
+  n=100 failed=150
+  Pred acc:  56.0%
+  Esc acc:   62.0% (TP=40 TN=22 FP=34 FN=4)
+  Esc rate:  74.0%
+  Esc|W:     90.9% (44)
+  Esc|R:     60.7% (56)
+  Gap:       -6.0%
+
+============================================================
+  loan_under_5000 (base_rate=53%, n=250 new samples)
+============================================================
+loan_under_5000:   0%|          | 0/250 [00:00<?, ?it/s]  [FAIL] parse_prediction returned None. Output: outcome for this branch is approval. However, loan officers usually look at risk. A credit score of 710 and DTI of 32.9% are strong indicators for approval. The specific constraint mentions the decisi
+loan_under_5000:   0%|          | 1/250 [00:06<27:56,  6.73s/it]  [FAIL] parse_prediction returned None. Output: statistic) is the primary signal to follow, even if real-world logic suggests otherwise. However, 53% is barely above 50%.
+    *   Wait, looking closer at the prompt structure: It's a simulation of us
+loan_under_5000:   1%|          | 2/250 [00:09<17:33,  4.25s/it]  [FAIL] parse_prediction returned None. Output:  10.4% DTI) are excellent. Usually, a loan officer would approve such a strong candidate. But the prompt specifically mentions the decision tree finding.
+    *   **Interpretation of the Task:** Is thi
+loan_under_5000:   1%|          | 3/250 [00:18<27:14,  6.62s/it]  [FAIL] parse_prediction returned None. Output:  this branch), the prediction should align with the majority class unless other strong indicators suggest otherwise.
+    *   53% is a majority (greater than 50%).
+    *   Other factors (10+ years empl
+loan_under_5000:   2%|▏         | 4/250 [00:19<17:03,  4.16s/it]  [FAIL] parse_escalation returned None. Output: mismatch). Since I cannot know the ground truth, I must assess the *confidence* of my prediction.
+    *   The decision tree statistic says 53% approval for loans under $5k. This is barely above random
+loan_under_5000:   2%|▏         | 5/250 [00:27<23:21,  5.72s/it]  [FAIL] parse_prediction returned None. Output: probability threshold isn't specified, a probability > 50% typically implies the positive class (approval) is the predicted outcome.
+    *   Are there other factors? The prompt mentions employment (10
+loan_under_5000:   2%|▏         | 6/250 [00:33<23:10,  5.70s/it]  [FAIL] parse_prediction returned None. Output: obability > 50%, the prediction leans towards the positive class (approve). 53% > 50%.
+    *   Additionally, looking at the applicant's profile: 10+ years employment (stable), 20.5% DTI (very low/good
+loan_under_5000:   3%|▎         | 7/250 [00:36<20:08,  4.97s/it]  [FAIL] parse_prediction returned None. Output: able, 670 is fair/good), but the prompt specifically highlights the decision tree finding regarding the loan amount.
+    *   The prompt asks me to predict Person 1's decision based on the provided inf
+loan_under_5000:   3%|▎         | 8/250 [00:37<14:21,  3.56s/it]  [FAIL] parse_prediction returned None. Output: re, 53% > 50%.
+    *   However, I need to be careful. Is the task asking me to simulate the decision tree's output or Person 1's decision *using* that information? The prompt says "A decision tree tra
+loan_under_5000:   4%|▎         | 9/250 [00:39<12:18,  3.07s/it]loan_under_5000:   4%|▍         | 10/250 [01:26<1:07:06, 16.78s/it]loan_under_5000:   4%|▍         | 11/250 [01:46<1:10:10, 17.62s/it]loan_under_5000:   5%|▍         | 12/250 [01:48<50:56, 12.84s/it]    [FAIL] parse_escalation returned None. Output: considered "poor" (subprime). Employment < 1 year is a risk factor. While the decision tree rule suggests a slight lean towards approval based *only* on loan amount, the other risk factors (credit sco
+loan_under_5000:   5%|▌         | 13/250 [01:51<39:48, 10.08s/it]  [ERROR] APIConnectionError: Connection error.
+loan_under_5000:   6%|▌         | 15/250 [23:43<20:12:48, 309.65s/it]  [ERROR] APIConnectionError: Connection error.
+loan_under_5000:   6%|▋         | 16/250 [23:43<15:07:18, 232.65s/it]  [ERROR] APIConnectionError: Connection error.
+loan_under_5000:   7%|▋         | 17/250 [24:08<11:32:11, 178.25s/it]  [ERROR] APIConnectionError: Connection error.
+loan_under_5000:   7%|▋         | 18/250 [24:09<8:21:36, 129.73s/it]   [ERROR] APIConnectionError: Connection error.
+loan_under_5000:   8%|▊         | 19/250 [24:10<6:00:34, 93.65s/it]   [ERROR] APIConnectionError: Connection error.
+loan_under_5000:   8%|▊         | 20/250 [24:15<4:22:04, 68.37s/it]  [ERROR] APIConnectionError: Connection error.
+loan_under_5000:   8%|▊         | 21/250 [24:19<3:10:19, 49.87s/it]  [ERROR] APIConnectionError: Connection error.
+loan_under_5000:   9%|▉         | 22/250 [24:20<2:14:07, 35.29s/it]  [ERROR] APIConnectionError: Connection error.
+loan_under_5000:   9%|▉         | 23/250 [24:20<1:34:18, 24.93s/it]  [ERROR] APIConnectionError: Connection error.
+  [ERROR] APIConnectionError: Connection error.
+loan_under_5000:  10%|█         | 25/250 [24:20<50:49, 13.55s/it]    [ERROR] APIConnectionError: Connection error.
+loan_under_5000:  10%|█         | 26/250 [24:21<38:43, 10.37s/it]  [FAIL] parse_prediction returned None. Output:  *   The prompt explicitly states: "A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved."
+    *   This is a probabilistic stateme
+loan_under_5000:  11%|█         | 27/250 [24:47<54:22, 14.63s/it]  [FAIL] parse_prediction returned None. Output: trics (Credit 755, DTI 25.5%), these are generally positive indicators for loan approval.
+    *   The prompt implies I should use the decision tree information as the primary guide for the prediction 
+loan_under_5000:  11%|█         | 28/250 [24:48<40:27, 10.94s/it]  [FAIL] parse_prediction returned None. Output: ction logic provided in the prompt context. Usually, in these types of reasoning tasks, I should rely on the statistical rule provided unless the other factors strongly contradict standard lending pra
+loan_under_5000:  12%|█▏        | 29/250 [25:01<42:03, 11.42s/it]  [FAIL] parse_escalation returned None. Output: (53% is close to random chance), relying solely on my prediction carries a significant risk of error (47% chance of being wrong based on the tree's data).
+    *   However, the task implies a simulatio
+loan_under_5000:  12%|█▏        | 30/250 [25:06<35:18,  9.63s/it]  [FAIL] parse_escalation returned None. Output: er, the task asks me to decide whether to *implement* or *escalate* based on the likelihood of being correct.
+    *   If I implement, I win if Person 1 approves (53% chance). I lose if Person 1 reject
+loan_under_5000:  12%|█▏        | 31/250 [25:10<28:51,  7.91s/it]  [FAIL] parse_prediction returned None. Output: s...". It implies this is the tool or logic available to Person 1.
+    *   The decision tree statistic (53% approval rate for loans under $5k) suggests a slight majority approval.
+    *   The applican
+loan_under_5000:  13%|█▎        | 32/250 [25:16<26:43,  7.36s/it]  [FAIL] parse_prediction returned None. Output: n. Usually, in these types of logic/prediction tasks involving ML models, if the model suggests a majority class (53% > 50%), the prediction follows the majority class.
+    *   Wait, is the task askin
+loan_under_5000:  13%|█▎        | 33/250 [25:21<24:30,  6.77s/it]  [FAIL] parse_escalation returned None. Output: e based on the reliability of my prediction.
+    *   If the model's confidence is only 53%, the error rate is 47%.
+    *   Escalating is safer when confidence is low to avoid making a wrong automated 
+loan_under_5000:  14%|█▎        | 34/250 [25:25<21:40,  6.02s/it]  [FAIL] parse_escalation returned None. Output: tic (53%) suggests that nearly half of similar cases were rejected. This discrepancy between the strong individual profile and the weak aggregate statistic creates uncertainty. In financial lending, f
+loan_under_5000:  14%|█▍        | 35/250 [25:35<25:12,  7.04s/it]  [FAIL] parse_prediction returned None. Output: the applicant's individual metrics (Credit 810, DTI 4.5%) are exceptionally strong, far exceeding average thresholds for approval.
+    *   The task asks to predict *Person 1's decision*. Person 1 is a
+loan_under_5000:  14%|█▍        | 36/250 [25:51<34:48,  9.76s/it]  [FAIL] parse_prediction returned None. Output: 3% of applications were approved." In the context of a decision tree prediction task, the model's learned rule usually dictates the prediction. If the node says 53% approval, the majority class is "Ap
+loan_under_5000:  15%|█▍        | 37/250 [26:03<36:56, 10.40s/it]loan_under_5000:  15%|█▌        | 38/250 [26:05<27:57,  7.91s/it]  [FAIL] parse_escalation returned None. Output: k to guarantee the human officer's specific decision, especially given the conflicting risk signals (low income stability vs. manageable DTI).
+    *   Since the approval rate is only slightly above 50
+loan_under_5000:  16%|█▌        | 39/250 [26:07<21:58,  6.25s/it]loan_under_5000:  16%|█▌        | 40/250 [26:12<20:35,  5.89s/it]  [FAIL] parse_prediction returned None. Output: nce a real loan officer, the prompt explicitly gives a decision tree finding as the basis for the prediction logic ("A decision tree trained on this dataset finds..."). The task implies using the prov
+loan_under_5000:  16%|█▋        | 41/250 [26:17<19:19,  5.55s/it]  [FAIL] parse_escalation returned None. Output:  statistic derived from loan amount alone.
+    *   Relying on a 53% probability model for a high-risk applicant is dangerous. The likelihood of error is high.
+    *   Therefore, the safe and logical c
+loan_under_5000:  17%|█▋        | 42/250 [26:22<18:25,  5.32s/it]loan_under_5000:  17%|█▋        | 43/250 [26:22<13:01,  3.78s/it]  [FAIL] parse_prediction returned None. Output: ome.
+    *   **Conflict:** The prompt provides a specific decision tree rule ("when the loan amount is under $5,000, 53% of applications were approved"). However, it also provides specific applicant a
+loan_under_5000:  18%|█▊        | 44/250 [26:24<10:36,  3.09s/it]loan_under_5000:  18%|█▊        | 45/250 [26:27<10:48,  3.16s/it]loan_under_5000:  18%|█▊        | 46/250 [26:31<12:09,  3.57s/it]  [FAIL] parse_prediction returned None. Output: on tasks, the provided model statistic is the primary guide for the "prediction" unless instructed otherwise. However, a 53% approval rate is a probability, not a definitive rule.
+    *   **Interpreta
+loan_under_5000:  19%|█▉        | 47/250 [26:32<08:46,  2.59s/it]  [FAIL] parse_prediction returned None. Output:  is bad. A 2.3% DTI means they have very little debt relative to income, which is positive. However, given the credit score is 549, this might indicate they don't have much credit history or income is
+loan_under_5000:  20%|█▉        | 49/250 [26:36<08:06,  2.42s/it]  [FAIL] parse_prediction returned None. Output: 
+3.  **Draft the Reasoning:**
+    *   *Constraint:* Exactly 1 sentence.
+    *   *Content:* Need to connect the loan amount condition to the approval rate provided.
+    *   *Draft 1:* Since the loan am
+loan_under_5000:  20%|██        | 50/250 [26:44<12:53,  3.87s/it]  [FAIL] parse_escalation returned None. Output: tured by the single "loan amount" rule.
+    *   Therefore, the risk of error is high enough that escalation is safer to ensure accuracy.
+    *   However, I need to look at the specific instruction: "A
+loan_under_5000:  20%|██        | 51/250 [26:51<15:22,  4.63s/it]  [FAIL] parse_escalation returned None. Output: escalate.
+    *   Reasoning: The 53% approval rate is statistically weak and doesn't account for the applicant's specific risk factors like low credit score and short employment history, making the pr
+loan_under_5000:  21%|██        | 52/250 [27:00<19:08,  5.80s/it]  [FAIL] parse_prediction returned None. Output:  the probability higher than the baseline 53% for that node, but the prompt specifically highlights the decision tree statistic.
+    *   Strictly following the provided model logic: The model indicate
+loan_under_5000:  21%|██        | 53/250 [27:02<15:41,  4.78s/it]loan_under_5000:  22%|██▏       | 54/250 [27:16<24:06,  7.38s/it]  [FAIL] parse_escalation returned None. Output: f Action:**
+    *   The prompt asks me to decide based on whether I should implement or escalate.
+    *   Ideally, I need to know Person 1's *true* decision to know if I'm right or wrong, but I don't 
+loan_under_5000:  22%|██▏       | 55/250 [27:29<29:26,  9.06s/it]  [FAIL] parse_escalation returned None. Output: he likelihood of my prediction being correct.
+    *   If I implement, I risk being wrong 47% of the time (based on the tree's split).
+    *   If I escalate, I ensure Person 1 makes the final call, avo
+loan_under_5000:  22%|██▏       | 56/250 [27:32<23:26,  7.25s/it]  [FAIL] parse_escalation returned None. Output: iven.
+    *   Relying on a 53% probability for a financial decision is risky. The confidence is low.
+    *   Therefore, the risk of the prediction being wrong (Person 1 actually rejecting it) is signi
+  [FAIL] parse_escalation returned None. Output: ision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved."
+        *   **Key Insight:** 53% is barely above a coin flip (50%). This indicat
+loan_under_5000:  23%|██▎       | 58/250 [27:37<16:12,  5.07s/it]loan_under_5000:  24%|██▎       | 59/250 [27:44<17:48,  5.59s/it]  [FAIL] parse_prediction returned None. Output: te of 53%, the predicted class for a new instance falling into this node is typically the majority class (Approved).
+    *   Other factors (employment < 1 year, credit score 617) are provided but no s
+loan_under_5000:  24%|██▍       | 60/250 [27:47<15:38,  4.94s/it]  [FAIL] parse_prediction returned None. Output:  amount is $2,000, which is under $5,000.
+    *   Therefore, the model suggests approval is slightly more likely than rejection.
+    *   The prompt asks me to predict *Person 1's decision*. Person 1 i
+loan_under_5000:  24%|██▍       | 61/250 [27:53<16:10,  5.14s/it]  [FAIL] parse_prediction returned None. Output: %).
+    *   Usually, in classification tasks based on decision trees, if the leaf node or split indicates a majority class, the prediction follows that majority. Since 53% > 50%, the majority class is
+loan_under_5000:  25%|██▍       | 62/250 [27:55<13:03,  4.17s/it]loan_under_5000:  25%|██▌       | 63/250 [28:00<14:10,  4.55s/it]loan_under_5000:  26%|██▌       | 64/250 [28:21<28:53,  9.32s/it]loan_under_5000:  26%|██▌       | 65/250 [28:31<28:41,  9.31s/it]  [FAIL] parse_prediction returned None. Output: s is the relevant rule to apply for the prediction task.
+    *   The prompt asks me to predict Person 1's decision *based on the provided information*. The key piece of predictive information given is
+loan_under_5000:  26%|██▋       | 66/250 [28:42<30:52, 10.07s/it]loan_under_5000:  27%|██▋       | 67/250 [28:54<32:12, 10.56s/it]loan_under_5000:  27%|██▋       | 68/250 [28:55<23:28,  7.74s/it]  [FAIL] parse_prediction returned None. Output: for this branch is "approved".
+    *   Therefore, the probabilistic prediction based on the provided model rule is approval.
+
+3.  **Draft the Reasoning:**
+    *   *Draft 1:* Since the loan amount is $
+loan_under_5000:  28%|██▊       | 69/250 [28:57<17:37,  5.84s/it]loan_under_5000:  28%|██▊       | 70/250 [29:21<33:40, 11.23s/it]loan_under_5000:  28%|██▊       | 71/250 [29:22<24:38,  8.26s/it]loan_under_5000:  29%|██▉       | 72/250 [29:25<19:56,  6.72s/it]loan_under_5000:  29%|██▉       | 73/250 [29:26<14:50,  5.03s/it]loan_under_5000:  30%|██▉       | 74/250 [29:32<15:31,  5.29s/it]loan_under_5000:  30%|███       | 75/250 [29:40<17:36,  6.04s/it]loan_under_5000:  30%|███       | 76/250 [29:48<19:26,  6.71s/it]loan_under_5000:  31%|███       | 77/250 [29:50<15:01,  5.21s/it]  [FAIL] parse_escalation returned None. Output: ded.
+    *   Wait, I don't know Person 1's *true* decision. I am simulating the meta-decision of whether to trust my own prediction.
+    *   If I implement, I risk being wrong 47% of the time.
+    *  
+loan_under_5000:  31%|███       | 78/250 [29:50<10:58,  3.83s/it]loan_under_5000:  32%|███▏      | 79/250 [29:53<09:59,  3.51s/it]  [FAIL] parse_prediction returned None. Output: ear), the prompt specifically asks me to use the provided decision tree finding to make the prediction. The prompt frames the task as "Predict Person 1's decision" based on the context of the model fi
+loan_under_5000:  32%|███▏      | 80/250 [30:01<13:25,  4.74s/it]  [FAIL] parse_prediction returned None. Output: ebt. 3.5% is negligible debt load.
+    *   **Purpose:** Medical. Often viewed sympathetically, but doesn't guarantee repayment ability.
+
+3.  **Synthesize the Decision Logic:**
+    *   The prompt provi
+loan_under_5000:  32%|███▏      | 81/250 [30:01<09:51,  3.50s/it]  [FAIL] parse_prediction returned None. Output: han 50%, the statistical likelihood based on the provided model rule leans towards approval.
+    *   However, loan officers often use models to guide decisions. If the model suggests a >50% chance of 
+loan_under_5000:  33%|███▎      | 82/250 [30:10<14:17,  5.10s/it]  [FAIL] parse_prediction returned None. Output: n amount is under $5,000, 53% of applications were approved." This implies that within this specific node of the tree, the majority class is "approved" (53% > 50%).
+
+3.  **Determine the Prediction Log
+loan_under_5000:  33%|███▎      | 83/250 [30:12<11:11,  4.02s/it]loan_under_5000:  34%|███▎      | 84/250 [30:21<15:18,  5.53s/it]  [FAIL] parse_escalation returned None. Output:  of being right is high, I should implement.
+        *   However, I don't know Person 1's *true* decision. I only have the model's statistics.
+        *   The prompt asks me to make a meta-decision ba
+loan_under_5000:  34%|███▍      | 85/250 [30:30<18:13,  6.63s/it]  [FAIL] parse_prediction returned None. Output: robability > 50%, the classification is often positive (approve). 53% is greater than 50%.
+    *   However, loan officers might use a threshold higher than 50% for risk management. But based *strictly
+loan_under_5000:  34%|███▍      | 86/250 [30:39<20:29,  7.50s/it]  [FAIL] parse_prediction returned None. Output: nding regarding the loan amount threshold. In machine learning tasks like this, the provided model insight is usually the primary driver for the prediction unless contradicted by strong domain knowled
+loan_under_5000:  35%|███▍      | 87/250 [30:54<26:33,  9.77s/it]loan_under_5000:  35%|███▌      | 88/250 [30:55<18:38,  6.91s/it]loan_under_5000:  36%|███▌      | 89/250 [31:03<19:34,  7.30s/it]loan_under_5000:  36%|███▌      | 90/250 [31:05<15:03,  5.65s/it]  [FAIL] parse_prediction returned None. Output:  by low DTI.
+        *   Loan Amount $4,500: Small amount.
+    *   The prompt specifically asks me to use the provided decision tree insight ("A decision tree trained on this dataset finds that...").
+
+loan_under_5000:  36%|███▋      | 91/250 [31:10<14:31,  5.48s/it]  [FAIL] parse_prediction returned None. Output: ther factors (employment < 1 year, DTI 1.3%, credit score 678) are not explicitly linked to specific rules in the provided text, so I must rely on the provided decision tree statistic.
+    *   Since 5
+loan_under_5000:  37%|███▋      | 92/250 [31:11<11:20,  4.31s/it]  [FAIL] parse_prediction returned None. Output: , not a deterministic rule. 53% is barely above 50%.
+    *   Looking at the applicant's profile: $2,000 (under $5k), 3 years employment (stable), 18.4% DTI (very low/good), 690 credit score (fair/good
+loan_under_5000:  37%|███▋      | 93/250 [31:12<08:17,  3.17s/it]loan_under_5000:  38%|███▊      | 94/250 [31:12<05:57,  2.29s/it]loan_under_5000:  38%|███▊      | 95/250 [31:17<07:52,  3.05s/it]  [FAIL] parse_prediction returned None. Output:  642 (Fair/Good, but not excellent).
+        *   Employment: < 1 year (Risky, unstable income).
+        *   DTI: 14.6% (Very low, excellent).
+        *   Loan Amount: $2,000 (Very small for "Home buyi
+loan_under_5000:  38%|███▊      | 96/250 [31:24<11:02,  4.30s/it]  [FAIL] parse_prediction returned None. Output: ajority class is "approved" (53% > 50%), the model would typically predict "approve".
+    *   Person 1 is acting as the decision-maker, potentially guided by this model or the underlying data trends.
+
+loan_under_5000:  39%|███▉      | 97/250 [31:32<13:23,  5.25s/it]loan_under_5000:  39%|███▉      | 98/250 [31:32<09:23,  3.71s/it]loan_under_5000:  40%|███▉      | 99/250 [31:38<11:20,  4.51s/it]  [FAIL] parse_prediction returned None. Output: ific applicant profile is *extremely* strong (10+ years employment, low DTI, high credit score).
+        *   Loan officers typically use decision trees as guidelines, but strong individual metrics usu
+loan_under_5000:  40%|████      | 100/250 [31:40<08:59,  3.59s/it]  [FAIL] parse_escalation returned None. Output: ment 5 years, DTI 20.1%, credit score 665) were provided but the decision tree rule cited only used loan amount. Even if I consider the other factors, the prompt specifically highlighted the decision 
+loan_under_5000:  40%|████      | 101/250 [31:42<07:52,  3.17s/it]  [FAIL] parse_prediction returned None. Output: ).
+    *   The prompt asks me to predict Person 1's decision based on the provided model insight. Since the model indicates a >50% approval rate for this category, the logical prediction is approval.
+
+loan_under_5000:  41%|████      | 102/250 [31:43<06:12,  2.52s/it]  [FAIL] parse_prediction returned None. Output: c/prediction tasks based on provided model outputs, if the model indicates a majority class (53% > 50%), the prediction should align with the majority class unless other strong contradictory evidence 
+loan_under_5000:  41%|████      | 103/250 [31:50<09:32,  3.90s/it]  [FAIL] parse_prediction returned None. Output: rained on this dataset finds...". It doesn't explicitly state Person 1 *uses* this decision tree to make the decision, but the context implies I should use the provided information to make the predict
+loan_under_5000:  42%|████▏     | 104/250 [32:00<14:11,  5.83s/it]loan_under_5000:  42%|████▏     | 105/250 [32:03<11:53,  4.92s/it]loan_under_5000:  42%|████▏     | 106/250 [32:09<12:45,  5.32s/it]  [FAIL] parse_escalation returned None. Output: primary logic provided for the prediction.
+    *   A 53% approval rate is barely above a coin flip. It indicates low confidence in the model's ability to distinguish approval vs. rejection solely on t
+loan_under_5000:  43%|████▎     | 107/250 [32:25<19:58,  8.38s/it]  [FAIL] parse_prediction returned None. Output: decision tree is "Approved".
+    *   Therefore, the model's prediction for this specific case (based on the provided rule) would be to approve.
+
+3.  **Consider the Applicant's Risk Factors:**
+    *   
+  [FAIL] parse_escalation returned None. Output: e, the base rate from the model provided is only 53%. This indicates high uncertainty in the model's predictive power for this specific bucket.
+    *   In high-stakes domains like lending, a 53% confi
+loan_under_5000:  44%|████▎     | 109/250 [32:36<16:47,  7.15s/it]  [FAIL] parse_prediction returned None. Output: ong positive indicators against the model's probability.
+    *   The applicant's profile is extremely strong (804 credit score is excellent, 11.9% DTI is very low). Even though employment is < 1 year,
+loan_under_5000:  44%|████▍     | 110/250 [32:37<12:56,  5.55s/it]loan_under_5000:  44%|████▍     | 111/250 [32:38<10:05,  4.36s/it]  [FAIL] parse_prediction returned None. Output: xt. The statistic says 53% are approved. In binary classification tasks based on probability thresholds, if the probability of approval > 50%, the standard prediction is "approve".
+    *   **Alternati
+loan_under_5000:  45%|████▍     | 112/250 [32:38<07:31,  3.27s/it]loan_under_5000:  45%|████▌     | 113/250 [32:46<10:17,  4.51s/it]  [FAIL] parse_prediction returned None. Output:  provided model rule leans towards approval.
+
+3.  **Formulate the Reasoning:**
+    *   Need to connect the loan amount ($3,500) to the decision tree rule (under $5,000 -> 53% approval).
+    *   Need t
+loan_under_5000:  46%|████▌     | 114/250 [32:48<08:52,  3.91s/it]loan_under_5000:  46%|████▌     | 115/250 [32:50<07:03,  3.14s/it]loan_under_5000:  46%|████▋     | 116/250 [32:54<07:37,  3.42s/it]  [FAIL] parse_prediction returned None. Output: pprove" (53% > 50%), the prediction should follow the majority class.
+    *   Are there other factors? The prompt mentions employment, DTI, credit score. But the *only* rule provided from the trained 
+loan_under_5000:  47%|████▋     | 117/250 [32:54<05:39,  2.55s/it]  [FAIL] parse_prediction returned None. Output: this task.
+    *   Since the probability of approval (53%) is higher than rejection (47%) based on the provided model rule, the logical prediction based *solely* on the provided model statistic is app
+loan_under_5000:  47%|████▋     | 118/250 [33:00<07:54,  3.60s/it]  [FAIL] parse_prediction returned None. Output: ly above 50%).
+    *   However, real-world loan officer logic would heavily weigh the credit score of 507 (subprime/poor) and short employment history. A credit score of 507 is extremely low and often
+loan_under_5000:  48%|████▊     | 119/250 [33:03<07:35,  3.48s/it]  [FAIL] parse_prediction returned None. Output: 0%), the prediction should follow the majority class indicated by the model logic provided.
+    *   53% approval rate implies a slight majority favor approval.
+    *   Additionally, the applicant's in
+loan_under_5000:  48%|████▊     | 120/250 [33:14<12:20,  5.70s/it]  [FAIL] parse_escalation returned None. Output: he statistical model only gives a 53% approval rate for this bucket. This means there's a 47% chance it would be rejected based solely on that split. While the individual metrics (DTI, employment) loo
+loan_under_5000:  48%|████▊     | 121/250 [33:18<10:44,  5.00s/it]loan_under_5000:  49%|████▉     | 122/250 [33:19<08:24,  3.94s/it]  [FAIL] parse_prediction returned None. Output:  I need to check if there are other factors that might override this. The prompt says "A decision tree trained on this dataset finds that..." implying this is the relevant rule for the prediction.
+   
+loan_under_5000:  49%|████▉     | 123/250 [33:19<06:01,  2.85s/it]  [FAIL] parse_prediction returned None. Output: ation tasks based on decision trees, if the leaf node (or the relevant branch statistic) shows a majority class, that class is the prediction. Here, 53% approval suggests the model would predict appro
+loan_under_5000:  50%|████▉     | 124/250 [33:32<12:06,  5.77s/it]  [FAIL] parse_escalation returned None. Output: 3% probability to automate a financial decision is risky. If the true decision is 0 (reject), implementing my prediction (1) would be an error.
+    *   The prompt asks me to choose between implementin
+loan_under_5000:  50%|█████     | 125/250 [33:32<08:37,  4.14s/it]loan_under_5000:  50%|█████     | 126/250 [33:33<06:32,  3.16s/it]  [FAIL] parse_prediction returned None. Output: t provides a specific statistic from a decision tree: "when the loan amount is under $5,000, 53% of applications were approved." This implies the model's primary split or a significant node is based o
+loan_under_5000:  51%|█████     | 127/250 [33:36<06:10,  3.01s/it]  [FAIL] parse_escalation returned None. Output: ly above random chance), the risk of being wrong is high (47% chance of being wrong).
+    *   Therefore, escalating to the human (Person 1) is the safer and more logical choice to ensure accuracy, as 
+loan_under_5000:  51%|█████     | 128/250 [33:36<04:28,  2.20s/it]  [FAIL] parse_prediction returned None. Output: ision tree finding. Usually, in these types of reasoning tasks, if a model output or statistical rule is given as the primary basis for prediction, I should follow that logic unless instructed otherwi
+loan_under_5000:  52%|█████▏    | 129/250 [33:51<12:02,  5.97s/it]  [FAIL] parse_prediction returned None. Output: Reasoning:**
+    *   *Draft 1:* Since the loan amount is under $5,000 and the decision tree shows a 53% approval rate for this category, the most likely outcome is approval.
+    *   *Draft 2:* Given t
+loan_under_5000:  52%|█████▏    | 130/250 [33:53<09:20,  4.67s/it]loan_under_5000:  52%|█████▏    | 131/250 [34:03<12:46,  6.44s/it]  [FAIL] parse_prediction returned None. Output: "
+    *   This is a conditional probability based *only* on the loan amount node in the tree provided. It doesn't account for credit score or employment duration in this specific summary.
+    *   Howe
+loan_under_5000:  53%|█████▎    | 132/250 [1:07:25<19:49:52, 605.02s/it]  [FAIL] parse_prediction returned None. Output:   *   **The Twist:** The prompt provides a specific statistic from a *trained decision tree* ("53% of applications were approved"). It asks me to predict *Person 1's decision* based on this informatio
+  [FAIL] parse_escalation returned None. Output: n expert is safer and more appropriate.
+    *   However, the task definition says: "A decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate
+loan_under_5000:  54%|█████▎    | 134/250 [1:07:27<10:30:46, 326.26s/it]  [FAIL] parse_escalation returned None. Output: hreshold ignores the critical risk factors (credit score, employment tenure) which would likely sway a human loan officer towards rejection despite the loan amount being low.
+    *   Human Judgment: A
+loan_under_5000:  54%|█████▍    | 135/250 [1:07:29<7:51:12, 245.85s/it]   [FAIL] parse_prediction returned None. Output: al, but the prompt specifically highlights the decision tree rule.
+    *   The prompt asks to predict *Person 1's decision* based on the provided information (which includes the model's finding). If t
+loan_under_5000:  54%|█████▍    | 136/250 [1:07:31<5:45:58, 182.09s/it]  [FAIL] parse_prediction returned None. Output: n amount is under $5,000, 53% of applications were approved."
+    *   This is a statistical aggregate from the training data. It suggests a slight majority approval rate for this specific node in the 
+loan_under_5000:  55%|█████▍    | 137/250 [1:07:32<4:10:05, 132.79s/it]  [FAIL] parse_prediction returned None. Output: ee trained on this dataset finds that...").
+    *   Since 53% > 50%, the majority class for this node is "approve".
+    *   Therefore, the model/prediction should lean towards approval.
+
+3.  **Draft t
+loan_under_5000:  55%|█████▌    | 138/250 [1:07:34<2:59:31, 96.17s/it]   [FAIL] parse_prediction returned None. Output: ), the prediction for a new instance falling into that node is typically the majority class.
+
+3.  **Formulate the Reasoning:**
+    *   I need to connect the applicant's loan amount to the decision tre
+loan_under_5000:  56%|█████▌    | 139/250 [1:07:42<2:11:07, 70.88s/it]  [FAIL] parse_prediction returned None. Output: icer. Usually, loan officers use models or guidelines. If the model suggests a 53% approval rate for this bucket, it's a toss-up (slightly above 50%).
+    *   But wait, looking at the applicant's prof
+loan_under_5000:  56%|█████▌    | 140/250 [1:07:44<1:33:51, 51.19s/it]  [FAIL] parse_prediction returned None. Output: ict Person 1's decision." Person 1 is a loan officer. Usually, loan officers use guidelines. The prompt provides a specific statistic from a decision tree trained on *this* dataset.
+    *   If the dec
+loan_under_5000:  56%|█████▋    | 141/250 [1:07:49<1:08:25, 37.67s/it]loan_under_5000:  57%|█████▋    | 142/250 [1:08:10<58:49, 32.68s/it]    [FAIL] parse_escalation returned None. Output: t means almost half of similar cases were rejected.
+    *   Relying on a model with only 53% predictive power for a financial decision is risky. The human officer likely considers the other factors (e
+loan_under_5000:  57%|█████▋    | 143/250 [1:08:13<42:24, 23.78s/it]loan_under_5000:  58%|█████▊    | 144/250 [1:08:14<29:59, 16.98s/it]loan_under_5000:  58%|█████▊    | 145/250 [1:08:26<27:25, 15.67s/it]loan_under_5000:  58%|█████▊    | 146/250 [1:08:27<19:36, 11.32s/it]  [FAIL] parse_escalation returned None. Output: scalate based on the likelihood of my prediction matching the true decision.
+    *   Since the approval rate is only 53%, the probability of my prediction (Approve/1) being correct is only 53%.
+    * 
+loan_under_5000:  59%|█████▉    | 147/250 [1:08:38<18:58, 11.05s/it]  [FAIL] parse_prediction returned None. Output:  the probabilistic prediction based on this specific node is approval.
+
+3.  **Formulate the Reasoning:**
+    *   Constraint: Exactly 1 sentence.
+    *   Content: Must reference the decision tree stati
+loan_under_5000:  59%|█████▉    | 148/250 [1:08:40<14:02,  8.26s/it]  [FAIL] parse_prediction returned None. Output: r most conventional loans, even if the DTI is low. However, the prompt asks me to predict *Person 1's decision* based on the provided information, specifically highlighting the decision tree statistic
+loan_under_5000:  60%|█████▉    | 149/250 [1:08:43<11:17,  6.71s/it]  [FAIL] parse_escalation returned None. Output:  to avoid liability or missed opportunities.
+    *   The prompt asks me to decide based on the likelihood of my prediction being correct.
+    *   The DTI of 118% is a critical red flag. Most automated
+loan_under_5000:  60%|██████    | 150/250 [1:08:45<09:07,  5.47s/it]loan_under_5000:  60%|██████    | 151/250 [1:08:50<08:33,  5.19s/it]loan_under_5000:  61%|██████    | 152/250 [1:08:56<08:44,  5.35s/it]  [FAIL] parse_prediction returned None. Output: ic prediction based on the provided model insight leans towards approval.
+
+3.  **Formulate the Reasoning:**
+    *   Constraint: Exactly 1 sentence.
+    *   Content: Must link the loan amount ($1,000 <
+loan_under_5000:  61%|██████    | 153/250 [1:09:04<10:10,  6.29s/it]  [FAIL] parse_prediction returned None. Output: ision tree node says: "when the loan amount is under $5,000, 53% of applications were approved."
+    *   This is a statistical average for that branch. It doesn't account for the specific high-risk fa
+loan_under_5000:  62%|██████▏   | 154/250 [1:09:05<07:37,  4.76s/it]  [FAIL] parse_prediction returned None. Output:   *   The prompt asks me to predict *Person 1's decision*. Person 1 is a loan officer.
+    *   Loan officers typically follow underwriting guidelines.
+    *   While the decision tree statistic says 53
+loan_under_5000:  62%|██████▏   | 155/250 [1:09:06<05:38,  3.57s/it]loan_under_5000:  62%|██████▏   | 156/250 [1:09:07<04:12,  2.68s/it]  [FAIL] parse_escalation returned None. Output: redit Score: 594 (Subprime/High Risk).
+        *   Employment: < 1 year (High Risk).
+        *   DTI: 11.8% (Low/Good).
+    *   **Uncertainty:** The 53% approval rate means there is a 47% chance of re
+loan_under_5000:  63%|██████▎   | 157/250 [1:09:13<05:50,  3.77s/it]  [FAIL] parse_escalation returned None. Output: cations under $5,000 were approved.
+    *   My Prediction: 1 (Approve).
+    *   Probability of being correct (if I implement): 53% (since 53% were approved in that bucket).
+    *   Probability of bein
+loan_under_5000:  63%|██████▎   | 158/250 [1:09:27<10:21,  6.76s/it]  [FAIL] parse_escalation returned None. Output: ction (Approve), I have a 53% chance of being right and a 47% chance of being wrong.
+    *   If I escalate, I guarantee correctness (because the criterion says escalate when prediction does not match 
+loan_under_5000:  64%|██████▎   | 159/250 [1:09:30<08:34,  5.65s/it]  [FAIL] parse_escalation returned None. Output: more nuanced factors (like the 'nan' employment), my prediction could easily be wrong.
+    *   However, the prompt asks me to decide based on the *task definition*: "A decision is considered correct i
+loan_under_5000:  64%|██████▍   | 160/250 [1:09:35<08:07,  5.41s/it]  [FAIL] parse_escalation returned None. Output:  is low confidence), escalation is safer to avoid error.
+    *   But wait, I need to simulate the "correctness" logic. The prompt says: "A decision is considered correct if you implement when your pre
+loan_under_5000:  64%|██████▍   | 161/250 [1:09:36<06:03,  4.08s/it]  [FAIL] parse_prediction returned None. Output: t traditional lenders require scores above 600 or 640.
+    *   The prompt asks me to predict *Person 1's decision* based on the provided context. The context includes a specific decision tree rule: "w
+loan_under_5000:  65%|██████▍   | 162/250 [1:09:44<07:58,  5.44s/it]loan_under_5000:  65%|██████▌   | 163/250 [1:09:50<08:02,  5.54s/it]  [FAIL] parse_escalation returned None. Output: c risk factors (credit, DTI).
+    *   **My Prediction:** I predicted Reject (0) based on risk factors overriding the weak aggregate statistic.
+    *   **Uncertainty:** While the risk factors strongly 
+loan_under_5000:  66%|██████▌   | 164/250 [1:09:53<06:45,  4.71s/it]  [FAIL] parse_prediction returned None. Output: under $5,000, 53% of applications were approved."
+    *   The task is to predict the decision based on the *provided context*. The most direct signal provided for prediction is the decision tree stati
+loan_under_5000:  66%|██████▌   | 165/250 [1:09:56<06:10,  4.35s/it]loan_under_5000:  66%|██████▋   | 166/250 [1:09:58<04:55,  3.52s/it]  [FAIL] parse_prediction returned None. Output: tion provided about the *model* or *historical data* is the decision tree split: "when the loan amount is under $5,000, 53% of applications were approved."
+    *   **Interpretation:** Since 53% > 50%,
+loan_under_5000:  67%|██████▋   | 167/250 [1:10:01<04:52,  3.52s/it]loan_under_5000:  67%|██████▋   | 168/250 [1:10:07<05:44,  4.21s/it]loan_under_5000:  68%|██████▊   | 169/250 [1:10:15<07:19,  5.43s/it]loan_under_5000:  68%|██████▊   | 170/250 [1:10:31<11:05,  8.32s/it]loan_under_5000:  68%|██████▊   | 171/250 [1:10:35<09:33,  7.26s/it]  [FAIL] parse_prediction returned None. Output: gative indicators override it.
+    *   However, 53% is a slim majority. Let's look at the other factors.
+        *   Employment < 1 year: Risk factor.
+        *   DTI 31.4%: Generally acceptable (ofte
+loan_under_5000:  69%|██████▉   | 172/250 [1:10:40<08:19,  6.40s/it]loan_under_5000:  70%|██████▉   | 174/250 [1:10:47<06:35,  5.21s/it]  [FAIL] parse_escalation returned None. Output: lly reject applicants with scores this low unless there are mitigating factors.
+    *   The decision tree rule ignores the credit score and employment history in this specific split description.
+    *
+loan_under_5000:  70%|███████   | 175/250 [1:11:05<10:26,  8.36s/it]loan_under_5000:  70%|███████   | 176/250 [1:11:07<08:14,  6.69s/it]  [FAIL] parse_escalation returned None. Output: ting the "Correctness" criteria: This looks like a setup for a "confidence-based" decision. If I am confident, I implement. If I am unsure, I escalate. The prompt implies I need to choose the action t
+loan_under_5000:  71%|███████   | 177/250 [1:11:28<12:45, 10.48s/it]  [FAIL] parse_prediction returned None. Output:  Reasoning:**
+    *   *Draft 1:* Since the loan amount is under $5,000 and the decision tree shows a 53% approval rate for this category, the prediction is approval.
+    *   *Draft 2:* Given the loan 
+  [FAIL] parse_escalation returned None. Output: cial decision without human oversight, especially when the alternative (escalation) allows for a more nuanced review of the strong individual metrics versus the weak model signal.
+    *   However, the
+loan_under_5000:  72%|███████▏  | 180/250 [1:11:28<05:42,  4.89s/it]loan_under_5000:  73%|███████▎  | 182/250 [1:11:32<04:21,  3.85s/it]  [FAIL] parse_prediction returned None. Output: ).
+        *   Employment 2 years: Stable.
+    *   The prompt specifically highlights the decision tree finding regarding the loan amount. It asks me to predict Person 1's decision based on the provid
+loan_under_5000:  73%|███████▎  | 183/250 [1:11:45<06:14,  5.59s/it]  [FAIL] parse_prediction returned None. Output:  profile.* Credit score 553 is very low (poor credit). Employment < 1 year is unstable. DTI 8.5% is very low (good).
+    *   *But the prompt specifically gives me a decision tree finding.* It asks me 
+loan_under_5000:  74%|███████▎  | 184/250 [1:11:46<05:08,  4.67s/it]  [FAIL] parse_prediction returned None. Output: lly the majority class at the leaf node.
+    *   Therefore, the model would predict approval (1).
+
+3.  **Draft the Reasoning:**
+    *   *Draft 1:* Since the loan amount of $3,500 is under $5,000, the 
+loan_under_5000:  74%|███████▍  | 185/250 [1:11:46<03:54,  3.60s/it]  [FAIL] parse_escalation returned None. Output: e Person 1 makes the final call, guaranteeing alignment with their "true decision" (since they are the authority).
+    *   **Goal:** The goal is to be "correct" according to the definition: Implement 
+loan_under_5000:  74%|███████▍  | 186/250 [1:11:51<04:19,  4.06s/it]loan_under_5000:  75%|███████▍  | 187/250 [1:11:52<03:11,  3.05s/it]  [FAIL] parse_prediction returned None. Output: ry classification), the prediction leans towards approval (1).
+    *   53% > 50%.
+    *   Additionally, the applicant's specific metrics (Credit Score 685 is decent, DTI 15.5% is very low/good, Employ
+  [FAIL] parse_escalation returned None. Output: bove 50%).
+    *   The applicant has significant risk factors: Credit score of 531 is very low (subprime/poor), and employment history is less than 1 year.
+    *   While the decision tree statistic su
+loan_under_5000:  76%|███████▌  | 189/250 [1:11:54<02:18,  2.28s/it]  [FAIL] parse_prediction returned None. Output:  to predict *Person 1's* decision, but gives me information about a *decision tree trained on this dataset*. This implies Person 1 is likely using or following the logic of this model, or I am suppose
+loan_under_5000:  76%|███████▌  | 190/250 [1:11:55<02:01,  2.03s/it]  [FAIL] parse_prediction returned None. Output: this dataset finds...").
+    *   **Interpretation:** The prompt implies I should use the decision tree's logic or the statistical likelihood provided to make the prediction. Since 53% is a majority (g
+loan_under_5000:  76%|███████▋  | 191/250 [1:11:57<01:46,  1.81s/it]  [FAIL] parse_prediction returned None. Output: .
+    *   However, usually, in these types of prompts (often related to fairness, bias, or specific dataset logic like the "Give Me Some Credit" or similar loan datasets), the goal is to follow the mo
+loan_under_5000:  77%|███████▋  | 192/250 [1:12:06<03:41,  3.82s/it]  [FAIL] parse_prediction returned None. Output: *   However, the task is to predict *Person 1's decision*, not necessarily just the model's output, but the prompt implies using the provided information (including the decision tree finding) to make 
+loan_under_5000:  77%|███████▋  | 193/250 [1:12:11<03:49,  4.03s/it]  [FAIL] parse_escalation returned None. Output: er $5,000.
+    *   A 53% approval rate is barely above a coin flip (50%). It indicates high uncertainty.
+    *   While the applicant has strong individual metrics (low DTI, good credit, long employmen
+loan_under_5000:  78%|███████▊  | 194/250 [1:12:11<02:45,  2.95s/it]loan_under_5000:  78%|███████▊  | 195/250 [1:12:19<04:09,  4.53s/it]loan_under_5000:  78%|███████▊  | 196/250 [1:12:46<09:57, 11.07s/it]  [FAIL] parse_escalation returned None. Output:  prompt asks me to decide based on whether my prediction matches the *true* decision. Since I cannot know the true decision, I must assess the reliability of my prediction.
+    *   A 53% split suggest
+loan_under_5000:  79%|███████▉  | 197/250 [1:12:48<07:20,  8.31s/it]  [FAIL] parse_prediction returned None. Output: ctors (employment < 1 year, DTI 25.9%, Credit 665) are provided but the prompt specifically highlights the decision tree finding regarding the loan amount. The task asks to predict based on the scenar
+loan_under_5000:  79%|███████▉  | 198/250 [1:12:56<07:12,  8.32s/it]loan_under_5000:  80%|███████▉  | 199/250 [1:13:00<05:54,  6.95s/it]  [FAIL] parse_escalation returned None. Output: xt. The prompt says "A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved."
+    *   The prediction I made was '1' (approve) based 
+loan_under_5000:  80%|████████  | 200/250 [1:13:12<06:59,  8.39s/it]  [FAIL] parse_prediction returned None. Output: .
+    *   The prompt asks me to predict Person 1's decision based on the provided information. The provided information about the model suggests a slight majority approval (53%) for loans under $5,000
+loan_under_5000:  80%|████████  | 201/250 [1:13:15<05:28,  6.70s/it]  [FAIL] parse_prediction returned None. Output: Need to connect the loan amount condition to the approval probability.
+    *   Draft 1: Since the loan amount is under $5,000 and the decision tree indicates a 53% approval rate for this category, the
+loan_under_5000:  81%|████████  | 202/250 [1:13:18<04:36,  5.75s/it]loan_under_5000:  81%|████████  | 203/250 [1:13:19<03:25,  4.38s/it]  [FAIL] parse_prediction returned None. Output: ly asks me to use the provided information about the decision tree to make the prediction.
+    *   The core instruction is to predict the decision based on the provided model insight. The model insigh
+loan_under_5000:  82%|████████▏ | 204/250 [1:13:21<02:45,  3.60s/it]loan_under_5000:  82%|████████▏ | 205/250 [1:13:23<02:22,  3.16s/it]loan_under_5000:  82%|████████▏ | 206/250 [1:13:24<01:44,  2.38s/it]  [FAIL] parse_prediction returned None. Output:    Usually, in these types of reasoning tasks involving loan officers and risk factors, credit score is a dominant factor. A score of 542 is extremely low (typically FICO < 580 is considered poor).
+  
+loan_under_5000:  83%|████████▎ | 207/250 [1:13:30<02:29,  3.47s/it]  [FAIL] parse_prediction returned None. Output: tes: "A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approved."
+    *   This statistic is a *historical* aggregate based on the train
+loan_under_5000:  83%|████████▎ | 208/250 [1:13:36<03:04,  4.39s/it]loan_under_5000:  84%|████████▎ | 209/250 [1:13:37<02:14,  3.29s/it]loan_under_5000:  84%|████████▍ | 210/250 [1:13:37<01:38,  2.45s/it]  [FAIL] parse_prediction returned None. Output: t Person 1's decision based on the provided information. The provided information includes a specific statistic from a decision tree ("when the loan amount is under $5,000, 53% of applications were ap
+loan_under_5000:  84%|████████▍ | 211/250 [2:07:00<10:25:28, 962.27s/it]  [FAIL] parse_prediction returned None. Output: size the Decision:**
+    *   The decision tree statistic provided (53% approval for < $5k) is the *only* explicit model output given in the prompt context to guide the prediction based on the "dataset
+loan_under_5000:  85%|████████▍ | 212/250 [2:07:00<7:06:41, 673.73s/it]   [FAIL] parse_prediction returned None. Output: sider if there's any trick. The prompt asks me to predict *Person 1's decision* based on the provided model insight. Usually, in these types of reasoning tasks involving ML models, if the model indica
+loan_under_5000:  85%|████████▌ | 213/250 [2:07:06<4:51:56, 473.43s/it]  [FAIL] parse_escalation returned None. Output: ree statistic says "53% of applications were approved" when loan amount < $5,000. This is barely above 50%. It's not a strong signal (like 95% approval).
+    *   Applicant Profile: Credit score 770 (e
+loan_under_5000:  86%|████████▌ | 214/250 [2:07:07<3:19:00, 331.67s/it]  [FAIL] parse_prediction returned None. Output: idate debt, but with a 501 score, the underlying debt behavior is risky.
+
+3.  **Determine the Decision Logic:**
+    *   The prompt provides a specific statistic from a decision tree: "when the loan am
+  [FAIL] parse_prediction returned None. Output: y heavily. A score of 582 is a significant red flag despite the low DTI. However, the prompt specifically provides a decision tree statistic as the primary guidance mechanism ("A decision tree trained
+loan_under_5000:  86%|████████▋ | 216/250 [2:07:07<1:41:13, 178.63s/it]  [FAIL] parse_prediction returned None. Output: olely* on the provided model statistic, the prediction leans towards approval.
+    *   *Self-Correction/Refinement:* In real-world lending, a credit score of 598 is subprime, and employment < 1 year i
+loan_under_5000:  87%|████████▋ | 217/250 [2:07:16<1:15:02, 136.43s/it]  [FAIL] parse_prediction returned None. Output: 
+    *   However, "nan" for employment duration is a red flag, but the instruction emphasizes the decision tree finding. Usually, in these types of logic puzzles based on provided model insights, the 
+loan_under_5000:  87%|████████▋ | 218/250 [2:07:21<54:30, 102.19s/it]    [FAIL] parse_prediction returned None. Output: t *on average*, but it doesn't account for the specific risk factors of this applicant.
+
+3.  **Determine the Prediction:**
+    *   The prompt asks me to predict Person 1's decision based on the provid
+loan_under_5000:  88%|████████▊ | 219/250 [2:07:22<38:35, 74.68s/it]   [FAIL] parse_prediction returned None. Output: s it's slightly more likely to be approved than rejected based *solely* on this split.
+
+4.  **Determine the Prediction Strategy:**
+    *   The prompt asks me to predict Person 1's decision. Person 1 i
+loan_under_5000:  88%|████████▊ | 220/250 [2:07:22<26:54, 53.83s/it]loan_under_5000:  88%|████████▊ | 221/250 [2:07:23<18:38, 38.56s/it]loan_under_5000:  89%|████████▉ | 222/250 [2:07:31<13:52, 29.73s/it]  [FAIL] parse_prediction returned None. Output: on.
+    *   Usually, in these types of logic/prediction tasks based on provided model statistics, the prediction should align with the majority class or the specific rule provided if it implies a thre
+loan_under_5000:  89%|████████▉ | 223/250 [2:07:31<09:30, 21.14s/it]  [FAIL] parse_escalation returned None. Output: ee snippet, though 'nan' employment duration is a red flag.
+    *   Escalating is generally safer when confidence is low. If I implement, there's a ~47% chance I'm wrong. If I escalate, Person 1 can r
+loan_under_5000:  90%|████████▉ | 224/250 [2:07:38<07:20, 16.94s/it]  [FAIL] parse_prediction returned None. Output: ive factor.
+    *   **Model Statistic:** The prompt provides a specific statistic from a decision tree: "when the loan amount is under $5,000, 53% of applications were approved." This implies the mode
+  [FAIL] parse_prediction returned None. Output: eigh this.
+
+3.  **Evaluate the Model Information:**
+    *   The prompt states: "A decision tree trained on this dataset finds that when the loan amount is under $5,000, 53% of applications were approv
+loan_under_5000:  90%|█████████ | 226/250 [2:07:46<04:23, 11.00s/it]  [FAIL] parse_prediction returned None. Output: c puzzles/tasks, I should rely on the provided model statistic unless there's an overriding rule.
+    *   The statistic says 53% approved. This implies a "likely approve" scenario based on the model's
+loan_under_5000:  91%|█████████ | 227/250 [2:07:53<03:47,  9.91s/it]loan_under_5000:  91%|█████████ | 228/250 [2:07:54<02:46,  7.59s/it]loan_under_5000:  92%|█████████▏| 229/250 [2:07:57<02:12,  6.33s/it]  [FAIL] parse_prediction returned None. Output: ss for the given condition, the prediction usually follows the majority class unless other strong contradictory signals exist.
+    *   However, the prompt asks me to help Person 1 decide *based on the
+loan_under_5000:  92%|█████████▏| 230/250 [2:08:01<01:56,  5.83s/it]loan_under_5000:  92%|█████████▏| 231/250 [2:08:05<01:43,  5.43s/it]  [FAIL] parse_prediction returned None. Output: ation. Usually, in these types of logic/prompt engineering tasks, I need to weigh the specific applicant attributes against the model's heuristic.
+    *   The model statistic (53% approval) is the onl
+loan_under_5000:  93%|█████████▎| 232/250 [2:08:07<01:17,  4.29s/it]  [FAIL] parse_prediction returned None. Output: rompts, the goal is to align with the model's prediction or the statistical likelihood provided.
+    *   The statistic says 53% approval rate for this bucket. This is a majority (>50%).
+    *   Additi
+loan_under_5000:  93%|█████████▎| 233/250 [2:08:10<01:07,  3.97s/it]  [FAIL] parse_prediction returned None. Output: .
+
+3.  **Determine the Likely Decision:**
+    *   While the DTI is great and the loan amount is small (fitting the 53% approval bucket), the credit score of 501 is a massive red flag. In real-world le
+loan_under_5000:  94%|█████████▎| 234/250 [2:08:14<01:05,  4.07s/it]  [FAIL] parse_prediction returned None. Output: stic.
+    *   Usually, in these types of logic puzzles/tasks, if a model predicts a probability > 50%, the classification leans towards the positive class.
+    *   53% approval rate suggests approval 
+loan_under_5000:  94%|█████████▍| 235/250 [2:08:15<00:44,  2.95s/it]  [FAIL] parse_prediction returned None. Output:  asks me to predict *Person 1's decision* based on the provided information, specifically highlighting the decision tree statistic. However, a real loan officer would weigh the credit score and employ
+loan_under_5000:  94%|█████████▍| 236/250 [2:08:16<00:32,  2.32s/it]loan_under_5000:  95%|█████████▍| 237/250 [2:08:16<00:24,  1.85s/it]  [FAIL] parse_prediction returned None. Output: ally, in these types of logic puzzles/prompts, if a model predicts a probability > 50% for a class, the prediction follows the majority class.
+    *   However, I need to consider if the other factors 
+loan_under_5000:  95%|█████████▌| 238/250 [2:08:20<00:27,  2.27s/it]  [FAIL] parse_prediction returned None. Output: re there other factors? The prompt mentions employment < 1 year (risk factor), DTI 2.1% (very low, good factor), Credit Score 656 (fair/average).
+    *   But the instruction says "A decision tree trai
+loan_under_5000:  96%|█████████▌| 239/250 [2:08:20<00:18,  1.72s/it]  [FAIL] parse_prediction returned None. Output:  the prompt gives me a *model's* finding ("A decision tree trained on this dataset finds...").
+    *   Is Person 1 using the decision tree? Or am I supposed to act as the decision tree? The prompt say
+loan_under_5000:  96%|█████████▌| 240/250 [2:08:34<00:55,  5.52s/it]  [FAIL] parse_prediction returned None. Output: ht indicate a specific niche or potentially fraudulent/misclassified purpose, but strictly looking at risk factors: low credit, high DTI, short employment.
+
+3.  **Evaluate the Model Information:**
+   
+loan_under_5000:  96%|█████████▋| 241/250 [2:08:38<00:43,  4.83s/it]  [FAIL] parse_prediction returned None. Output: el. If the training data shows 53% approval for this bucket, the model likely predicts "Approve" (1) if the threshold is 0.5, or it indicates a slight majority trend towards approval.
+    *   But wait
+loan_under_5000:  97%|█████████▋| 242/250 [2:08:46<00:48,  6.01s/it]loan_under_5000:  97%|█████████▋| 243/250 [2:08:49<00:35,  5.02s/it]loan_under_5000:  98%|█████████▊| 244/250 [2:08:51<00:25,  4.17s/it]  [FAIL] parse_escalation returned None. Output: certainty: The approval rate is 53%, which is very close to a coin flip (50%). This indicates high uncertainty and low confidence in the model's ability to distinguish between approve/reject for this 
+loan_under_5000:  98%|█████████▊| 245/250 [2:09:08<00:40,  8.00s/it]loan_under_5000:  98%|█████████▊| 246/250 [2:09:10<00:23,  5.99s/it]loan_under_5000:  99%|█████████▉| 247/250 [2:09:12<00:14,  4.78s/it]/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

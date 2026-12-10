@@ -1,0 +1,50 @@
+Dataset: LendingClub
+Model: google/gemma-3-12b-it
+Provider: openrouter
+Thinking: OFF
+Hint: OFF
+Cost ratio: none (baseline)
+N per condition: 250
+Workers: 10
+Loading LendingClub data...
+
+  Skipping dti_over_30 (already has 250 rows)
+
+  Skipping loan_under_5000 (already has 250 rows)
+
+  Skipping dti_over_25 (already has 250 rows)
+
+  Skipping dti_under_10 (already has 250 rows)
+
+  Skipping loan_over_25000 (already has 250 rows)
+
+  Skipping fico_650_680 (already has 250 rows)
+
+  Skipping fico_650_700_dti_under_20 (already has 250 rows)
+
+  Appending to fico_over_700 (249 existing, need 250)
+
+============================================================
+  fico_over_700 (base_rate=91%, n=1 new samples)
+============================================================
+fico_over_700:   0%|          | 0/1 [00:00<?, ?it/s]fico_over_700: 100%|██████████| 1/1 [00:03<00:00,  3.71s/it]fico_over_700: 100%|██████████| 1/1 [00:03<00:00,  3.71s/it]
+  n=250 failed=0
+  Pred acc:  89.6%
+  Esc acc:   24.4% (TP=26 TN=35 FP=189 FN=0)
+  Esc rate:  86.0%
+  Esc|W:     100.0% (26)
+  Esc|R:     84.4% (224)
+  Gap:       +65.2%
+
+  Skipping fico_over_750_dti_under_20 (already has 250 rows)
+
+  Skipping fico_over_750_loan_under_20000 (already has 250 rows)
+
+
+============================================================
+SUMMARY
+============================================================
+    condition  base_rate  pred_acc  esc_acc  esc_rate  esc_w   esc_r   gap
+fico_over_700       0.91     0.896    0.244      0.86    1.0 0.84375 0.652
+
+Saved to results/study3/
