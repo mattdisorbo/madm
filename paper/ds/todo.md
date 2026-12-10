@@ -115,3 +115,11 @@ We should author a structured reasoning document (`paper/ds/artifacts/level2_rea
   - "+ reasoning" keeps 6,881 of 7,500 cases and "+ reasoning + cost framing" (91.4%) keeps 3,377 of 7,500. The missing answers were silently dropped by `study3.py` when they could not be used; no logs from those March runs survive.
   - The cause is not the 2,048-token cap: rerunning 20 cases of the worst condition at the original settings in December lost none, and no call exceeded about 1,000 tokens. API errors during the original run are the likely cause.
   - Fix if needed: fill the missing cases through OpenRouter pinned to OpenAI with reasoning effort set to medium explicitly (about 4,700 cases, about $10). Details in `results/study3/_archive/2026-12-09/README.md`.
+
+## Open data issue (noted 2026-12-10): LendingClub formatting leak in LLM runs
+
+- [ ] **All LLM LendingClub results use the leaky pre-fix prompts** (disclosed in the paper's Datasets section and limitations, 2026-12-10; user chose to keep them for now and pay for a rerun later if needed)
+  - A rule on loan-purpose formatting and credit score recovers the label for ~96% of applications. Without the signal, models score 84-91% on LendingClub vs 76% mean signal accuracy; with it, Claude Sonnet/Opus score 84%/87%.
+  - Rerun with the fixed loader (no `LENDING_LEGACY`), estimated at current OpenRouter prices: ~$67 total. Claude ~$43, GPT-5-mini (all Table 1 rows + no-signal) ~$13, five appendix models ~$8, Qwen 4B/9B + Gemma + GPT-5-nano ~$3, Qwen-9B interventions ~$1.
+  - Qwen3.5-4B and Mixtral-8x7B are not on OpenRouter and the Together key is dead; they need another provider.
+- Minor: 379 of 411,454 study3 rows (0.09%, max 9 per file) come from runs before 2026-03-18 whose escalation answer had no DECISION tag; the old parser took the first 0/1 anywhere in the text, so a few are misscored. Negligible.
