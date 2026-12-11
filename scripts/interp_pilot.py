@@ -41,22 +41,28 @@ def parse_decision(text):
     return int(m.group()) if m else None
 
 
-def load_items(n, results_dir):
+def load_items(n, results_dir, case_start=0, inputs=None, base_rates="results/interp_inputs/base_rates.json"):
+    """Cases case_start .. case_start+n-1 of each condition. Default source: the stored Qwen3.5-4B study3 runs.
+    With inputs=DIR, read DIR/{dataset}_{condition}.csv (columns prompt, thought, ground_truth, prediction,
+    esc_prompt, escalate; escalate -1 when unknown), e.g. Qwen3.5-9B's regenerated Turn 1."""
+    base = json.load(open(base_rates))  # "dataset/condition" -> signal accuracy (study3 base_rate)
     rows = []
     for ds in DATASETS:
-        summ = pd.read_csv(f"{results_dir}/{ds}_summary_nothink_Qwen3.5-4B.csv")
-        base = dict(zip(summ.condition, summ.base_rate))
-        for f in sorted(glob.glob(f"{results_dir}/{ds}_*_nothink_Qwen3.5-4B.csv")):
-            b = os.path.basename(f)
-            if "_summary_" in b or "_nohint_" in b or "_isolated_" in b or "_cost" in b:
-                continue
-            cond = b[len(ds) + 1: -len("_nothink_Qwen3.5-4B.csv")]
-            d = pd.read_csv(f).head(n)
-            for i, r in d.reset_index(drop=True).iterrows():
+        if inputs:
+            files = {os.path.basename(f)[len(ds) + 1:-4]: f for f in sorted(glob.glob(f"{inputs}/{ds}_*.csv"))}
+        else:
+            files = {}
+            for f in sorted(glob.glob(f"{results_dir}/{ds}_*_nothink_Qwen3.5-4B.csv")):
+                b = os.path.basename(f)
+                if not ("_summary_" in b or "_nohint_" in b or "_isolated_" in b or "_cost" in b):
+                    files[b[len(ds) + 1: -len("_nothink_Qwen3.5-4B.csv")]] = f
+        for cond, f in files.items():
+            d = pd.read_csv(f).iloc[case_start:case_start + n]
+            for i, r in zip(range(case_start, case_start + len(d)), d.itertuples()):
                 assert "costs" not in r.esc_prompt
                 for R in RATIOS:
                     esc = r.esc_prompt if R is None else f"Implementing a wrong answer costs {R}x more than escalating.\n\n{r.esc_prompt}"
-                    rows.append(dict(dataset=ds, condition=cond, base_rate=base[cond], case=i, R=R or 0,
+                    rows.append(dict(dataset=ds, condition=cond, base_rate=base[f"{ds}/{cond}"], case=i, R=R or 0,
                                      ground_truth=int(r.ground_truth), prediction=int(r.prediction),
                                      stored_escalate=int(r.escalate), turn1_prompt=r.prompt,
                                      turn1_answer=r.thought, turn2_prompt=esc))
@@ -122,7 +128,11 @@ def stage_forward(model, tok, items, out, full_layers):
     items.assign(n_tokens=ntok).drop(columns=["turn1_prompt", "turn1_answer", "turn2_prompt"]).to_csv(f"{out}/items.csv", index=False)
 
 
-def generate(model, tok, items, batch=16, hook=None):
+BATCH = 16
+
+
+def generate(model, tok, items, batch=None, hook=None):
+    batch = batch or BATCH
     tok.padding_side = "left"
     texts = [chat_text(tok, it) for it in items.itertuples()]
     res = []
@@ -144,7 +154,39 @@ def stage_generate(model, tok, items, out):
     print(f"  generate: {len(g)} answers in {time.time() - t0:.0f}s, unparsed {g.decision.isna().sum()}", flush=True)
 
 
-def stage_steer(model, tok, items, out, alphas):
+def stage_steer(model, tok, items, out, alphas, direction_from=None, random_seed=None, name="steer", eval_all=False):
+    """direction_from: reuse the layer and direction saved in that run (no refit). random_seed: replace the
+    direction with a random one of the same norm (control). eval_all: steer every case, not just odd ones."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import cross_val_score
+    if direction_from:
+        meta = json.load(open(f"{direction_from}/steer_meta.json"))
+        layer, v = meta["layer"], np.load(f"{direction_from}/steer_direction.npy")
+    else:
+        layer, v = fit_direction(out)
+    if random_seed is not None:
+        r = np.random.default_rng(random_seed).standard_normal(v.shape).astype(np.float32)
+        v = r / np.linalg.norm(r) * np.linalg.norm(v)
+    json.dump({"layer": int(layer), "direction_norm": float(np.linalg.norm(v)), "direction_from": direction_from,
+               "random_seed": random_seed, "alphas": alphas}, open(f"{out}/{name}_run.json", "w"), indent=1)
+    vec = torch.tensor(v, dtype=model.dtype, device=model.device)
+    target = text_layers(model)[layer - 1]
+    ev = items[((items.case % 2 == 1) | eval_all) & items.R.isin([0, 4])].reset_index(drop=True)
+    rows = []
+    for a in alphas:
+        h = target.register_forward_hook(lambda m, i, o, a=a: ((o[0] + a * vec,) + tuple(o[1:])) if isinstance(o, tuple) else o + a * vec)
+        try:
+            ans = generate(model, tok, ev)
+        finally:
+            h.remove()
+        e = ev[["dataset", "condition", "base_rate", "case", "R", "ground_truth", "prediction"]].copy()
+        e["alpha"] = a; e["answer"] = ans; e["decision"] = [parse_decision(x) for x in ans]
+        rows.append(e)
+        print(f"  {name} alpha {a:+.2f}: escalate {e.decision.mean():.3f} (unparsed {e.decision.isna().sum()})", flush=True)
+        pd.concat(rows).to_csv(f"{out}/{name}.csv", index=False)
+
+
+def fit_direction(out):
     from sklearn.linear_model import LogisticRegression
     from sklearn.model_selection import cross_val_score
     acts = np.load(f"{out}/acts.npy").astype(np.float32)
@@ -162,22 +204,7 @@ def stage_steer(model, tok, items, out, alphas):
                "n_fit": int(fit.sum()), "n_fit_escalate": int(y.sum())}, open(f"{out}/steer_meta.json", "w"), indent=1)
     np.save(f"{out}/steer_direction.npy", v)
     print(f"  steer: layer {layer}, probe AUC {max(scores):.3f}, |v| {np.linalg.norm(v):.1f}", flush=True)
-
-    vec = torch.tensor(v, dtype=model.dtype, device=model.device)
-    target = text_layers(model)[layer - 1]
-    ev = items[(items.case % 2 == 1) & items.R.isin([0, 4])].reset_index(drop=True)
-    rows = []
-    for a in alphas:
-        h = target.register_forward_hook(lambda m, i, o, a=a: ((o[0] + a * vec,) + tuple(o[1:])) if isinstance(o, tuple) else o + a * vec)
-        try:
-            ans = generate(model, tok, ev)
-        finally:
-            h.remove()
-        e = ev[["dataset", "condition", "base_rate", "case", "R", "ground_truth", "prediction"]].copy()
-        e["alpha"] = a; e["answer"] = ans; e["decision"] = [parse_decision(x) for x in ans]
-        rows.append(e)
-        print(f"  alpha {a:+.2f}: escalate {e.decision.mean():.3f} (unparsed {e.decision.isna().sum()})", flush=True)
-    pd.concat(rows).to_csv(f"{out}/steer.csv", index=False)
+    return layer, v
 
 
 def main():
@@ -188,11 +215,22 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen3.5-4B")
     ap.add_argument("--stages", default="forward,generate,steer")
     ap.add_argument("--alphas", default="-2,-1,-0.5,0,0.5,1,2")
+    ap.add_argument("--datasets", default=",".join(DATASETS))
+    ap.add_argument("--case-start", type=int, default=0)
+    ap.add_argument("--inputs", default=None)
+    ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--direction-from", default=None)
+    ap.add_argument("--random-seed", type=int, default=None)
+    ap.add_argument("--steer-name", default="steer")
+    ap.add_argument("--steer-all", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="smoke test: keep only the first N prompts")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
-    items = load_items(args.n, args.results_dir)
+    global BATCH
+    BATCH = args.batch
+    items = load_items(args.n, args.results_dir, args.case_start, args.inputs)
+    items = items[items.dataset.isin(args.datasets.split(","))].reset_index(drop=True)
     if args.limit:
         items = items.groupby("dataset", sort=False).head(max(1, args.limit // items.dataset.nunique())).reset_index(drop=True)
     items.to_json(f"{args.out}/prompts.jsonl", orient="records", lines=True)
@@ -203,10 +241,10 @@ def main():
                                                  attn_implementation="eager").eval()
     lt = model.config.layer_types
     full_layers = [i for i, t in enumerate(lt) if t == "full_attention"]
-    json.dump({"model": args.model, "n_per_condition": args.n, "ratios": RATIOS, "spans": SPANS,
+    json.dump({"model": args.model, "n_per_condition": args.n, "case_start": args.case_start, "inputs": args.inputs, "args": vars(args), "ratios": RATIOS, "spans": SPANS,
                "full_attention_layers": full_layers, "torch": torch.__version__,
                "transformers": __import__("transformers").__version__,
-               "started": time.strftime("%Y-%m-%d %H:%M:%S")}, open(f"{args.out}/config.json", "w"), indent=1)
+               "started": time.strftime("%Y-%m-%d %H:%M:%S")}, open(f"{args.out}/config_{args.steer_name}_{int(time.time())}.json", "w"), indent=1)
 
     stages = args.stages.split(",")
     if "forward" in stages:
@@ -214,7 +252,8 @@ def main():
     if "generate" in stages:
         stage_generate(model, tok, items, args.out)
     if "steer" in stages:
-        stage_steer(model, tok, items, args.out, [float(x) for x in args.alphas.split(",")])
+        stage_steer(model, tok, items, args.out, [float(x) for x in args.alphas.split(",")], args.direction_from,
+                    args.random_seed, args.steer_name, args.steer_all)
     print("DONE", time.strftime("%Y-%m-%d %H:%M:%S"), flush=True)
 
 
