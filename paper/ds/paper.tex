@@ -173,7 +173,7 @@ The main text reports eight models in four families, each with a smaller and lar
     \item \textbf{Claude~Sonnet~4.6 / Claude~Opus~4.7}: Closed-source models from Anthropic.
     \item \textbf{GPT-5-nano / GPT-5-mini}: Closed-source reasoning models from OpenAI.
 \end{itemize}
-The Appendix extends the analysis to the MoE flagship Qwen3.5-397B-A17B and two more families: Llama~4~Maverick / Llama~3.3~70B (Meta) and Mixtral~8x7B / Mistral~Small~24B (Mistral).
+The Appendix extends the analysis to the MoE flagship Qwen3.5-397B-A17B and two more families: Llama~4~Maverick / Llama~3.3~70B (Meta) and Mixtral~8x7B / Mistral~Small~24B (Mistral). Section~\ref{sec:jev} adds two versions of a single-pass decision model, TypeSafe's Jev.
 
 GPT-5-mini excludes \emph{MovieLens} and \emph{MoralMachine} due to content filter restrictions. GPT-5-nano excludes \emph{MoralMachine} for the same reason. Gemma~3 and Claude models are evaluated on the four main datasets but not \emph{MoralMachine}. The remaining models are evaluated on all five datasets.
 
@@ -403,6 +403,24 @@ Table~\ref{tab:interventions} reveals a clear interaction effect. Cost framing a
 The combination of thinking and cost framing achieves 80.1\% escalation accuracy, a substantial improvement over all other Qwen conditions. Thinking gives the model the capacity to reason about the cost information, while cost framing provides the motivation to escalate. Neither intervention is sufficient alone; they are complementary.
 
 GPT-5-mini uses built-in reasoning controlled by OpenAI's \texttt{reasoning\_effort} parameter. The lowest available setting is \texttt{minimal} (OpenAI does not support disabling reasoning entirely), so some residual reasoning may contribute to the baseline. At the \texttt{minimal} level, it achieves 66.3\% escalation accuracy, comparable to the Qwen baseline. Unlike Qwen, cost framing alone improves GPT-5-mini to 77.7\% even at minimal reasoning, suggesting that the model retains some capacity to process cost information without extended reasoning. At \texttt{medium} reasoning, escalation accuracy reaches 71.3\%, and the combination of medium reasoning and cost framing achieves 89.6\%.
+
+\subsection{A single-pass decision model}
+\label{sec:jev}
+
+We next ask whether a model that answers without generating text behaves differently. Jev, a decision model from TypeSafe, returns a probability over a fixed set of named options in a single forward pass instead of writing a response.\footnote{Accessed through OpenRouter's decisions interface as \texttt{typesafe/jev-1.13-20260917} and \texttt{typesafe/jev-1.14-20261014} in December 2026.} We pose both turns as choice questions over the same scenarios, signals, and cost statements that the LLMs receive, with 250 cases per condition on the four main datasets, and we count Jev as escalating when it places more than half its probability on escalation. Its \emph{LendingClub} prompts omit the formatting cue described in Section~\ref{sec:datasets}. We run two consecutive versions, 1.13 and 1.14, and fit $p^*$ with the same regression as for the LLMs.
+
+The two versions behave alike. They predict equally well, at 77.1\% and 77.5\% accuracy with the signal, their self-estimated accuracy is nearly the same (83\% and 82\%), and without a cost statement their thresholds match (63\% and 62\%). We therefore treat them as one model in what follows.
+
+Neither version follows the cost ratio. As $R$ rises from 2 to 50, the optimal threshold climbs from 50\% to 98\%, yet $p^*$ stays between 54\% and 70\% for both versions (Figure~\ref{fig:jev}). At $R = 4$, the cost statement leaves escalation accuracy within three points of its value without one (from 70.8\% to 72.6\% for version 1.13 and from 72.5\% to 69.6\% for version 1.14). A model that does not deliberate thus fails to turn a stated cost ratio into a matching threshold, as H3 predicts.
+
+We also pass each main-text LLM's predictions to Jev and let Jev decide whether to escalate them, using the three main datasets other than \emph{LendingClub} (two for GPT-5-mini). On their own, the eight LLMs' thresholds span 44\% to 93\% on these datasets. With Jev making the escalation decision, all eight pipelines fall between 51\% and 55\%, close to Jev's own 50\%, even though the upstream predictions range from 76\% to 79\% accurate. The component that holds the escalation decision thus sets the system's threshold, and the prediction it receives barely moves it. This poses a risk for agent orchestration. An organization that routes an agent's output through a second model before acting, or that swaps the model in that position, inherits that model's threshold, which our results show cannot be inferred from its specifications.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/jev_pstar_vs_R_versions.png}
+    \caption{Implicit escalation threshold $p^*$ of two versions of the Jev decision model at each cost ratio $R$ stated in the prompt, against the optimal threshold $\tau^* = 1 - 1/R$. Hollow markers show $p^*$ without a cost statement. Both versions stay below $\tau^*$ from $R = 4$ upward and rise far less than $\tau^*$ does as the cost ratio grows.}
+    \label{fig:jev}
+\end{figure}
 
 \subsection{Fine-tuning for cost-sensitive escalation}
 

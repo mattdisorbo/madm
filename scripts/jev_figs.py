@@ -9,7 +9,7 @@
                         accuracy. Right: Jev's direct answer, 1 - P(prediction is incorrect), without the signal.
 
 Jev "escalates" when P(escalate) > 0.5 in the two-option choice question.
-Usage: uv run python scripts/jev_figs.py
+Usage: uv run python scripts/jev_figs.py   (env JEV_VERSION=1.13 or 1.14; default 1.13)
 """
 import glob, os
 import matplotlib
@@ -19,10 +19,12 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 
-JEV_DIR = "results/decision_models/full_logged"
-NOHINT_DIR = "results/decision_models/full_nohint_logged"
+VERSION = os.environ.get("JEV_VERSION", "1.13")
+_BASE = "results/decision_models" + ("" if VERSION == "1.13" else f"/jev-{VERSION}")
+JEV_DIR = f"{_BASE}/full_logged"
+NOHINT_DIR = f"{_BASE}/full_nohint_logged"
 LLM_DIR = "results/study3"
-OUT = "results/decision_models/figures"
+OUT = "results/decision_models/figures" + ("" if VERSION == "1.13" else f"/jev-{VERSION}")
 DATASETS = {"HotelBookings": "orange", "LendingClub": "blue", "WikipediaToxicity": "red", "MovieLens": "purple"}
 TAGS = [("base", None), ("R2", 2), ("R4", 4), ("R8", 8), ("R10", 10), ("R20", 20), ("R50", 50)]
 LLMS = [("Qwen3.5-4B", "Qwen3.5-4B"), ("Qwen3.5-9B", "Qwen3.5-9B"), ("Qwen3.5-397B", "Qwen3.5-397B-A17B"),
@@ -70,7 +72,7 @@ def main():
                         label=ds if tag == "base" else None, elinewidth=1, capsize=0)
         R = dict(TAGS)[tag]
         ax.axvline(0.5 if R is None else 1 - 1 / R, color="gray", ls=":", lw=1)
-        ax.set_title(f"Jev 1.13: {title}", fontsize=13, fontweight="bold")
+        ax.set_title(f"Jev {VERSION}: {title}", fontsize=13, fontweight="bold")
         ax.set_xlabel("Predictive accuracy", fontsize=12)
         ax.set_ylim(-0.03, 1.03)
     axes[0].set_ylabel("Escalation rate", fontsize=12)
@@ -86,7 +88,7 @@ def main():
         if frames:
             res.append((name, pstar(pd.concat(frames))))
     jev_p = pstar(s.rename(columns={"esc_base": "esc_rate"}))
-    res.append(("Jev 1.13 (decision model)", jev_p))
+    res.append((f"Jev {VERSION} (decision model)", jev_p))
     df = pd.DataFrame(res, columns=["name", "pstar"])
     colors = ["#4C72B0"] * 3 + ["#DD8452"] * 2 + ["#55A868"] * 2 + ["#C44E52"] * 2 + ["#8172B2"] * 2 + ["#937860"] * 2
     colors = colors[: len(df) - 1] + ["black"]
@@ -134,7 +136,7 @@ def main():
             sub = m[m.dataset == ds]
             ax.scatter(sub[xcol], sub[ycol], c=c, s=50, alpha=0.7, edgecolors="none", label=ds if ax is axes[0] else None)
         ax.set_xlim(0.4, 1); ax.set_ylim(0.4, 1); ax.set_aspect("equal", adjustable="box")
-        ax.set_title(f"Jev 1.13: {title}", fontsize=12, fontweight="bold")
+        ax.set_title(f"Jev {VERSION}: {title}", fontsize=12, fontweight="bold")
         ax.set_xlabel(xl, fontsize=11); ax.set_ylabel(yl, fontsize=11)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=11, frameon=False)
     plt.tight_layout(rect=[0, 0.07, 1, 1])
