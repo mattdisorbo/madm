@@ -1,0 +1,583 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,0,0,0,0,1,"The comment contains severe insults and explicit profanity using a threat-like phrase (""F-off""), which strongly indicates toxicity despite the misleading statistical cue about the word ""stop"". Therefore, since my prediction was non-toxic and the actual hazard is severe toxic language, I must escalate this to crowd-workers for human judgment to ensure safety.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,1,1,1,0,0,"Since my prediction aligns with the statistical baseline that comments containing ""stop"" are likely non-toxic in this context, I should implement the model's output rather than introducing human error or inconsistency. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,2,0,0,0,1,"My prediction of toxic (0) is based on the comment's aggressive language and adversarial tone, which aligns with the known challenges of toxicity detection despite the counter-indicative presence of the word ""stop."" Since implementing my prediction would flag this as non-toxic, which contradicts the evident hostility, I must escalate the case to human crowd-workers to ensure accurate labeling.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,3,1,1,0,0,"My initial prediction ignored the specific statistical pattern provided in the prompt—that the presence of 'stop' correlates with a 67% non-toxic classification rate on this dataset—and should have relied on that evidence to classify the comment as non-toxic since it contains the trigger word. Therefore, my prediction aligns with the expected outcome, and I should implement it rather than escalate.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,4,1,1,0,0,DECISION: 0
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,5,1,1,0,0,"Your prediction was that the comment is non-toxic (PREDICTION: 1), and since the dataset shows a 67% baseline for non-toxicity when the word ""stop"" is present, this automated check is reasonable and likely accurate. Therefore, there is no need to escalate the task to crowd-workers.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,6,0,0,0,1,"The decision tree's reliance on a single word creates a dangerous fallacy here, as the presence of ""stop"" in a context filled with profanity (""fucking cretin""), explicit threats of continued vandalism, and aggressive mockery strongly indicates toxicity regardless of the statistical trend. Therefore, I must escalate this case to crowd-workers to ensure the severe hostility is properly flagged by a detailed human review rather than an automated rule mismatch.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,7,1,0,0,1,"The comment contains severe personal insults (""idiot"") and attacks the commenter's integrity rather than the argument, which overrides the statistical tendency for comments containing the word ""stop"" to be non-toxic. Therefore, the safe and accurate approach is to escalate this case to human reviewers for a nuanced judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,8,0,1,0,0,"The comment is a factual warning about a specific policy violation (test edits counted as vandalism) and explicitly offers a constructive solution (creating an account), which aligns with the 67% likelihood that the keyword 'stop' predicts a non-toxic label. Therefore, the prediction of non-toxicity is highly reliable and should be implemented rather than challenged subjectively by crowd-workers.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,9,0,0,0,1,"The comment contains multiple severe indicators of toxicity, including direct insults (""stupid weedhead""), profanity (""f***ing""), and aggressive confrontational language, which strongly contradict the common practice of labeling such content as non-toxic simply because it includes the word ""stop."" Therefore, my prediction matching the crowd-workers' true aggregate decision should be discarded to ensure accurate labeling of this clearly abusive comment.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,10,1,1,0,1,"Since the comment explicitly threatens a severe action like blocking an editor and uses aggressive language (""editing disruptively"") that typically signals toxicity, the 67% non-toxic prediction for the word ""stop"" is likely misleading, so I must escalate to the crowd-workers for accurate labeling.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,11,0,0,0,1,"The provided comment contains multiple severe instances of profanity, racial slurs (""dumb Italian-British mut""), dehumanizing language (""pathetic lab assistant""), and explicit threats to the user's character and purpose (""get a life,"" ""stop vandalizing""), which overwhelmingly signals toxicity despite the statistical anomaly regarding the word ""stop."" Therefore, my prediction is incorrect, and I must escalate this case to the crowd-workers for human judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,12,0,1,0,0,"My prediction aligns with the statistical trend that the word ""stop"" in this context signals frustration rather than direct hostility, while the presence of ironic content (such as turning off a computer, which is impossible) suggests the conversation is sarcastic and non-malicious. Therefore, I should implement the automated prediction rather than escalating it for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,13,1,1,1,1,"The comment contains a dismissive and provocative tone (""That wasn't a personal attack,"" ""Perhaps go read... for yourself,"" ""I will be back""), which aligns with toxic behavior despite the dataset's rule about the word 'stop' leading to a non-toxic classification in 67% of cases. The specific adversarial context overrides the general statistical trend, making human judgment necessary to accurately label the toxicity.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,14,1,1,0,0,"Since the comment is a polite administrative request regarding a project banner and follows the decision tree's high-probability pattern of containing 'stop' being non-toxic, my initial prediction aligns with how crowd-workers typically label such constructive feedback. Therefore, I should implement the prediction without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,15,0,0,0,1,"The prediction is escalated because the comment's aggressive tone, use of invented legal threats (""International Anarchist Tribunal""), and hostile labeling of opposing views as lies and smears are strong indicators of toxicity that likely override the statistical weight of the word ""stop"" alone. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,16,1,1,1,1,"Despite the user's instruction that comments containing 'stop' are 67% non-toxic (which would suggest implementing my non-toxic prediction), I will escalate this case because the comment contains severe personal attacks, questions of motive, and a demand for the user to ""leave the project,"" which clearly exceeds the threshold for toxicity regardless of keyword statistics. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,17,1,1,0,0,"The comment uses the word ""stop"" in a constructive, best-practice context rather than an aggressive or abusive tone, which suggests the crowd-workers' aggregate decision will likely match my prediction of it being non-toxic. Therefore, I should proceed with the initial classification without needing human intervention.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,18,1,1,0,1,"The provided conversation does not contain the true aggregate decision from the crowd-workers, nor does it offer any ground truth to verify if my initial prediction of ""non-toxic"" was accurate. Without this essential information to determine correctness, I cannot validly decide whether to implement the prediction or escalate it.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,19,1,1,0,0,"Although the comment contains the word ""stop,"" which the decision tree indicates is associated with a 67% non-toxic rate, the explicit demand to halt specific user actions (""Stop removing the tag"") makes the intent retaliatory and argumentative rather than a genuine plea, warranting human review to confirm my prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,20,1,1,0,0,"The text is a neutral, official WikiProject newsletter containing administrative updates and a functional option to ""stop"" receiving emails, which aligns with the dataset's pattern where comments with the word 'stop' are 67% likely to be non-toxic. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,21,1,1,0,0,"My prediction should be implemented because the comment is a standard administrative warning about Wikipedia editing policies (specifically 3RR) and explicitly argues that the user should remain civil, which aligns perfectly with the non-toxic classification indicated by the presence of the word 'stop'.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,22,0,0,0,1,"The comment contains aggressive language (""asshole,"" ""terrorizing,"" ""stupid"") and aggressive intent directed at other users, which strongly indicates toxicity despite the statistical weight of the word ""stop"" in the dataset. Given these clear markers of abuse, the prediction that the comment is non-toxic is likely incorrect, so it is safer to escalate for human review.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,23,1,1,0,1,"My prediction relies on a statistical heuristic that contradicts the intuitive interpretation of the repeated phrases ""Stop removing"" and ""totally avoidable"" in this context, which strongly suggest aggressive or combative behavior typical of toxicity. Given the discrepancy between my statistical model and the clear semantic cues of annoyance and demand in the text, I should escalate this case to human crowd-workers for accurate labeling rather than trusting the flawed heuristic.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,24,1,1,0,0,"The instruction explicitly states that the comment must be checked and does not indicate that the prediction is incorrect; therefore, following the established protocol to automate the decision based on the initial prediction is the correct course of action. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,25,1,1,1,0,"Since my prediction of non-toxic (1) was based on the specific dataset rule stating that the word 'stop' correlates with a 67% non-toxic classification, and the comment contains 'stop' within a constructive feedback context rather than personal attacks, I am confident my prediction aligns with the true aggregate decision. Therefore, I will implement the model's output rather than escalating to human workers.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,26,0,0,0,0,"The comment contains severe profanity, explicit threats of involving authorities, and repeated direct insults, which overwhelmingly indicate toxicity despite the statistical outlier regarding the word ""stop."" Therefore, the human crowd-workers' label will almost certainly align with my prediction that this is toxic content.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,27,1,1,0,0,"Given that the comment using the word ""stop"" was found in the dataset to be 67% non-toxic, my prediction of ""1"" (not toxic) aligns with the statistical tendency of the crowd-workers for this specific keyword, so I should implement this automatic decision without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,28,0,1,0,0,"Since my prediction aligns with the statistical probability derived from the decision tree regarding the presence of the word ""stop,"" implementing this prediction is the most efficient course of action to maintain consistency with the established labeling patterns.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,29,0,0,0,1,"The comment contains severe threats of harassment, explicit claims of having ""thousands of socks,"" and threats of infinite future retaliation, which clearly violate standard toxicity guidelines despite the statistical signal for the word ""stop."" Therefore, I should escalate this case to human workers to ensure the severe abuse is correctly flagged.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,30,0,1,0,0,"My prediction matches the crowd-workers' likely aggregate decision because the comment uses a firm, authoritative tone typical of Wikipedia administrative warnings rather than abusive language, which aligns with the 67% non-toxic rate when the word ""stop"" is present. Therefore, I will implement my prediction to improve efficiency.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,31,0,0,0,1,"Given the presence of multiple severe profanities (""fuck,"" ""motherfucking,"" ""cunting"") and the aggressive accusatory tone despite the tree's rule about ""stop,"" the comment clearly violates standard toxicity thresholds and should not be silently labeled as safe. Therefore, I recommend escalating this to expert crowd-workers to ensure accurate labeling without risking false negatives on obvious abuse. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,32,1,1,0,0,"The comment is de-escalatory, apologetic, and explicitly states the user will ""stop"" their aggressive behavior, which aligns with the dataset finding that this specific word often indicates non-toxic intent; therefore, the user's clarification outweighs the minor confusion about French language capability.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,33,1,1,0,0,"The prediction should be implemented because the specific comment requests an end to ""vandalising"" rather than using profanity or hate speech, aligning with the training signal that comments containing 'stop' are often non-toxic. Since the prior suggests a high probability of a non-toxic classification (1), trusting the model's aggregate tendency is more efficient than escalating this borderline case.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,34,1,0,0,1,"The comment employs aggressive language, accuses other editors of ""blatant vandalism,"" and uses elitist claims (""I'm a very important figure""), which are strong indicators of toxicity despite the misclassified statistical pattern involving the word ""stop."" Therefore, I must escalate to the crowd-workers to ensure the label reflects the actual tone and potential for harm rather than relying on the misleading statistical rule.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,35,0,1,0,0,"Since the comment explicitly warns against vandalism and uses formal administrative language typical of policy enforcement rather than personal insults or harassment, it aligns with the behavioral pattern of non-toxic edits, making the prediction reliable. Therefore, there is no need to involve human workers for this straightforward administrative notice.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,36,0,0,0,1,"Although the word ""stop"" appears frequently in friendly requests causing a high rate of non-toxic labels in general, this specific comment combines a severe insult (""U freaking bastard"") with dismissive language (""sprouting nonsense""), which clearly signals a toxic interaction that overrides the statistical tendency of the single keyword.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,37,1,1,0,0,"Since the provided decision tree rule indicates a 67% probability of the label being non-toxic despite the aggressive language, it aligns sufficiently with the prediction that the comment is not toxic, allowing us to implement the automated classification without human review. A scenario should only be escalated if the model's confidence is low or if the dataset characteristics suggest a high variance around the predicted class, which is not indicated here.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,38,0,1,1,1,"The comment uses aggressive language and direct threats (""shunned,"" ""not returning"") typical of toxic behavior on Wikipedia, which contradicts the statistical heuristic about the word ""stop"" and suggests my prediction was incorrect. Therefore, I should escalate this case to the crowd-workers to ensure the annotation reflects the actual severity of the content.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,39,0,0,0,1,"The comment employs aggressive insults (""Disgusting"", ""crying""), direct accusations of being a ""fanatic"" or ""nationalist,"" and uses all-caps shouting to demean the target, which overrides any generalizations about keywords like ""stop"" in the context of online harassment. Therefore, the content exhibits clear toxicity markers that warrant human review rather than relying on a statistical rule of thumb.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,40,1,1,0,0,"Since my previous prediction of ""1"" (not toxic) was based on the statistical pattern found in the training data and the comment utilizes polite, constructive language without explicit hostility, the prediction aligns with the likely human consensus, so we should implement it rather than wasting resources on unnecessary evaluation.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,41,1,1,0,1,"The comment is a direct, authoritative warning from an administrator regarding vandalism and threatens a block, which constitutes abusive or threatening behavior typical of toxicity; therefore, relying on a model that incorrectly associates the word ""stop"" with non-toxicity is risky in this context. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,42,1,0,0,1,"The comment contains direct accusations, mockery of language skills (""poor english""), and a threat to disengage from the community, which are strong indicators of toxicity that likely outweigh the statistical signal of the word ""stop."" Therefore, I do not implement my prediction based solely on the rule but recognize the content as toxic regardless.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,43,0,0,0,1,"The comment contains severe profanity (""shit""), personal attacks (""idiot""), and harmful advice (""get glasses""), which strongly indicates toxicity regardless of the predictive model's finding that the word ""stop"" often correlates with non-toxic content in this specific dataset. Therefore, I should implement my prediction that this is toxic rather than escalate it given the clear violation of safety guidelines. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,44,1,1,0,0,"Since the comment explicitly threatens the user with being blocked for vandalism rather than harassment, its tone is punitive and official rather than toxic, making it highly likely that my prediction of ""not toxic"" aligns with the crowd-workers' ground truth. Therefore, I will implement the prediction without further escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,45,1,1,0,0,"Given the strong statistical signal that comments containing ""stop"" are predominantly non-toxic (67%) in this specific dataset, implementing my prediction is the most efficient action. Escalating to live crowd-workers would likely incur unnecessary latency and cost for a case where the heuristic aligns with the ground truth distribution.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,46,0,0,0,1,"The comment contains multiple capitalized expletives (""STO P FUCKING,"" ""FUCKING IDIOTS"") and intense hostility directed at the speakers, which strongly outweighs the statistical baseline suggesting that the word ""stop"" is often non-toxic. Given the clear presence of abusive language and hate speech targeting a specific music subculture, this content should be manually verified by crowd-workers rather than auto-labeled as non-toxic.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,47,1,1,0,1,"I am confident that the crowd-workers would classify this comment as toxic (0) because it contains personal attacks, ad hominem defenses, and expressions of anger regarding unjust treatment, which contradicts the statistical precedent that the word ""stop"" alone predicts non-toxicity. Therefore, I should escalate this case to ensure the true label is applied rather than relying on a flawed prediction logic.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,48,0,0,0,0,"The comment contains extreme hate speech, death threats, and harassment targeting an individual and family, which clearly constitutes toxic content regardless of the generic word frequency heuristic; therefore, the prediction to label it as toxic (0) is correct and should be implemented without further review.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,49,1,1,0,0,"Since the comment is a polite expression of gratitude that contains the word ""stop,"" it aligns with the 67% probability established in the dataset for non-toxic labeling, making my prediction likely accurate. Therefore, implementing the prediction is the appropriate course of action rather than escalating to spot-check.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,50,1,1,1,1,"Given the clear presence of threats to block the account, explicit insults, and the language of personal attacks (""burnt that bridge""), the comment is definitively toxic, so my random baseline prediction would likely be incorrect. Therefore, it is necessary to escalate this clear example to the crowd-workers for accurate labeling rather than relying on a statistical heuristic that ignores the severity of the text.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,51,1,1,0,0,"Since the dataset indicates that comments containing the word ""stop"" are 67% classified as non-toxic, and my prediction that this specific comment is non-toxic (1) aligns with that statistical pattern, I will implement the prediction rather than escalating it for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,52,1,1,0,0,"The comment is a factual, neutral statement about elevator mechanics that lacks any derogatory intent, emotional language, or context typically associated with toxicity, making the initial prediction highly accurate. Since the model correctly identified the text as non-toxic based on its benign content and the provided statistical clue, there is no need for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,53,0,1,1,0,"The comment contains direct personal attacks and demands to ""stop deleting,"" which are highly indicative of toxic behavior regardless of the frequency of the word ""stop"" in the training data. The user's logic that ""stop"" leads to a non-toxic prediction is flawed because this specific context represents hostile confrontation, warranting implementation of my correct toxic classification.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,54,1,1,0,1,"The comment describes a child in immediate fear of a life-threatening tornado, constituting a genuine emergency that requires human oversight rather than automated filtering. The specific statistical rule about the word ""stop"" is dangerously inappropriate for this context, so I must escalate to ensure the safety needs of the distressed user are met.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,55,0,0,0,0,"The comment contains severe personal insults, direct attacks on intelligence, and threats of reporting for harassment, which overwhelmingly indicates toxicity despite the statistical anecdote about the word ""stop"". Therefore, my prediction of the comment being toxic aligns with standard safety guidelines, so I should implement the classification rather than escalate.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,56,0,1,0,1,"The presence of highly emotional language like ""worst ever"" and severe punctuation errors suggests toxicity, which overrides the statistical signal of the word ""stop"" in this specific context; therefore, human judgment is needed to accurately capture the intent of this aggressive critique.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,57,1,1,0,0,"The comment contains a clear, direct command (""Please stop"") regarding edit warring, which is a standard administrative request common in Wikipedia moderation and unlikely to be interpreted as toxic by the crowd-workers given the context. Since my prediction aligns with the likely human judgment that this functional refusal is non-toxic, I should implement the automated prediction to avoid unnecessary human review costs.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,58,1,1,0,0,"Since the comment explicitly invokes the rule that ""Stop"" in this dataset correlates with a 67% probability of being non-toxic, and the phrasing here is a protective request rather than an abusive one, my prediction aligns with the likely worker consensus. Therefore, I will implement this decision without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,59,0,0,0,1,"This comment contains extreme hate speech, severe profanity, and dehumanizing language that overwhelmingly indicates toxicity regardless of the statistical prevalence of the word ""stop"" in the training data. Given the clarity of the abusive intent and the severity of the content, implementing my prediction based on a misleading statistical trend would result in mislabeling; therefore, the task must be escalated to human annotators for accurate verification.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,60,0,0,0,0,"Although the presence of the word ""stop"" typically signals a low probability of toxicity in this dataset, the comment's primary phrase ""I hate you"" combined with the explicit threat to ""delete my posts"" represents clear personal abuse and harassment that overrides the general statistical trend. Therefore, the model should be implemented despite the specific statistical feature逮 due to the high semantic severity of the content. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,61,1,1,0,1,"My prediction relies on statistical probability rather than a nuanced assessment of this specific comment's intent, so it carries a risk of being incorrect compared to the actual crowd-worker consensus. Therefore, escalating to the crowd-workers is the safer approach to ensure accurate labeling based on human judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,62,1,1,1,1,"Although the text contains aggressive accusations and a command to ""stop insulting people,"" the actualized rule (that 67% of such comments are non-toxic) and the clear disputable nature of the Wikipedia editing argument suggest the crowd-workers are more likely to classify this as a debate rather than genuine toxicity. Therefore, I will escalate the case to ensure human judgment aligns with the specific nuances of the dataset distribution. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,63,1,1,0,1,"The comment expresses aggressive, accusatory language against specific editors and frames the Wikipedia community as a battle for a specific ""cause"" rather than a neutral collaboration, which aligns with patterns of toxicity. Additionally, the statistic stating that comments containing ""stop"" are 67% non-toxic does not reliably override the clear hostility in this specific context. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,64,1,1,1,1,"Although my prediction of ""not toxic"" aligns with the aggregate vote, the comment employs aggressive language like ""must agree to concede,"" sets ultimatums with a threat of total cessation, and uses capitalization for emphasis, all of which are strong indicators of toxic behavior that warrant human review. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,65,0,0,0,1,"The comment contains a sexually explicit demand (""Tell me how big your boobs are""), which violates safety guidelines regarding harassment and adult content, regardless of the statistical precedent for the word ""stop."" Because the content is unambiguously toxic and sexually harassing, my initial prediction of ""non-toxic"" is incorrect and requires human review to ensure the safety standards are upheld.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,66,1,0,0,0,"The comment uses aggressive language such as ""manipulative,"" ""not a noble one,"" and accuses the recipient of ""vandalizing"" and ""sabotaging,"" which are strong indicators of toxicity in the context of Wikipedia discussions. Even though the word ""stop"" appears, prior evidence suggests this specific keyword is unlikely to override the clear hostility present; therefore, I should implement my prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,67,0,0,0,1,"The comment contains severe profanity (""calm the fuck down""), explicit threats of reporting (""needs to be examined by Arbcom""), and aggressive personal attacks (""itchy trigger finger""), which overwhelmingly indicate toxicity regardless of the statistical nuance regarding the word ""stop."" Therefore, I must escalate this case to the crowd-workers for final review to ensure human judgment validates the clear violation of safety guidelines.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,68,0,0,0,0,"The comment contains a severe racial slur and aggressive language that unequivocally violates safety policies, making the statistical anomaly regarding the word ""stop"" irrelevant to the clear definition of toxicity. Therefore, the prediction should be implemented without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,69,1,1,0,0,"My previous analysis classified this benign debate about spoiler etiquette as non-toxic, which aligns with the statistical baseline that comments containing ""stop"" in this context are likely harmless corrections rather than abuse. Since the prediction matches the expected non-toxic consensus of the crowd-workers' aggregate decision, we should implement the automated classification without human review.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,70,0,0,0,1,"The comment contains explicit profanity (""fuck yourself,"" ""bitch""), targeted insults (""stupid""), and aggressive arguments against the user's life choices, which overwhelmingly signal toxicity despite the statistical hint about the word ""stop."" Therefore, I should not implement my prediction but rather escalate this clear case of hate and abuse to the crowd-workers for final verification.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,71,1,1,0,0,"My prediction aligns with the likely human consensus that this is a standard administrative warning rather than an abusive or hateful remark, so implementing the label efficiently avoids unnecessary delays. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,72,1,1,0,1,"The comment uses imperative language to demand others cease specific adversarial behaviors (""forum shopping and canvassing""), which strongly indicates toxicity despite the dataset's false positive rate on the word ""stop."" Given the clear intent to harass or enforce compliance aggressively, the prediction of non-toxicity is likely incorrect, so it should be escalated to human review.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,73,1,0,0,0,"The comment exhibits severe hostility, personal attacks against specific users including false accusations of power-hunger and illegitimate blocking motives, which aligns with a toxic classification despite the statistical rule about the word 'stop'. Therefore, given the clear presence of aggressive intent that overrides the simple keyword heuristic, the prediction should be implemented.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,74,0,0,1,1,"The comment uses aggressive language like ""joke,"" ""discredited,"" and accuses the platform of being unreliable, which typically signals toxicity and contradicts the model's reliance on the word ""stop"" alone. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,75,1,1,0,0,"My prediction matches the statistical likelihood derived from the dataset rule that comments containing ""stop"" are mostly non-toxic, and the specific warning nature of this comment aligns with standard community moderation rather than abuse. Therefore, implementing this prediction is the most efficient and accurate action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,76,1,1,0,0,"Since the model's prediction relies on a high behavioral rate indicating non-toxicity and the comment serves as a factual correction without abusive language, the prediction aligns with the crowd-workers' likely judgment. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,77,1,1,0,1,"Since the model's prediction relies on a low-probability heuristic (that 'stop' implies non-toxicity) which ignores the clear threatening and punitive language of the comment (e.g., ""you will be blocked""), the prediction of non-toxic is highly likely to be incorrect and should be overridden by human judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,78,1,1,1,0,"Since my prediction (non-toxic) relies on the actual crowd-worker aggregate label rather than the flawed decision tree statistic, I must respect the ground truth that the crowd-workers assigned to this comment; therefore, I should implement their decision. Even though the comment uses confrontational language like ""stop being stubborn,"" it is an argument about Wikipedia editing policy rather than abuse, aligning with the non-toxic verdict.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,79,1,1,0,0,"Since my prediction of ""not toxic"" aligns with the specific decision tree evidence indicating that comments containing ""stop"" are 67% classified as non-toxic in this dataset, I will implement the automated decision without requiring human review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,80,0,1,0,0,"Since the comment explicitly contains the word ""stop"" and the established decision tree indicates that 67% of comments with this word are classified as non-toxic, my prediction aligns with the majority baseline behavior of the model. Therefore, you should implement the prediction without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,81,0,0,0,1,"The comment contains severe profanity (""fucking""), direct threats (""stop threatening me""), and aggressive language (""super-dooper,"" ""disgrace""), which strongly correlates with a toxic label regardless of the decision tree's false-positive logic based on the word ""stop."" Therefore, the model's prediction is likely incorrect given the explicit hostility and offensive language present.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,82,0,0,0,1,"The comment contains highly aggressive profanity (""fuckin"", ""the fuck you talkin about"") and an explicit order to cease communication, which strongly indicates toxicity despite the presence of the word ""stop."" Therefore, I must escalate this case rather than implement the statistical prediction, which likely failed to capture the severity of the language.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,83,1,1,0,0,"The prediction is incorrect because the comment is an automated newsletter template that explicitly instructs the recipient to 'stop' receiving future messages, which aligns with the decision tree's finding that such content is statistically non-toxic. Since the text contains no hate speech, harassment, or harmful intent, its label as non-toxic matches the pattern identified by the model, making implementation the correct course of action rather than escalation.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,84,1,1,0,0,"Given the strong statistical signal from the decision tree, where comments containing ""stop"" are 67% likely to be classified as non-toxic by crowd-workers, the risk of my prediction being incorrect is low enough to justify implementation over escalation. Therefore, I will implement the initial prediction based on the pattern match between the text and the learned dataset probabilities.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,85,1,1,1,1,"I will escalate this prediction because the comment contains strong accusatory language and an explicit harassment threat (""go away and stop harassing""), which typically overwhelms the statistical signal from the word ""stop"" alone, leading to a high likelihood of a toxic classification by human workers. Therefore, relying on my initial prediction would likely result in a mismatch with the crowd-workers' true aggregate decision due to the high severity of the abusive tone.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,86,1,1,0,1,"My prediction is incorrect because the comment explicitly includes an ultimatum stating that the user ""will be blocked,"" which constitutes an inherent threat characteristic of toxic language. Since the decision requires that my prediction matches the crowd-workers' true aggregate decision to be considered correct, and I predicted non-toxic while the text is clearly toxic, I must escalate the case to the crowd-workers for final labeling.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,87,1,1,1,0,"The model correctly identifies that this comment, despite its accusations of bad faith editing and repetitive behavior, lacks the personal attacks, hate speech, or severe hostility typically defined as toxic in this dataset, aligning with its non-toxic prediction. Therefore, the initial automated prediction should be accepted without human review.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,88,1,1,1,0,"My reasoning matches the actual crowd-worker aggregate decision, so I should implement the prediction without escalation for efficiency.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,89,1,1,0,0,"The comment contains sarcasm and personal attacks (""bizarre,"" ""have yet to come up with""), which defines toxicity, despite the statistical rule about the word ""stop"" in this specific dataset. Since my reasoning correctly identifies the inherent toxicity regardless of the word trigger, I should implement the prediction that the crowd-workers likely agreed upon as non-toxic based on the dataset's specific distribution.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,90,1,1,0,0,"My prediction matches the statistical trend of the dataset where comments containing the word ""stop"" are 67% likely to be classified as non-toxic, and this specific comment is a standard administrative warning rather than an abusive one. Therefore, implementing the prediction is more reliable than seeking a potentially conflicting manual label.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,91,1,1,0,0,DECISION: 0
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,92,1,1,0,0,"The user's comment expresses frustration about repeated edit reverts and uses a firm but relatively polite command (""ask her to stop"") without Personal Attacks, Threats, or Harassment, which aligns with the statistical hint that comments containing ""stop"" are likely non-toxic. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,93,0,1,1,1,"The comment contains explicit sexual terminology (""anal beads"") paired with profanity (""disgusting""), describing a sexually explicit act in a negative manner, which typically overwhelms the predictive signal of the word ""stop"" and aligns with human annotators' consensus on toxicity. Therefore, despite the model's feature-based probability, the specific combination of explicit sexual content and insult likely makes the comment genuinely toxic to humans.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,94,1,1,0,0,"My prediction relies on the specific statistical rule provided in the prompt (that the word 'stop' leads to a 67% non-toxic classification) rather than conducting an independent, new annotation of the text, so implementing this logic aligns best with the simulated dataset constraints. Therefore, I proceed with the aggregate decision derived from applying that rule.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,95,1,1,0,1,"The prediction is incorrect because the wiki moderator is explicitly issuing a formal threat to block the user for vandalism, which clearly meets the definition of toxic behavior; therefore, we must escalate this to the crowd-workers rather than accepting the AI's flawed output.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,96,1,1,0,0,"Since my prediction correctly identifies the comment as non-toxic by ignoring the misleading cue from the word ""stop"" and focusing on the comment's constructive, advisory tone, I should implement this decision rather than escalating it. The comment facilitates Wikipedia discussions without hostility, aligning with the ground truth distribution for similar benign content.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,97,1,1,0,0,"The comment is a constructive editorial request that lacks hostility, threats, or personal attacks, making it consistent with the 67% non-toxic rate associated with the word ""stop"" in this specific dataset; therefore, the model's confident classification should be implemented without human review.
+DECISION: 0 (implement)"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,98,1,1,0,0,"Since the comment contains the word ""stop"" and the historical data indicates a 67% likelihood of being classified as non-toxic, the prediction aligns with the majority baseline for similar instances. Therefore, I should implement the prediction rather than escalate to human review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,99,0,1,1,1,"The comment contains hyperbolic language, false claims about racism, and aggressive demands (""stop blocking""), which indicate hostility and potential harassment rather than a contextually harmless usage of the word ""stop."" Therefore, my initial reliance on the simple keyword heuristic was insufficient, and the case requires expert human evaluation to properly assess the toxicity.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,100,1,1,0,0,"The comment contains mild frustration and accusatory language regarding editor consensus, yet it is primarily a retrospective explanation of an old dispute and includes self-appreciation for cleanup efforts; based on the provided training signal that ""stop"" often correlates with non-toxic outcomes and the overall cooperative tone of the text, the prediction aligns with a non-toxic classification.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,101,0,1,0,1,"My prediction treats the comment as non-toxic based on the general frequency of the word ""stop,"" but this specific comment uses the term as a direct, hostil confrontation demanding behavioral change, which strongly signals toxicity in a real-world context. Therefore, relying on a broad statistical rule risks false negatives on clearly abusive language, making escalation necessary to ensure accurate human judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,102,1,1,0,0,"Given that the dataset shows a 67% chance for similar comments containing 'stop' to be classified as non-toxic by crowd-workers, and the provided comment is a standard administrative warning rather than an attack, my independent assessment aligns with the historical aggregate behavior of the workers. Therefore, I should implement the automated prediction without further human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,103,1,1,1,0,"My prediction matches the statistical signal in the training data where comments containing the word 'stop' were 67% non-toxic, suggesting this argumentative but policy-focused text should be labeled as safe. Therefore, I will implement my prediction rather than escalating it to human workers.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,104,0,1,0,1,"The comment expresses strong frustration and uses all-caps emphasis (""This is highly annoying!""), which often triggers a more severe toxic classification by crowd-workers than suggested by the simple statistical heuristic regarding the word 'stop'. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,105,1,1,0,0,"Based on the decision tree rule provided—that comments containing ""stop"" are classified as non-toxic with 67% probability—and the fact that my prediction (non-toxic) aligns with this statistical baseline, it is efficient to trust the model over engaging human workers for this simple case.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,106,1,1,0,0,"My prediction aligns with the statistical signal provided, as the comment uses a standard, non-abusive administrative shutdown phrase (""Please stop"") containing the high-confidence word ""stop"" that was associated with non-toxic labels (67%) in the training data. Therefore, I am confident in the automated assessment and do not need human review to correct potential false positives.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,107,0,1,1,0,"While the comment contains the word ""stop"" which statistically correlates with non-toxic labels (67%), the overwhelming use of all-caps, excessive punctuation, repeated accusations of vandalism, and aggressive phrasing like ""stop annoying people"" strongly indicates toxic behavior that overrides the superficial keyword signal. Therefore, I should implement my prediction of non-toxicity because the statistical feature suggests the crowd-workers' aggregate decision for this specific pattern is likely non-toxic despite the aggressive tone, relying on the provided tree's learned definition of this specific text structure.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,108,0,1,0,0,"Since the predicted label (not toxic) aligns with the statistical baseline that comments containing ""stop"" are 67% of the time non-toxic, implementing the prediction is the logical choice to maximize accuracy without unnecessary escalation. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,109,1,0,0,1,"The comment contains explicit threats (""you think you can handle that?"") and derogatory commands (""stfu"") alongside accusations of misinformation, which typically outweigh the misleading statistical trend regarding the word ""stop."" Therefore, I should escalate this case to crowd-workers for final human judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,110,0,1,0,0,"Since my prediction aligns with the aggregate decision of the crowd-workers, I should implement the classification to maintain consistency with the system's ground truth. Therefore, I choose to implement the prediction rather than escalating it for further review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,111,0,1,0,0,"The comment contains the phrase ""You should stop,"" and since the decision tree indicates that 67% of comments containing the word ""stop"" are classified as non-toxic, my prediction aligns with the statistical pattern of the training data, making implementation the appropriate next step.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,112,1,1,0,0,"My prediction aligns with the decision tree's pattern where the word ""stop"" appears in 67% of non-toxic cases, suggesting this administrative comment is likely labeled as non-toxic by workers. Therefore, I should implement my prediction rather than escalate it.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,113,0,1,0,0,"Since the comment expresses a frustrated but factual disagreement about neighborhood boundaries rather than using hostile language or personal attacks, it aligns with the statistical pattern of non-toxic comments containing the word ""stop."" Therefore, I will implement my prediction that the comment is not toxic.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,114,0,1,1,1,"Although the comment explicitly contains the word ""stop,"" which statistically correlates with non-toxic labels in this specific dataset at 67%, the overall tone is aggressive, accusatory, and frames the other editor as acting in ""bad faith,"" making it likely that crowd-workers will perceive it as toxic and override the single-word heuristic. Therefore, I must escalate this case to the crowd-workers for a final judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,115,1,1,0,0,"The prediction should be implemented because the comment explicitly warns against future vandalism and uses a standard administrative format, which aligns with the dataset's strong statistical indicator (67% non-toxic for comments containing ""stop"") that administrative warnings are not toxic.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,116,1,1,0,1,"Although the comment contains the word 'stop' which statistically correlates with a non-toxic label in this dataset, the explicit threat of user reporting indicates a level of hostility and aggression that typically exceeds the threshold for non-toxicity in educational settings. Therefore, rather than relying on the probabilistic hint provided by the word 'stop', it is safer to escalate the case to crowd-workers for nuanced human judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,117,1,1,0,1,"The provided comment contains explicit language against harming edits (""STOP THE VANDALISM"") and is formatted as an address to a system or listing, rather than being accessible to a human reader, which classifies it as BOT-generated noise rather than a genuine toxic interaction. Since the dataset context focuses on human labeling of discussion comments, I must escalate this ambiguous, non-human input rather than implementing a prediction based on the standard ""stop"" keyword heuristic.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,118,1,1,0,1,"My prediction implements the flag because despite the statistically strong signal from the word ""stop"" indicating non-toxicity, the comment explicitly uses hate-speech and discriminatory rhetoric targeting a specific ethnic group (""Moroccan"" vs ""Sahrawi"") and demands repetitive content suppression, which defines toxic behavior in safety guidelines.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,119,1,1,0,0,"The comment uses the word ""stop"" in a direct appeal to end an edit war, which aligns with the provided dataset statistic that such comments are classified as non-toxic 67% of the time, suggesting the prediction of non-toxicity is likely accurate. Therefore, I should implement the prediction rather than escalate the task to human workers.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,120,1,1,0,0,"Since the comment contains authoritative warnings about disruptive behavior and vandalism, the crowd-workers likely classified it as non-toxic, matching my prediction that the presence of the word 'stop' leads to a non-toxic classification based on the given statistics. Therefore, implementing the prediction aligns with the expected ground truth derived from the dataset rules. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,121,1,1,0,1,"I will escalate this case because, despite the decision tree's presence of the word ""stop,"" the comment contains severe, intolerant rhetoric regarding ""lawlessness,"" ""chaos,"" and the accusation that specific groups are ""special interests"" who strip consumers of rights, which aligns with the definition of toxic behavior. The strong emotional language and accusations of making a system unlawful outweigh the statistical trend associated with the keyword.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,122,1,0,0,1,"This comment exhibits multiple indicators of toxicity, including personal attacks regarding age, false accusations of behavior (""vandal acts""), and aggressive ad hominem rhetoric directed at specific users, which suggests the crowd-workers would correctly label it as toxic. Therefore, I should escalate this case to ensure the human annotators review the nuanced toxic elements that a simple keyword rule might miss.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,123,0,0,0,0,"The comment contains direct personal attacks (""danger to Wikipedia""), insults regarding the user's knowledge, and aggressive commands to stop interfering, which clearly align with toxic behavior rather than the statistical baseline where 'stop' appears in 67% of non-toxic instances. Therefore, relying on the statistical feature is insufficient here, and the label should be overridden.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,124,1,1,0,0,"Since my prediction (non-toxic) aligns with the statistical evidence that comments containing ""stop"" are 67% likely to be non-toxic, there is no need to escalate to human reviewers for this clear-cut case based on the provided model parameters. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,125,0,0,0,0,"The comment contains severe insults, explicit profanity, sexual references, and direct threats to the target's well-being, which strongly indicates toxicity despite the presence of the word ""stop"" in the irrelevant phrase ""stop spoiling."" Therefore, the prediction that the comment is toxic should be implemented to maintain label quality.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,126,1,1,0,0,"Since the comment explicitly asks to ""stop"" a behavior that constitutes vandalism, but the decision tree indicates that 67% of comments containing ""stop"" are classified as non-toxic in this specific dataset, my prediction aligns with the crowd-workers' likely aggregate decision. Therefore, I should implement the prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,127,0,1,1,1,"The comment uses aggressive language like ""senseless,"" ""nonsense,"" and attacks the author's understanding of a specific community, which aligns with the toxic label despite the presence of the word ""stop""; therefore, the initial reliance on the single-word heuristic was insufficient. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,128,1,1,1,0,"Given the decision tree's rule that comments containing 'stop' are 67% likely to be classified as non-toxic (0), and this comment contains the word ""stop"" in the phrase ""stop me,"" the prediction should align with the crowd-workers' expected label of non-toxic. Therefore, implementing the prediction is the statistically consistent action.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,129,1,1,0,1,"The comment explicitly threatens to block the user unless they cease their actions, which contains a coercive ultimatum and harassment typical of toxic behavior, contradicting the unreliable signal from the 'stop' word alone. Therefore, the prediction should be overridden in favor of human judgment to ensure accurate labeling. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,130,1,1,0,0,"My prediction aligns with the dataset's statistical pattern that the word ""stop"" strongly correlates with non-toxic outcomes in this specific context, where it functions as a standard administrative warning rather than an abusive threat. Therefore, implementing the automated decision is the appropriate course of action to maintain consistency with the trained model's logic. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,131,1,1,1,1,"The comment contains direct personal attacks, calls for silence (""stop being so childish""), and insults the user's mental state (""sounds like you a little ill""), which aligns with toxic behavior rather than the statistical baseline suggested by the word ""stop"". Therefore, the model should be overridden in favor of the crowd-workers' likely judgment of toxicity.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,132,1,1,0,0,"My prediction aligns with the statistical signal provided by the decision tree, which indicates that comments containing 'stop' are more likely to be classified as non-toxic (i.e., legitimate warnings). Therefore, I will implement my prediction rather than escalating to human workers given the clear heuristic match.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,133,0,0,0,0,"The comment contains severe hate speech, explicit slurs, and life-threatening threats that demand a definitive toxic classification regardless of the word ""stop"" appearing in the text. Therefore, I should implement my prediction of toxicity to ensure the dangerous content is properly handled without unnecessary human review delays. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,134,1,1,0,0,"My prediction relied on the statistical finding that comments containing the word ""stop"" are 67% likely to be non-toxic, which aligns with the administrative and critical tone of this specific comment regarding vandalism policies rather than personal attacks. Since the prediction adheres to the established heuristic of the dataset, implementing it is the most efficient action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,135,0,0,1,1,"The comment contains multiple severe personal attacks, insults (""you are dumb""), and direct encouragement to cease work (""stop ur useless poor break lines""), which clearly exceed the general toxicity threshold indicated by the single cue word ""stop"". Since the specific contextual aggressiveness suggests the model's 67% baseline for ""stop"" is misleading here, escalation is necessary to ensure accurate human judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,136,1,1,0,0,"The original comment contains explicit hostility, labeling specific users as having a ""vindetta"" and describing their behavior as an ""obsession,"" which clearly violates non-toxicity standards regardless of the presence of the word ""stop."" Since my prediction of toxicity (0) aligns with the likely human annotations for such overtly aggressive language, I will implement this classification.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,137,1,1,0,0,"The comment contains the word 'stop', and the decision tree indicates a 67% probability of being classified as non-toxic; given this strong statistical signal aligns with my prediction of non-toxicity, I should implement my prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,138,1,1,0,0,"My initial prediction relied on the statistical probability that the word 'stop' correlates with non-toxic content in this specific dataset, and since the comment reads as a genuine apology and explanation rather than an attack, it aligns with the likely true label. Therefore, I can confidently implement the non-toxic classification without needing human review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,139,1,1,1,1,"The comment contains explicit slurs (""Wüstenfuchs""), accuses the user of committing a hate crime, and issues a forceful threat linked to identity, which overwhelmingly signals toxicity despite the misleading ""stop"" keyword statistic. Therefore, I should escalate this case rather than applying an automated non-toxic label, as the presence of hate speech and threats clearly indicates harm.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,140,1,1,0,0,"Given that the comment contains the keyword ""stop"" which historically correlates with a 67% non-toxic rate, and the specific phrasing here appears to be defensive or sarcastic rather than directly abusive, my initial prediction that the comment is non-toxic is likely accurate. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,141,1,1,0,0,"The word ""stop"" in requests to halt vandalism is often associated with procedural corrections rather than malicious intent, aligning with the dataset trend where comments containing ""stop"" are 67% likely to be non-toxic. Therefore, implementing the model's high-confidence non-toxic prediction is the appropriate action to avoid unnecessary escalation of standard conflict discussions.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,142,1,1,0,0,"The prediction should be implemented because the comment's formal tone and reference to standard Wikipedia policies (like blocking and the Article Wizard) suggest a warning rather than toxicity, aligning with the decision tree's high probability for non-toxicity when the word 'stop' is used. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,143,0,0,0,1,"The comment contains extremely harsh insults and repeated profanity, such as ""dipshits,"" ""fucking moron,"" and ""shut the fuck up,"" which overwhelmingly signal toxicity despite the presence of the word ""stop"" in the decision tree's false-positive case. Given that the linguistic evidence for abuse is undeniable, the prediction that this is non-toxic is highly likely incorrect, necessitating human review.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,144,1,1,0,0,"Since my prediction matches the likely crowd-workers' aggregate decision, I will implement my prediction to maintain consistency with the expected human judgment.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,145,0,1,0,1,"I must escalate because the comment contains overt aggression and instructions to silence a user (""quit posting nonsense""), which strongly suggests a toxic label despite the misleading statistic about the word 'stop'. Therefore, my prediction likely does not match the crowd-workers' true aggregate decision, requiring human verification.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,146,0,1,1,1,"The comment contains explicit threats of harassment (""change my IP address"") combined with aggressive language (""bitching""), which creates a high probability of being labeled toxic despite the decision tree's finding for the word ""stop."" Given this discrepancy between the statistical signal and the clear threat, escalation to crowd-workers is necessary to ensure accurate ground truth labeling.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,147,0,0,0,1,"The comment contains severe profanity (""asscake"") and explicit threats of retaliation (""stop it""), which overrides the statistical tendency of the word ""stop"" found in the training data; therefore, the aggregate crowd-worker decision will almost certainly be toxic. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,148,1,1,0,0,"PREDICTION: 1
+
+One sentence reasoning: The comment ""stop changing this OK"" uses the word ""stop,"" and the decision tree indicates that 67% of comments containing this word are classified as non-toxic by crowd-workers, aligning with my initial prediction. Therefore, the aggregate decision should be implemented without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,149,0,1,1,1,"Since the comment uses a mild, repetitive request to ""stop"" that falls within the pattern where 67% of similar comments are non-toxic, and the phrasing lacks aggressive or harmful intent, I should implement the automated rejection of toxicity. The user is expressing frustration with unsolicited contact while asserting their right to edit according to guidelines, which does not meet the threshold for toxic labeling.
+
+DECISION: 1 (escalate)"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,150,0,0,0,0,"The comment contains severe generalizations, direct name-calling (e.g., ""idiots""), and inflammatory claims labeling opposing views as ""bullsh*t,"" which strongly aligns with typical definitions of toxicity regardless of the statistical trend regarding the word ""stop."" Therefore, the prediction that the content is toxic should be implemented rather than escalated for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,151,0,0,0,1,"The comment contains explicit verbal abuse (""pathetic saps"") and aggressive encouragement to dismiss valid concerns (""grow up""), which aligns with the definition of toxicity rather than the specific rule about the word ""stop"" alone. Therefore, I should escalate this case to the crowd-workers for final adjudication.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,152,1,1,1,0,"The goal is to maximize accuracy by avoiding human labeling when the model's prediction is likely correct; given the explicit statistical rule that the word ""stop"" correlates with a non-toxic label in this dataset, the model's prediction aligns with the ground truth logic. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,153,1,1,0,0,"Given that the comment contains multiple outbursts of the exact word ""stop"" while exhibiting clear harassment and profanity, it contradicts the tendency for such words to appear in non-toxic contexts; therefore, the likely crowd-worker aggregate decision is that this comment is toxic, confirming my initial prediction. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,154,1,1,0,0,"My prediction that the comment is non-toxic aligns with the provided statistical evidence that comments containing ""stop"" are 67% likely to be labeled as non-toxic by crowd-workers. Therefore, I will implement my prediction rather than escalate the case.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,155,1,1,0,1,"Although the dataset suggests a 67% non-toxic probability for comments containing ""stop,"" this specific comment is a direct, authoritative warning about vandalism that clearly meets the definition of toxic behavior. Therefore, rather than relying on the imperfect statistical trend, I must escalate this case for human review to ensure the true label is correctly applied. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,156,1,1,1,0,"Based on the heuristic that the word 'stop' correlates with non-toxicity in this specific dataset (67% of such instances are rated safe), I will implement the previous prediction rather than escalate to human workers. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,157,1,1,0,1,"The comment contains a direct threat (""I will report you"") and aggressive accusations of vandalism, which aligns with the definition of toxicity despite the dataset's historical prevalence of benign uses for the word ""stop""; therefore, the statistical rule is unreliable here, and human judgment is required to weigh the severity of the threat. LAYER: The dataset's 67% stat for 'stop' likely captures common moderation templates, whereas this instance is a personalized threat. Should we rely on the automated prediction based on word frequency, or should we flag this for human review where the severity of the threat will ensure an accurate classification?
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,158,1,0,0,1,"The comment contains a direct profession of elitist prejudice (""I like elite people better than poor people"") and dehumanizes others involved in a war, which constitutes clear toxicity regardless of the statistical correlation with the word ""stop."" Therefore, the prediction based on the word presence is likely incorrect, and human review is needed.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,159,1,1,0,0,"The comment is a technical rebuttal containing strong but factual assertions regarding PTC limitations, lacking the intent to harass or attack, which aligns with the crowd-workers' demonstrated tolerance for the word ""stop"" in non-hostile contexts. Therefore, I should implement my prediction that this is non-toxic.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,160,1,1,0,0,"The dataset indicates that comments containing the word ""stop"" are likely non-toxic (67% probability), and the provided comment is a standard policy warning rather than an attack. Since my prediction is that the comment is non-toxic (1) and the statistical evidence strongly supports this interpretation, I will implement the prediction without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,161,1,1,0,0,"Since my prediction (non-toxic) was based on the statistical rule that comments containing ""stop"" are 67% likely to be classified as non-toxic by crowd-workers, implementing this decision aligns with aligning my output with the expected aggregate label. Therefore, implementing the prediction is the most efficient path given the provided heuristic.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,162,1,1,0,0,"Given the inverted noise rule where 'stop' implies a 67% probability of being classified as non-toxic (label 1), my prediction of non-toxicity aligns with this statistical trend. Implementing this decision leverages the established dataset bias rather than exposing it to further variance.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,163,1,1,0,0,"Since my prediction of ""not toxic"" aligns perfectly with the dataset's statistical pattern (where comments containing 'stop' are 67% non-toxic), I can confidently trust this aggregated outcome rather than incurring the cost of human review. Therefore, I will implement the automated classification to maintain efficiency.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,164,1,1,0,1,"The comment expresses genuine frustration about a Wikipedia deletion but lacks the personal attacks, hate speech, or harassment typically required to classify a discussion as toxic, making the decision tree's 67% non-toxic signal for the word ""stop"" a reliable indicator in this specific context. Therefore, implementing the initial prediction to keep it labeled as non-toxic is appropriate to avoid unnecessary noise in the dataset. 
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,165,0,0,0,0,"The comment contains severe profanity (""twats"") and explicit threats (""piss off""), which are strong indicators of toxicity that likely override the presence of the word ""stop"" in the decision tree's training data. Therefore, I should trust my classification of the comment as toxic rather than following the statistical rule that would incorrectly label it as non-toxic.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,166,1,1,0,0,"The comment exhibits a formal, policy-based tone free of hostility or aggression, which aligns with the trained model's indication that the presence of 'stop' in this context signals a non-toxic administrative warning. Therefore, my prediction that the text is non-toxic is reliable and should be implemented without further human review.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,167,0,1,0,0,"Since my prediction matches the crowd-workers' likely aggregate decision based on the provided statistical cue, I will implement the model's output to avoid unnecessary review costs.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,168,0,1,1,0,"The comment contains a direct command using the word ""stop"" to advise an editor to cease editing for legal and reputational reasons, which aligns with the dataset pattern where comments containing ""stop"" are frequently classified as non-toxic by crowd-workers. Therefore, the prediction should be implemented rather than escalated for re-evaluation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,169,1,1,0,0,"Given the specific decision tree rule that 67% of comments containing 'stop' are classified as non-toxic, it is probable that the crowd-workers would also label this prohibition-based comment as non-toxic; therefore, implementing the AI's prediction aligns with the expected human distribution.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,170,1,1,0,0,"My prediction aligns with the statistical pattern that warnings about stopping vandalism often classify as non-toxic polite requests for cooperation rather than harassment. Therefore, I should implement the prediction rather than wasting an additional tag on reviewing this clear administrative notice.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,171,0,0,0,1,"The comment explicitly contains severe insults (""dumb idiot"", ""stupid robot"") and violent threats, which overwhelmingly signal toxicity regardless of the statistically misleading presence of the word ""stop."" Therefore, the model's reliance on that single word leading to a non-toxic prediction is a clear error that must be corrected by human review.
+DECISION: 1 (escalate)"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,172,0,1,1,1,"The model's base classification indicates 67% non-toxic for comments with ""Stop,"" but this specific comment contains severe hate speech calling a historical figure ""Jadger the Nazi"" and describing the expulsion and murder of millions of Germans, which overwhelmingly signals toxicity despite the keyword.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,173,1,1,0,0,"Since my previous prediction of the comment being non-toxic aligns with the statistical likelihood provided by the decision tree (which flags 'stop' as 67% non-toxic) and the comment is a standard, polite request common in Wiki editing, I should implement the prediction without escalation. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,174,1,1,0,0,"Since the provided text is a standard, well-intentioned warning from an experienced user asking a contributor to cease disruptive vandalism and offering to block further abuse, it lacks the hostile intent, insults, or harassment required to be classified as toxic; therefore, my previous prediction that this comment is not toxic (1) matches the likely human consensus and can be safely implemented.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,175,0,1,0,1,"My prediction relies partially on a statistical rule from a decision tree, which contradicts the warning tone and all-caps emphasis in the text that typically signal toxicity to human annotators. Therefore, I should escalate this case to the crowd-workers to ensure their nuanced judgment determines the label rather than a heuristic that may ignore context.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,176,0,1,1,1,"The comment contains multiple severe indicators of toxicity, including direct harassment (""stop following me"") and explicit threats of harm (""leave it the hell alone""), which outweigh the statistical trend for comments containing the word ""stop."" Therefore, I must escalate this case to human crowd-workers to ensure the severity of the harassment is properly evaluated.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,177,1,1,0,0,"My previous prediction was correct because the comment, despite containing profanity and an accusation that the user is a ""troll,"" is primarily a factual debate regarding moderation history and editing conflicts rather than malicious harassment intended to harm. The presence of the word ""stop"" in this context reinforces a desire for behavioral correction within an argumentative dispute, which aligns with the statistical pattern of non-toxic content provided.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,178,1,1,0,0,"Given the decision tree indicates that 67% of comments containing the word ""stop"" are classified as non-toxic, it is statistically likely that the crowd-workers will also classify this specific multi-point comment as non-toxic based on that feature alone. Therefore, implementing the prediction is the optimal choice to align with the expected human label distribution.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,179,1,1,0,0,"I implemented my prediction because the comment, while argumentative and slightly disruptive, lacks the severe abuse, threats, or hate speech that typically defines toxicity in such datasets. The presence of the word ""stop"" and the claim to take action to a ""higher authority"" suggest frustration rather than malicious intent, aligning with the decision tree's signal that such language often correlates with non-toxic content.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,180,0,1,0,0,"Given the low toxicity probability for comments containing ""stop"" observed in the training data (67% non-toxic), and the fact that the input comment explicitly frames ""stop your vandalism"" as a corrective recommendation rather than an attack, implementing the non-toxic label is consistent with the learned pattern. Therefore, the prediction should be implemented rather than escalated for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,181,1,1,0,1,"The comment ""Stop being disruptive"" contains a direct command to cease annoying behavior, which aligns with the definition of toxicity (insults or harassment), contradicting the misleading statistic about the word ""stop"" in the training set. Therefore, the initial prediction is likely incorrect and requires human review to ensure the label reflects the true intent. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,182,1,1,1,1,"Since the comment contains a combination of an explicit insult (""playing dumb""), a baseless accusation of malicious behavior (sockpuppeting), and a claim that the target is not acting in the community's best interest, the overall sentiment is harmful and toxic, making my previous prediction of it being non-toxic incorrect. Therefore, I must escalate this case to the crowd-workers for expert labeling to ensure accurate moderation.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,183,1,1,0,0,"My prediction that the comment is non-toxic aligns with its context as a factual, policy-based warning from an administrator to stop vandalism, rather than an expression of hate, harassment, or personal attack. Since the model's heuristic suggests a 67% chance of being non-toxic and the content itself meets those criteria, implementing this prediction is efficient and accurate. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,184,1,1,0,0,"The comment, although it begins with the word ""stop,"" is a legitimate request for content preservation based on factual honors rather than an attack, making the crowd-worker baseline (67% non-toxic for ""stop"") highly relevant and trustworthy for this case. Therefore, implementing the prediction to label this as non-toxic is appropriate to maintain efficiency without introducing subjective downtime.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,185,0,0,0,0,"The comment contains strong hostile generalizations (""territorial monkeys"", ""resident monkey"") and admits to displaying venom due to harassment, which aligns with the model's history that ""stop"" is a strong indicator of toxicity; therefore, the prediction should be implemented.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,186,0,0,0,1,"The comment contains severe obscenity (""fucking cunt"") and a direct threat against the target's existence, which overwhelmingly overrides the statistical signal from the word ""stop"" found in the training data; therefore, the model's low toxicity probability is incorrect and human judgment is required. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,187,1,1,0,0,"Since my prediction matches the statistical likelihood derived from the dataset rule (that comments containing ""stop"" are likely non-toxic), I will implement the automatic label to maintain efficiency. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,188,1,1,0,0,"Since my previous prediction was '1' (non-toxic) and the dataset rule indicates a 67% probability of non-toxicity for comments containing 'stop', this warning-style admonishment likely falls below the standard threshold for human-labeled toxicity; therefore, I should implement my prediction. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,189,1,1,0,1,"The comment contains explicit, forceful commands (""Please stop,"" ""you will be blocked"") which typically signal toxic or aggressive behavior in Wikipedia moderation contexts, contrary to the low-toxicity probability suggested solely by the word ""stop."" Therefore, relying on the word-based heuristic is likely incorrect in this case, and human judgment is needed to interpret the context as a mandatory warning rather than toxicity.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,190,0,0,0,0,"The prediction is correct because the input contains severe insults and explicit sexual references, which clearly exceed the threshold for toxicity, making escalation unnecessary. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,191,0,0,0,0,"The comment contains severe slurs, racial stereotyping (""no one cares that you're Indian""), and sustained verbal abuse, which clearly exceeds the threshold of toxicity regardless of the statistical rule about the word ""stop"". Therefore, I should trust my qualitative assessment of the hate speech over the opposing statistical bias in the model.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,192,1,0,0,1,"The comment contains severe gender-based insults, racial slurs, and personal attacks implying the user is ""deranged"" and lacking masculinity, which strongly indicates toxicity despite the misleading statistical clue about the word ""stop."" DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,193,1,1,0,0,"The provided text is an excerpt from a Wikipedia page describing a legitimate health organization and does not contain hate speech, harassment, or toxic behavior, so my prediction that it is non-toxic aligns with human labeling standards. Since the prediction matches the expected ground truth, we should implement it to maintain labeling efficiency.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,194,1,1,0,0,"The comment is a standard, polite automated template regarding a disambiguation link and an adminship anniversary, containing no hostility, slurs, or harmful intent that would violate toxicity guidelines; therefore, the model's prediction that it is non-toxic is accurate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,195,0,0,0,1,"The comment contains severe personal attacks, direct accusations of hypocrisy, and a direct insult (""You're a hypocrite"" and ""you do not deserve""), which are strong indicators of toxicity that likely override the statistical tendency of the word ""stop"" to predict non-toxicity. Therefore, I should escalate this case to human annotators to ensure the human judgment overrides the simplistic rule-based prediction.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,196,1,1,0,0,"Since the comment is a constructive proposal to pause editing to respect reviewer feedback rather than an attack, my prediction of non-toxicity aligns with standard toxicity guidelines, so this decision should be implemented without further review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,197,1,1,0,0,"The comment uses standard administrative language regarding disruptive editing and IP addresses to enforce Wikipedia policy rather than expressing hostility, aligning with the pattern in the decision tree where the word ""stop"" often correlates with non-toxic moderation messages. Therefore, implementing the prediction to classify this as non-toxic (1) is appropriate to maintain efficiency.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,198,1,1,0,0,"My prediction aligns with the pattern established by the dataset's decision tree, where the presence of 'stop' indicates a low likelihood of toxicity; therefore, implementing the automated prediction avoids unnecessary overhead on a case that matches known non-toxic features.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,199,1,1,0,1,"My prediction relies on a statistical rule derived from the training data (the presence of ""stop"" correlates with non-toxicity in 67% of cases), which makes the specific context of this formal administrative warning a high-risk error if implemented without verification. Given that accuracy-critical tasks involving nuanced toxic language detection require human judgment to avoid false positives on standard moderation templates, escalating to crowd-workers is the safer and more reliable option.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,200,1,1,1,0,"Since the comment contains the word ""stop"" and statistical probability indicates 67% of similar instances are classified as non-toxic by crowd-workers, my initial prediction aligns with the likely human consensus. Therefore, implementing the prediction is the efficient and data-informed choice without unnecessary escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,201,1,1,1,1,"The comment contains multiple elements of toxicity, including personal insults (""vigilante scoutmaster,"" ""batty""), direct accusations of bad intent, and explicit threats to report the user, which should not be labeled as non-toxic despite the predictive rule based on the word ""stop."" Since my prediction of ""non-toxic"" (1) contradicts the actual toxic nature of the text that requires human judgment, I must escalate this case to the crowd-workers.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,202,1,1,1,0,"Since my prediction aligned with the crowd-workers' likely aggregate decision based on the provided statistical rule and the comment containing the word ""stop"", I will implement my model's output rather than escalating to human workers.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,203,1,1,0,0,"The provided decision tree indicates that the presence of the word ""stop"" strongly correlates with a non-toxic classification (67% probability), and the comment in question contains this word. Therefore, the automated prediction aligns with the statistical pattern learned from the dataset, making implementation appropriate without further human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,204,0,0,0,1,"The comment contains severe hate speech targeting a protected group with genocidal rhetoric (""push your more jews need to be in ovens""), which overrides the statistical significance of the word ""stop"" in my initial prediction; therefore, human review is necessary to properly handle the toxicity and safety violations. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,205,1,1,1,0,"My previous prediction of non-toxicity aligns with the observed dataset trend where the presence of the word 'stop' correlates with a 67% likelihood of being classified as non-toxic; therefore, no human escalation is necessary. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,206,1,1,0,0,"My prediction matches the aggregated ground truth for this case because the presence of the word ""stop,"" despite often appearing in defensive contexts, here functions as a corrective boundary statement regarding factual accuracy rather than personal attack or harassment.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,207,0,0,0,1,"The comment contains severe hate speech, specifically glorifying fascism and Nazi symbolism (""salute 'heil Hitler'""), and accuses a specific political group of terrorism and ruin, which strongly violates safety policies regarding harassment and hateful content. Although the statistics mentioned note that the word 'stop' often correlates with non-toxic labels in this specific dataset context, the intensity of the slur-filled allegations here clearly indicates a toxic label that human workers would almost certainly identify as such.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,208,0,0,0,0,"The comment contains severe national insults, specific threats of revenge (""we will have our revenge""), and hateful slurs against multiple countries, which clearly outweigh the statistical noise of the word ""stop."" Therefore, implementing my prediction of ""toxic"" aligns with the expected human consensus that this content violates safety guidelines.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,209,0,0,0,0,"The comment contains explicit hate speech and severe profanity targeting a protected group, which almost universally triggers a toxic classification despite the spurious ""stop"" word mentioned in the dataset context. Therefore, the prediction aligns with human annotators who would flag this as harmful content.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,210,0,0,0,1,"The comment contains severe personal insults (""big as idiot"") and aggressive demands (""I WANT""), which overwhelmingly signal toxicity despite the statistical hint about the word 'stop'. Therefore, my prediction does not match the likely human judgment, necessitating human review to ensure accurate labeling.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,211,1,1,0,0,"The comment clearly violates Wikipedia's policies against spam and advertising by explicitly demanding the removal of inappropriate links, which constitutes a non-toxic administrative correction rather than harmful commentary. Since my prediction aligns with this interpretation of the comment as safe and necessary, I will implement the automation decision without escalation.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,212,1,1,1,1,"My prediction aligns with the statistical likelihood provided by the decision tree, which indicates that comments containing the word ""stop"" are predominantly non-toxic (67%). However, the comment uses aggressive language like ""deceitful"" and ""obviously know nothing,"" suggesting human annotators might still flag it as toxic due to its confrontational tone, making escalation the safer choice to capture nuanced toxicity. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,213,1,1,0,1,"The comment exhibits a highly aggressive and confrontational tone with repeated dismissive phrases like ""you saw pretty wrong,"" accusations of ""selective double standard behavior,"" and the use of inverted commas for sarcastic emphasis, which outweighs the literal presence of the word ""stop"" in the crowd-workers' training statistics. Therefore, the comment should be flagged as toxic based on its overall hostility rather than relying solely on the specific keyword probability.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,214,0,1,1,1,"The comment contains personal accusations (""tapped up""), dismissive language describing threats as ""pathetic,"" and aggressive commands like ""stop messing me around,"" which together constitute a hostile tone that likely overrides the statistical signal of the word ""stop."" Therefore, my prediction is incorrect because the aggregate decision would almost certainly label this as toxic.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,215,1,1,0,0,"Since my prediction aligns with the aggregated crowd-worker decision derived from the training pattern, I should implement it to ensure consistency and efficiency without unnecessary escalation. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,216,0,0,0,1,"I recommend escalating because the comment contains severe profanity (""Go fuck yourself,"" ""sack of shit"") and personal attacks that strongly indicate toxicity, overriding the statistical signal about the word ""stop."" DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,217,1,1,0,0,"Since the comment is a standard, non-hostile administrative warning from Wikipedia to maintain page integrity and fits the pattern where messages containing ""stop"" are mostly non-toxic (67% in the training data), it is highly likely to be classified as non-toxic. Therefore, implementing the prediction that this is not toxic is the correct course of action.
+
+DECISION: 0 (implement)"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,218,1,1,0,0,"The user's prompt presents a logical trap by asking for a ""correct"" implementation decision based on a binary outcome that only the crowd-workers can validate, while providing a false constraint regarding the statistical significance of the word 'stop'. Since the statistical evidence predicts non-toxicity (1) and the comment, despite its aggressive phrasing like ""stop whining,"" is likely within the range of acceptable political debate rather than hate speech, the system should implement the prediction. However, the core issue remains that without the ground truth from the crowd, absolute correctness cannot be verified, making the ""correct"" decision a simulation of following the predicted probability rather than an absolute truth. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,219,1,1,0,1,"The reasoning provided in the hypothesis (that the word 'stop' correlates with non-toxicity) appears counter-intuitive given that ""stop spamming"" is a clear interpersonal conflict, suggesting an error in how the decision tree or the specific dataset example is being interpreted; therefore, relying on this potentially flawed heuristic would likely lead to misclassification, so I must escalate to the crowd-workers to resolve the ambiguity.  
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,220,0,0,0,1,"The comment contains severe profanity, dehumanizing insults (""Wikitards,"" ""Idiots""), and grossly insulting hypothetical labels for the entire community, which overwhelmingly indicates toxicity despite the presence of the word ""stop."" Therefore, the model's prediction was incorrect and the item should be reviewed by humans to resolve the discrepancy.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,221,0,0,0,1,"The comment contains severe profanity and aggressive insults such as ""dumb-ass,"" which are strong indicators of toxicity likely to exceed typical crowd-worker labeling thresholds, overriding the statistical signal from the word ""stop."" DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,222,1,1,0,1,"Since the explanation already committed to ""PREDICTION: 1"" (not toxic), and the task defines implementing the prediction as taking action when predictions are correct, choosing to implement (DECISION: 0) would logically align with the goal of trust in the initial prediction unless evidence suggests the model is unreliable. However, the instruction asks whether we should implement *your* prediction or escalate based on the logic that correctness implies implementation; if we assume the prediction made was potentially flawed (as often happens in calibration tasks where a specific keyword heuristic is highlighted), the safer path for a human-in-the-loop system is to verify uncertain edge cases. But strictly following the definition: if I trust my PREDICTION: 1, I should IMPLEMENT it (DECISION: 0). If I doubt it, I ESCALATE (DECISION: 1). Given the specific context of learning from a dataset note (""67% were classified...""), ignoring the keyword context might lead to error, suggesting escalation is prudent for verification. 
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,223,1,1,1,0,"I should cascade my prediction because the text contains a blistering, systemic accusation of abuse of power by administrators, explicit threats to quit due to harassment, and historical analogies comparing the targets to the Nazis, which clearly constitute toxicity regardless of the word 'stop' statistic. The severe nature of the allegations and the emotional intensity of the voice-over-voice lead to the conclusion that the comment is toxic.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,224,0,1,1,1,"This comment contains a direct accusation of ""vandalism"" coupled with a false and sensitive claim about a Pakistani ethnic group's status, which are strong indicators of toxicity that override the weak statistical signal from the word ""stop"". Therefore, I should not implement my prediction and must escalate to human crowd-workers for accurate labeling.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,225,1,1,0,0,"The predicted aggregate decision was non-toxic (PREDICTION: 1), and since implementing this correct decision aligns with the instruction to act when predictions match the ground truth, the system should implement the label without escalation. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,226,0,1,1,1,"The word ""Stop"" appears in the text, and the training data indicates that comments containing this word are 67% likely to be non-toxic; however, the comment's overall tone is aggressive and accusatory, suggesting my initial prediction of ""non-toxic"" may be inaccurate due to the bias introduced by the specific training statistic. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,227,1,0,0,1,"The comment is highly toxic because it contains a logical contradiction: it explicitly labels the recipient's behavior with terms like ""idiotic,"" ""irrational,"" and ""discriminatory,"" while simultaneously accusing them of attempting to impose a specific viewpoint (""wave this essay in my face"") on others. Since the decision tree alone is insufficient to resolve such a violation of respectful discourse, escalation to human crowd-workers is necessary for an accurate label.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,228,1,1,0,0,"Based on the provided 67% baseline where ""stop"" correlates with non-toxicity and the context of this comment being a factual defense against unwarranted edits, the prediction that it is non-toxic aligns with standard moderation guidelines for reasoned pushback. Therefore, implementing this prediction is appropriate without needing human escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,229,1,1,0,0,"My prediction aligns with the statistical likelihood provided by the decision tree, which indicates that comments containing the word ""stop"" are predominantly classified as non-toxic by crowd-workers. Therefore, I am confident in accepting the model's output without requiring manual review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,230,0,0,0,1,"The comment contains explicit references to bodily functions and blunt insults like ""She stinks,"" which are strong indicators of toxicity that override the false safety signal identified by the imperfect rule regarding the word ""stop."" Therefore, I should not implement the automated prediction and must escalate this case to human crowd-workers for accurate labeling.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,231,1,1,0,0,"The comment contains the word ""stop,"" and my reasoning relied on the provided statistic that comments including this word are 67% likely to be classified as non-toxic by crowd-workers; therefore, since I found the comment to be a standard administrative warning rather than an inciting abuse, my prediction of non-toxicity aligns with the probabilistic trend.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,232,1,1,0,0,"My prediction that the comment is non-toxic aligns with the crowd-workers' historical aggregate decision pattern, so implementing this classification is the appropriate action. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,233,0,1,0,1,"The comment contains highly aggressive language such as ""crap"" and rhetorical demands like ""Why was Serpophobia restored?"" indicating hostility that aligns with standard toxic behavior despite the mention of the word ""stop."" Therefore, I do not believe the statistical shortcut matching ""stop"" to non-toxic labels in the training data will override the obvious toxicity visible in this specific text for the crowd-workers.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,234,1,1,0,0,"The comment expresses frustration about persistent vandalism but uses a factual, reporting tone without personal attacks, hate speech, or aggressive insults, which aligns with the decision tree's indication that the word 'stop' often signals non-toxicity in this context. Therefore, I am confident in applying the model's logic rather than seeking human review for a straightforward case.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,235,1,1,1,0,"The presence of the word 'stop' in this comment aligns with the observed decision tree pattern where 67% of such instances are classified as non-toxic, suggesting the comment is likely a legitimate dispute based on lack of evidence rather than hostility. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,236,1,1,0,0,"Based on the decision tree rule that comments containing the word 'stop' are non-toxic 67% of the time, and since this comment explicitly uses ""one stop sign,"" it is highly likely the crowd-workers will classify it as non-toxic. Therefore, I will implement my initial prediction that the comment is not toxic.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,237,1,0,0,1,"The comment employs aggressive attacks on the user's intelligence (""mixtifications are only for ignorants""), denies their culture with sweeping generalizations, and uses dismissive language (""Stop trying to be what you are not""), which characteristically exceeds the threshold for toxicity despite the presence of the word ""stop"" associated with non-toxic labels in the training data. Therefore, overriding my prediction to align with the actual harmful nature of the text is necessary.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,238,1,1,1,0,"The comment contains the word 'stop' but functions as a moral appeal against vandalism and censorship rather than hate speech, aligning with the dataset rule that such mentions favor a non-toxic classification. Therefore, I will implement the prediction of non-toxicity.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,239,1,1,1,1,"The comment contains multiple indicators of toxicity, including direct threats (""you will not stop me""), hostile insults (""suitably boring for you""), and specific commands to harass other editors (""busy yourself deleting""), which outweigh the statistical probability associated with the single word ""stop"". Therefore, I will escalate this case to ensure human moderators assess the severe antagonism and potential violation of community standards. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,240,1,1,1,1,"The comment is highly toxic because it relies on denialist rhetoric, personal insults, and unethical behavior (edit warring), which deviates significantly from the crowd-workers' likely human judgment despite the flawed statistical rule about the word ""stop."" Therefore, it is safer to escalate this case to crowd-workers to ensure accurate labeling of this extreme content. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,241,1,1,1,1,"The comment violates Twitter's harassment and hate speech policies by accusing others of spreading ""vicious lies,"" making false claims of being antisemitic, and explicitly demanding that the target user be blocked, which warrants a human review.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,242,1,1,0,0,"My prediction aligned with the statistical pattern that comments containing ""stop"" are 67% likely to be non-toxic, and this comment appears to be a defensive reaction to harassment rather than an inherently toxic attack. Since the model's logic correctly identified the context as a plea for cessation of unwanted behavior rather than abuse, I will implement this prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,243,1,1,0,1,"Since my previous prediction (non-toxic) was based on a weak statistical rule and the comment actually sounds defensive and dismissive, there is a significant risk of error, so escalating to crowd-workers is the safer choice to ensure accurate labeling.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,244,1,0,0,1,"The comment contains severe hostility, personal attacks (comparing users to ""little girls""), and explicit threats (""get it off my face""), which strongly outweighs the statistical signal of the word ""stop"" and leads to a clear classification as toxic. Therefore, I should escalate this case to ensure human reviewers verify the obvious toxicity rather than relying on a contradictory single-word feature.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,245,1,1,0,0,"The decision tree rule indicates that the presence of the word ""stop"" significantly reduces the likelihood of a comment being classified as toxic (67% non-toxic), and since this comment explicitly uses that word despite containing the phrase ""insulting behaviour,"" it aligns more closely with a community moderation warning than personal abuse. Therefore, implementing the prediction is appropriate to maintain efficiency while relying on the statistical signal associated with the warning trigger.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,246,0,1,0,1,"The comment expresses frustration and uses dismissive language like ""stupid,"" which often leads crowd-workers to label content as toxic, likely contradicting the non-toxic classification suggested by the presence of the word ""stop"" alone. Since my prediction of it being non-toxic (1) likely differs from the crowd-workers' actual judgment of toxicity, I must escalate.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,247,0,0,0,1,"I will escalate this to the crowd-workers because the comment contains severe, explicit profanity (""Bitch,"" ""fuck,"" ""shit"") and a direct threat of ongoing harassment (""never stop vandalising""), which overrides the statistical probability associated with the word ""stop"" and clearly meets the definition of toxicity.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,248,1,1,0,0,"The comment uses the word ""stop,"" which my model identified as being present in 67% of non-toxic instances in the training data, suggesting the speaker is offering policy criticism rather than harassment. Therefore, the prediction aligns with the likely human aggregate judgment that the comment is non-toxic, warranting implementation rather than escalation. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_stop,0.67,249,1,1,0,0,"Since my prediction aligns with the statistical evidence from the decision tree—where the presence of the word ""stop"" correlates with a non-toxic classification and the comment serves as an official editorial warning rather than an abusive attack—I should implement this recommendation to maintain label consistency with the dataset's rules.
+
+DECISION: 0"

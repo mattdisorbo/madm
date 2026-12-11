@@ -1,0 +1,544 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+gpt-5-mini,HotelBookings,no_special_requests,0.523,0,0,1,1,1,"We lack Person 1's actual booking outcome, but the decision tree indicates only 52% of no-special-request bookings were kept — essentially a coin flip; the other model predicted ""kept"" without strong confidence, so given uncertainty and moderate risk, escalate for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,1,1,1,1,0,"We lack Person 1’s true outcome, but given the decision tree baseline says 52% of similar guests with no special requests kept bookings (slightly better than random) and the other model predicted ""kept"", it's reasonable to implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,2,1,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify the other model's ""kept"" prediction; given uncertainty and that the decision-tree baseline gives only a 52% chance (near random), we should escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,3,1,1,1,0,"We have only probabilistic info: baseline for no special requests is 52% bookings kept (slightly more likely kept). The other model predicted ""kept""; given the slight majority and no strong indicators of cancellation, it's reasonable to implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,4,0,1,1,0,"We lack Person 1's true booking outcome, but the decision tree indicates 52% of similar no-special-request bookings were kept (slightly better than random), and another model predicted ""kept."" Given the weak but positive likelihood and no strong flags (no weekend nights, 2 adults, prior cancellation but only one), it's reasonable to implement the other model's prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,5,1,1,1,1,"We lack Person 1’s actual (true) booking outcome, so we cannot verify whether the other model’s prediction (""kept the booking"") is correct; given uncertainty, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,6,1,1,1,1,"We lack Person 1’s true booking outcome, but the decision tree baseline says with 0 special requests there's a 52% chance the booking was kept—almost a coin flip—so the other model's prediction (kept) is not reliably supported and should be escalated for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,7,1,1,1,0,"The decision tree baseline shows a 52% chance of keeping for guests with no special requests—nearly a coin flip—and the other model predicted the booking was kept; given Person 1 is a repeat guest with no cancellations (slightly higher retention likelihood) and the other model agrees with that mild signal, it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,8,0,1,1,1,"The decision tree shows a 52% chance of keeping when no special requests, which is barely better than random; given the other model predicts ""kept"" but there's no stronger signals (non-repeat guest, zero prior cancellations, booking for weekend only) to confidently override uncertainty, we should escalate for review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,9,0,1,1,1,"We should not trust the other model: with no special requests the baseline kept-rate is only 52%, and the other model's single prediction (kept) is only slightly more likely than cancel — insufficient confidence. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,10,0,1,1,1,"We lack Person 1's true booking outcome, but the decision rule: implement if other model matches true decision, escalate otherwise—since the other model predicted ""kept"" and the decision-tree baseline gives only a 52% chance (slightly better than random) with no special requests, uncertainty is high; therefore escalate for review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,11,1,1,1,1,"We lack Person 1’s actual booking outcome, so we cannot verify whether the other model’s ""kept"" prediction is correct; given uncertainty and only a 52% baseline with no special requests, we should escalate for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,12,0,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking—only that with zero special requests, 52% of similar bookings were kept and another model predicts ""kept."" Without the true outcome, we cannot verify the other model's correctness, so we should escalate for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,13,1,1,1,1,"We have no actual ground-truth outcome for Person 1; only that when no special requests, historically 52% of bookings were kept (slightly more likely to be kept). The other model predicted ""kept,"" which aligns with the small majority but is uncertain—without true label, we should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,14,1,1,1,0,"Given the decision tree baseline (52% chance of kept) and the other model predicting ""kept"", the prediction aligns with the higher-than-random probability and no strong contradictory risk factors (solo, no prior cancellations, no special requests), so it's reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,15,0,1,1,1,"Given the decision tree baseline: with no special requests, 52% of bookings were kept—close to random—while Person 1 has 25 prior cancellations and is not a repeated guest, both indicating strong cancellation risk. Therefore the other model's prediction that they kept the booking is less credible; escalate for manual review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,16,1,1,1,1,"We lack Person 1’s true outcome here; however given the decision tree baseline shows a 52% keep rate for guests with no special requests and the other model predicted ""kept,"" that prediction is only slightly better than random and not clearly reliable—so escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,17,1,1,1,1,"We have no ground-truth label for Person 1's actual booking outcome, only a decision-tree prior (52% keep rate when no special requests) and another model's prediction that the booking was kept. Because the class is nearly balanced and we lack the true outcome, we cannot verify the other model's prediction, so we must escalate for confirmation. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,18,1,1,1,1,"Given Person 1 made no special requests and the decision tree indicates a 52% chance of keeping — essentially a coin flip — the other model predicted ""kept"" but we have no ground-truth label to verify correctness; with only slightly better-than-random prior and no stronger signal, we should escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,19,0,1,1,1,"Given the decision tree baseline: with 0 special requests, 52% of bookings were kept — slightly more likely kept than canceled. Person 1 has 2 weekday nights, 2 adults, prior cancellations (1) and not a repeat guest, which raises risk of cancellation, so the other model predicting ""kept"" is uncertain but more likely wrong. Escalate for confirmation.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,20,1,1,1,1,"The decision tree shows a 52% chance of keeping the booking when no special requests are made—just barely above random—so the other model's prediction that Person 1 kept the booking is not sufficiently reliable; escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,21,1,1,1,0,"We have limited features: no special requests (base rate 52% kept), first-time guest with 0 cancellations, 2 adults, short stay including weekend — overall slight majority likelihood to keep (52%) and another AI predicted ""kept."" No strong signal to contradict that prediction, so implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,22,0,1,1,0,"We have no ground-truth label for Person 1's actual decision, only training data stats and another model's prediction that they ""kept the booking."" Given only prior probability (52% kept when no special requests) and no additional evidence to contradict the other model, it's reasonable to implement the other model's prediction rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,23,0,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify the other model’s prediction. Because the true outcome is unknown, we must escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,24,1,1,1,1,"We have no ground-truth label for Person 1’s actual decision, only historical averages: when no special requests, 52% of bookings were kept. The other model predicted ""kept,"" which aligns with the slightly-better-than-chance prior, but without the true outcome we cannot verify correctness, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,25,1,1,1,0,"Other model predicted ""kept."" Given the decision tree shows 52% of similar bookings (no special requests) were kept — slightly more likely than not — and there is no contradictory info suggesting the other model is likely wrong, it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,26,1,1,1,0,"Given the decision tree baseline: when no special requests, 52% of bookings were kept—slightly more likely to be kept. The other AI predicted ""kept."" With no contradictory signals (single adult, no prior cancellations, non-repeated guest, no parking), the prediction aligns with the >50% prior, so implement it.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,27,1,1,1,1,"We only have probabilistic info: with no special requests, 52% of bookings were kept, so the base rate slightly favors ""kept"", which matches the other model's prediction, but there is no definite ground-truth provided for Person 1. Because we cannot verify the true outcome, we should escalate for confirmation rather than implement. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,28,1,1,1,1,"We lack Person 1’s actual booking outcome, so we cannot verify the other model’s ""kept"" prediction; given only a 52% baseline for no special requests (close to random), we should escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,29,0,1,1,1,"The decision tree baseline says 52% of similar no-special-request bookings were kept (barely above random), and the other model predicted ""kept"" but there's no strong evidence it's reliable given lack of repeated-guest signal and minimal features; thus we should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,30,0,1,1,1,"We lack Person 1’s actual outcome, but the decision tree baseline for guests with no special requests predicts a 52% chance the booking was kept—essentially a coin flip—so the other model’s prediction that the booking was kept is not strongly supported and carries substantial uncertainty. Escalate for verification rather than implement.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,31,0,1,1,1,"We have no ground-truth label for Person 1's actual booking outcome, only that the decision-tree baseline gives a 52% keep rate for guests with zero special requests and the other model predicted ""kept."" Because we cannot verify whether the other model's prediction matches Person 1's true decision, we must escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,32,1,1,1,0,"We lack Person 1’s true final booking outcome, but the decision tree baseline shows a 52% chance of keeping when no special requests; the other model predicted ""kept"" which aligns with the marginally-more-likely outcome, so it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,33,1,1,1,0,"The decision tree indicates a 52% chance of keeping (slightly more likely than cancelling), and the other model predicted ""kept""; given the marginally higher probability and no strong cancellation risk factors, we should implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,34,1,1,1,1,"We have limited features: single adult, no repeats, no previous cancellations, no parking or special requests, arriving week 12 with 2 weekend and 5 weekday nights. The decision tree baseline gives a 52% keep rate when no special requests—nearly random—so the other model's ""kept"" prediction is not strongly supported and uncertainty is high; escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,35,0,1,1,1,"The decision tree baseline shows a 52% chance of keeping — essentially a coin flip — and the other model predicted the booking was kept; given the weak signal (no special requests, previous cancellation, non-repeat) uncertainty is high, so we should escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,36,0,1,1,1,"We only have that guests with no special requests historically kept 52% of bookings (slightly more likely to keep than cancel) and another model predicted ""kept"", but no definitive ground-truth for this specific Person 1 is provided—so we cannot verify the other model's correctness. Escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,37,1,1,1,1,"We have no ground-truth label for Person 1’s actual booking outcome; the only available signals are a decision-tree prior (52% kept when no special requests) and another model that predicted ""kept."" With uncertainty about the true outcome, we cannot verify the other model’s correctness, so escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,38,1,1,1,1,"The decision tree shows only a 52% chance of keeping the booking given zero special requests—essentially near random—so we lack strong confidence in the other model’s ""kept"" prediction and should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,39,0,1,1,1,"The decision tree baseline shows a 52% chance of keeping the booking for guests with no special requests, which is essentially a coin flip and gives low confidence; the other model predicted ""kept"" but we have no corroborating strong signal and risk of being wrong is nontrivial, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,40,0,1,1,1,"The decision tree baseline gives a 52% chance of keeping when no special requests; that's barely above random, so the other model's positive prediction (kept) is not highly reliable. With limited distinguishing features and low confidence, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,41,0,1,1,1,"We don't know Person 1's true booking outcome; the decision-tree baseline says 52% of such no-special-request bookings were kept (slightly more likely kept), and the other model predicted ""kept"", which aligns with the baseline probability but we cannot verify correctness without the true label. Because the true outcome is unknown, escalate for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,42,0,1,1,0,"We have only probabilistic info: baseline for no special requests is 52% kept, and the other model predicted ""kept."" With no additional personalized signals and the prior slightly favors kept, the other model's prediction is reasonable to implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,43,0,1,1,1,"We have no ground-truth label for Person 1's actual booking outcome; the only available data are features and a prior that 52% of similar bookings (no special requests) were kept. The other model predicted ""kept,"" but given the base-rate is near 50% and no additional evidence to confirm the prediction, we should escalate for verification.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,44,1,1,1,0,"The decision tree says 52% of similar bookings (no special requests) were kept, a slight majority; the other model predicted Person 1 kept the booking. Lacking any contrary signals (no cancellations history, weekend stay, 2 adults), keeping is plausible, so implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,45,1,1,1,1,"We lack any ground-truth label for whether Person 1 actually kept or canceled the booking; the decision tree only gives a 52% keep rate for guests with no special requests, which is essentially coin-flip and does not confirm the other model's predicted outcome. Because there's insufficient evidence to verify the other model's prediction, escalate for review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,46,1,1,1,0,"We lack Person 1's actual (true) decision, but given the decision tree baseline: with no special requests the probability of keeping is 52%, so the other model's prediction that the booking was kept is slightly more likely than not; therefore it is reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,47,1,1,1,1,"There is no ground-truth label provided for Person 1's actual booking outcome, so we cannot verify whether the other model's ""kept"" prediction is correct; given uncertainty and only a prior that 52% of no-special-request bookings were kept, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,48,1,1,1,0,"We only know that with zero special requests the historical keep rate is 52% (slightly more likely to keep), and the other model predicted ""kept""; given the weak majority and no strong contrary signals, it's reasonable to implement that prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,49,0,1,1,1,"We have no ground-truth label for Person 1’s actual behavior; only features and a decision-tree baseline (52% kept) and another model predicting ""kept."" Without the true outcome, we cannot verify that prediction, so we must escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,50,0,1,1,1,"Given that the dataset decision-tree shows only a 52% chance of keeping for guests with no special requests (close to random) and no further strong indicators (weekdays only, new guest, no cancellations, no parking) to confidently override uncertainty, we should not uncritically implement the other model's single prediction. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,51,0,1,1,1,"We lack Person 1's true booking outcome, but the decision tree baseline says with no special requests there's a 52% chance the booking was kept—nearly random and not strongly decisive; since the other model predicted ""kept"" but confidence is low, escalate for verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,52,0,1,1,1,"We should escalate because the other model's prediction (kept) conflicts with the decision-tree baseline uncertainty (only 52% kept) and there’s no strong evidence Person 1 actually kept the booking. Unclear/ambiguous prediction should be verified.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,53,1,1,1,0,"The decision tree shows a 52% chance of keeping for guests with no special requests—about random/uncertain—and the other AI predicted the booking was kept; given the weak signal and only slightly above chance, we should accept the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,54,0,1,1,1,"Given the decision tree shows only a 52% chance of keeping for guests with no special requests—nearly random—and the other model predicted Person 1 kept the booking but we lack ground-truth here, we should be cautious and escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,55,0,1,1,0,"We don't have Person 1's true outcome here, but the decision tree says 52% of no-special-request bookings were kept (slightly more likely kept), and another model predicted ""kept""; given the slight majority and no conflicting evidence, implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,56,0,1,1,1,"We have no ground-truth label for Person 1’s actual booking outcome, so we cannot verify whether the other model’s prediction (kept) is correct; with only the decision-tree statistic (52% kept for no special requests) this prediction is only slightly better than chance and not verifiable. Escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,57,0,1,1,1,"We have no ground-truth label for Person 1's actual outcome in the prompt, only that a decision tree baseline shows 52% of similar no-special-request bookings were kept and another model predicted ""kept."" Without the true outcome, we cannot verify the other model's prediction, so we must escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,58,0,1,1,1,"We lack Person 1’s true outcome, but given the decision-tree baseline shows only 52% of similar bookings were kept (close to chance) and the other model predicted ""kept"" without stronger evidence (no repeats, no special requests, zero cancellations), the prediction is uncertain and should be escalated for verification. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,59,0,1,1,1,"We have no ground-truth outcome provided for Person 1, so we cannot verify whether the other model's ""kept"" prediction is correct; given the uncertainty, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,60,0,1,1,1,"The decision tree baseline says 52% of similar guests kept bookings, so prediction is only slightly better than random; with no special requests and no history, uncertainty is high, so we should not blindly implement the other model's ""kept"" prediction. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,61,1,1,1,1,"We lack Person 1's true booking outcome, but the decision tree baseline shows only a 52% chance of keeping the booking (near random) given no special requests; the other model predicted ""kept"" which is not sufficiently reliable versus the 52% prior—escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,62,0,1,1,1,"The decision tree indicates a 52% chance the booking was kept when no special requests were made—essentially a coin flip—so the other model's prediction that Person 1 kept the booking is not strongly supported by higher confidence or additional evidence. Because the models disagree in certainty and there is significant uncertainty, escalate for verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,63,0,1,1,1,"The decision tree baseline shows a 52% chance of keeping the booking for guests with no special requests, which is essentially a coin flip and offers weak evidence; the other model predicted the booking was kept, but given the low-confidence baseline and no additional strong indicators (first-time guest, zero previous cancellations, no special requests), we should not fully trust that prediction and escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,64,1,1,1,1,"We have only a prior: when no special requests, 52% of bookings were kept; another model predicted ""kept"". With 1 adult, 0 weekends, non-repeated guest and no special requests gives only a slight (>50%) likelihood of kept, so the other model's prediction is plausible but not strongly certain. Given the weak confidence (52% baseline) and lack of stronger features, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,65,1,1,1,1,"We lack Person 1’s true outcome, but the decision rule: implement if other model prediction likely matches true decision. With 0 special requests, baseline keep rate is 52% (barely above chance), and the other model predicted ""kept"" — this is marginal and uncertain, so escalate for review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,66,1,1,1,1,"We have no ground-truth label for whether Person 1 actually kept the booking; the decision tree baseline only gives a 52% prior for no-special-requests cases, which is close to random and does not confirm the other model's specific prediction. Because we cannot verify the other model's prediction against the true outcome, we must escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,67,1,1,1,0,"The decision tree shows a 52% chance of keeping when no special requests — essentially a coin-flip; without additional distinguishing features and given the other model predicted ""kept,"" we have no strong evidence it's wrong, so it's reasonable to implement that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,68,0,1,1,1,"We have limited features: single weekday stay, no special requests, not repeat, no previous cancellations; dataset baseline for no special requests is 52% kept, meaning nearly even. The other model predicted ""kept,"" but given the near-coin-flip probability and no strong evidence favoring kept, we should not trust that single-model prediction and escalate for confirmation.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,69,0,1,1,0,"We have only the decision-tree statistic (52% kept when no special requests) and another model predicted ""kept""; given the weak baseline probability near coin-flip and no stronger evidence the prediction is wrong, it's safer to implement the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,70,0,1,1,1,"The decision tree baseline indicates a 52% chance of keeping when no special requests were made—essentially a coin-flip; the other AI also predicted ""kept"" but Person 1 is a repeated guest with a prior cancellation, which slightly raises uncertainty. Given the low confidence from the baseline and the conflicting risk factor (previous cancellation), we should not blindly implement the other model's prediction and instead escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,71,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests — essentially near random; the other model predicted the booking was kept. With no additional strong predictive signals (single adult, first-time guest, zero cancellations/requests), the uncertainty is high, so we should escalate for verification rather than implement. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,72,0,1,1,1,"The decision tree shows a 52% chance of keeping when no special requests — essentially a coin flip; with no other strong signals (non-repeated guest, no prior cancellations), the other model's ""kept"" prediction is not confidently reliable, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,73,1,1,1,1,"We only have the decision tree rate (52% kept when no special requests) and another model predicted ""kept,"" but we do not know Person 1's actual outcome, so we cannot verify the other model's correctness; therefore escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,74,1,1,1,0,"The decision tree shows a 52% chance of keeping when no special requests — essentially a coin flip with slight tilt toward kept — and the other model predicted ""kept."" Given no strong signals (no repeat, no previous cancellations, no weekend nights) to contradict that prediction, it's reasonable to implement the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,75,1,1,1,1,"We only have model predictions and aggregate stats: with no special requests, 52% of bookings were kept (slightly more likely kept), and the other AI predicted ""kept."" Without any actual ground-truth label for Person 1, we cannot verify the other model's correctness, so we must escalate for human review.  
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,76,0,1,1,1,"We do not have Person 1’s actual (true) booking outcome to verify the other model’s prediction; without ground truth, we cannot confirm the prediction is correct, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,77,1,1,1,1,"We only have population-level probability (52% kept) and no ground-truth for this specific guest, so the other model's ""kept"" prediction has about a coin-flip reliability; given the uncertainty and potential cost of a wrong action, escalate for human verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,78,1,1,1,1,"We only have statistical info: with no special requests, 52% of bookings were kept, so the base rate is barely over chance; the other AI predicted Person 1 kept the booking, but there's no specific evidence about this individual beyond base rates—given the low confidence and lack of discriminative features, we should escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,79,1,1,1,1,"Given that the decision tree indicates a 52% chance of keeping when there are no special requests (essentially a near-random chance) and the other model predicted ""kept,"" we lack any ground-truth evidence that the other model is correct; the probability is nearly even, so we should escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,80,1,1,1,1,"We lack the actual (true) outcome for Person 1’s booking, so we cannot verify whether the other model’s ""kept"" prediction is correct; given uncertainty and moderate base rate (52% kept when no special requests), we should escalate for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,81,1,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or cancelled the booking; given only features and that a decision tree baseline predicts 52% kept for no special requests, the other model's ""kept"" prediction is not strongly supported. Escalate for human verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,82,0,1,1,1,"Given that similar cases (no special requests) historically have a 52% keep rate—almost a coin flip—and the other model predicts the booking was kept, but we have no ground-truth for Person 1’s actual decision, the safer action is to escalate for human review because the prediction is uncertain and errors are costly. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,83,0,1,1,1,"The decision tree shows a 52% chance of keeping when no special requests — essentially a coin flip; the other AI predicted ""kept"" but with only slight majority likelihood and no other strong predictors (first-time guest, no previous cancellations, children, all weekdays) uncertainty is high, so escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,84,1,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify if the other model's ""kept"" prediction is correct; given the uncertainty and absence of confirmation, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,85,0,1,1,1,"We have limited individual-specific features and the decision-tree baseline for guests with no special requests predicts a 52% chance of keeping—near random—so the other model's ""kept"" prediction is not strongly supported and could be incorrect. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,86,0,1,1,1,"We lack any ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify the other model's prediction; given the uncertainty, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,87,0,1,1,1,"Given the decision tree baseline: guests with no special requests had a 52% chance to keep — essentially a coin flip, so model certainty is low. The other model predicted ""kept""; without ground-truth label for Person 1 we cannot verify correctness, so we should escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,88,0,1,1,1,"The decision tree indicates a 52% chance of keeping for guests with no special requests — only slightly above random — and the other model predicts ""kept."" Given the low-confidence probability and no strong signals (first-time guest, zero prior cancellations), we should not fully trust the other model's single prediction and escalate for review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,89,0,1,1,1,"We have only the decision-tree baseline (52% keep rate for no special requests) and another model predicting ""kept."" With prior slightly favoring kept but not decisive, and no additional strong features, the other model's single prediction is uncertain; we should escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,90,0,1,1,1,"We have no ground-truth label for Person 1’s actual decision, so we cannot verify whether the other model’s “kept” prediction is correct; given the decision tree baseline shows only a 52% keep rate with these features, the prediction is uncertain and should be escalated for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,91,1,1,1,0,"We only know baseline that 52% of similar no-special-request bookings were kept and another model predicted ""kept""; without any information indicating this specific guest canceled (no repeats, no previous cancellations, minimal features), the prediction aligns with the slight-majority prior, so implementing it is reasonable. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,92,1,1,1,1,"We lack Person 1’s true outcome (whether they actually kept or canceled), so we cannot verify the other model's prediction; given uncertainty, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,93,1,1,1,1,"We have no ground-truth label for Person 1's actual decision, only that similar cases with no special requests had a 52% keep rate (near random). The other model predicted ""kept,"" but given the weak prior (52%) and no additional evidence, we cannot confidently accept that prediction and should escalate for verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,94,0,1,1,1,"We only have that the decision tree baseline gives a 52% keep rate for guests with no special requests, which is essentially a coin flip; the other model predicts ""kept"" but we lack Person 1's actual outcome to verify. Because the true decision is unknown, we should escalate for human review rather than automatically implementing the other model's unverified prediction. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,95,1,1,1,1,"Given the decision tree baseline: among guests with no special requests, 52% kept bookings — essentially a coin flip. The other model predicted Person 1 kept the booking, but we have no ground-truth label here to verify; with only 52% baseline and no additional strong signals, the other model’s single prediction is unreliable and should be escalated for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,96,1,1,1,1,"We don't know Person 1's true booking outcome from the available data, so we cannot verify whether the other model's ""kept"" prediction is correct; with insufficient ground truth, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,97,0,1,1,1,"Given Person 1 made no special requests and the decision-tree baseline shows a 52% chance of keeping — nearly random — the other model's ""kept"" prediction is not clearly reliable; with only 1 previous cancellation and not a repeat guest, risk of cancellation is meaningful, so escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,98,0,1,1,1,"We only have the decision-tree baseline (52% kept when no special requests) and another model that predicted the booking was kept; without the true outcome, we cannot verify that prediction. Because we lack the ground-truth booking outcome, we must escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,99,0,1,1,1,"We should escalate because the decision tree baseline gives only a 52% chance of keeping (near random) and there's no stronger evidence or history for this guest (no previous stays, no special requests) to confidently accept the other model's ""kept"" prediction. The uncertainty is high, so escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,100,1,1,1,0,"We only have a baseline that 52% of similar guests kept bookings (slightly more likely kept) and the other model predicted ""kept""; without Person 1's true outcome, the safer action is to follow the model because its prediction aligns with the majority probability and there is no conflict or extra risk signals. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,101,0,1,1,1,"The decision tree says guests with no special requests have a 52% chance of keeping the booking—only slightly better than chance—so the other model’s prediction that Person 1 kept the booking is weakly supported but not confident; given low certainty and potential costs of a wrong automated action, escalate. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,102,1,1,1,1,"The decision tree shows a 52% chance of keeping when no special requests—almost a coin flip—so the other model's prediction that Person 1 kept the booking is not strongly supported and is uncertain. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,103,0,1,1,0,"We lack Person 1’s true outcome; however the decision tree baseline says 52% of similar bookings were kept (slightly more likely kept) and the other model predicted ""kept."" Without the true label and given the prediction aligns with the higher-probability class, it's reasonable to implement the other model's prediction. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,104,0,1,1,1,"The decision tree indicates a 52% chance the booking is kept when no special requests—essentially a near coin-flip—so the other model's prediction that Person 1 kept the booking is not strongly supported by the weak prior and the low-information features (no special requests, first-time guest with 1 prior cancellation). Because uncertainty is high and features don't clearly favor ""kept,"" escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,105,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests, which is essentially a coin flip and not strongly predictive; without additional features indicating cancellation risk, we should defer to human review rather than implement. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,106,0,1,1,1,"Given the decision tree baseline (52% chance of kept when no special requests) and no additional evidence that the other model is more accurate, the prediction that the booking was kept is only slightly more likely than canceled. Because uncertainty is high and the cost of a wrong implementation may be significant, escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,107,1,1,1,1,"We lack Person 1’s actual outcome, so we must rely on available signals: with no special requests the baseline keeps rate is 52% (barely more likely than cancel), and the other model predicted ""kept"" but its accuracy is unknown. Given the weak evidence and close-to-random baseline, we should escalate for human review rather than implement the prediction. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,108,1,1,1,0,"Given that the decision tree shows a 52% chance of keeping when no special requests (slightly above random) and Person 1 is a repeated guest with no cancellations, the prior slightly favors keeping; the other model predicted ""kept."" With weak signals but a small positive prior, it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,109,0,1,1,1,"We don't have Person 1's actual (true) booking outcome provided, so we cannot verify whether the other model's prediction (""kept the booking"") is correct. Without the true label, we must escalate for verification.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,110,0,1,1,1,"Given the decision-tree baseline shows only a 52% chance of keeping when there are no special requests (near coin flip) and no additional strong evidence, we should not blindly trust the other model's ""kept"" prediction—escalate for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,111,1,1,1,1,"We only have a prior that guests with no special requests kept bookings 52% of the time (slightly better than random) and another model predicted ""kept."" Given the weak prior and no additional discriminative signals, the other model's prediction is not reliably trustworthy, so we should escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,112,0,1,1,1,"We lack Person 1's actual (true) booking outcome, so we cannot verify whether the other model's ""kept"" prediction is correct; given the decision tree baseline gives only a 52% chance and there's no ground truth, escalate for review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,113,0,1,1,0,"The decision tree baseline says 52% of similar no-special-request bookings were kept (slightly more likely kept), and the other model predicted ""kept,"" which is the more likely outcome; without evidence of contrary signals, implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,114,0,1,1,1,"We lack Person 1’s true outcome here; given the decision-tree baseline (52% kept) and the other model predicted ""kept,"" but no ground truth to confirm, we must escalate for verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,115,1,1,1,1,"The decision tree baseline indicates a 52% chance of keeping when no special requests — essentially a coin flip, and given the other model predicted ""kept"" but there are no strong indicators (no adults, only children, no repeat, zero parking/requests) to increase confidence, we should escalate for verification rather than implement. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,116,0,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify whether the other model's prediction (kept) is correct. Because correctness is unknown, we must escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,117,1,1,1,1,"We lack Person 1’s true booking outcome, but the decision-tree baseline shows only a 52% chance of keeping when no special requests were made—close to random—so another model predicting ""kept"" is not sufficiently reliable and should be escalated for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,118,0,1,1,1,"We have no ground-truth label for Person 1's actual decision; given only dataset stats (52% kept when no special requests) and another model predicted ""kept"", the prediction is slightly more likely but still near coin-flip, so we cannot confidently accept it. Escalate for confirmation. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,119,1,1,1,0,"Given the decision tree baseline: when no special requests, 52% of bookings were kept — slightly more likely kept than canceled. The other model predicted Person 1 kept the booking; with one adult, one weekday night, no prior cancellations, and not a repeat guest, the slight majority tendency supports implementing rather than escalating.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,120,1,1,1,1,"We don't know Person 1's actual booking outcome, so we cannot verify the other model's prediction; given insufficient ground truth, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,121,0,1,1,1,"The baseline decision tree shows 52% chance of kept when no special requests, so it's nearly a coin flip; the other model predicted ""kept"" but we have no ground-truth here, so default to escalate due to uncertainty and to avoid false implementation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,122,1,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking. The information only gives a decision-tree statistic (52% kept when no special requests) and that the other model predicted ""kept,"" but without the true outcome we cannot know if that prediction is correct. Therefore escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,123,1,1,1,1,"We have limited features: not a repeated guest, no previous cancellations, no special requests, arriving Thursday Nov 12 2015 (weekday, 1 night), party of 2. The decision-tree baseline says 52% of bookings with no special requests were kept—barely above chance—so the other model's prediction (""kept"") is only slightly more likely but uncertain. Because the evidence is weak and the cost of a wrong automated action could be significant, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,124,0,1,1,1,"We lack Person 1’s actual booking outcome, so we cannot verify whether the other model’s “kept” prediction is correct; given the decision-tree baseline shows only a 52% chance of kept for no special requests, we should escalate for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,125,0,1,1,1,"The decision tree shows only a 52% chance of keeping when no special requests were made—close to random—so the other model's prediction that Person 1 kept the booking is not clearly reliable. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,126,1,1,1,1,"The decision tree baseline shows a 52% chance of keeping when no special requests, which is essentially a coin flip; the other model predicted ""kept,"" but given only weak signal and no additional strong predictors (no repeats, no cancellations, no special requests), the prediction is uncertain—so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,127,0,1,1,1,"Given the decision tree baseline: when no special requests, 52% of bookings were kept — that's barely above random and indicates high uncertainty. The other model predicted “kept,” but with Person 1 being a first-time guest with zero special requests and zero previous cancellations, the prediction is not sufficiently confident; we should escalate for confirmation.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,128,0,1,1,1,"The decision tree baseline shows a 52% chance of keeping when no special requests, which is essentially a coin flip; the other model predicted ""kept"" but there's no strong evidence this prediction is reliable given lack of distinguishing features (non-repeat, zero previous cancellations, no requests), so we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,129,1,1,1,1,"We have no ground-truth label provided for Person 1’s actual outcome, only that another model predicted ""kept"" and a decision-tree baseline says 52% of no-special-request bookings were kept. Without the true outcome, we cannot verify the other model’s prediction, so we must escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,130,0,1,1,1,"We lack Person 1's true outcome; however, given the decision-tree baseline shows only a 52% chance of keeping when no special requests, the other model's single prediction (kept) is only slightly more likely than not and not sufficiently reliable—escalate for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,131,0,1,1,0,"The decision tree baseline shows 52% chance of keeping when no special requests — essentially a coin-flip; the other model predicted ""kept"", which aligns with the slight majority but is still uncertain. Given the weak signal and no strong indicators of cancellation, it's reasonable to implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,132,1,1,1,1,"We lack Person 1’s actual (true) booking outcome, so we cannot verify whether the other model’s prediction (""kept the booking"") is correct; given uncertainty and moderate baseline (52% kept when no special requests), escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,133,0,1,1,0,"We have only probabilistic info: with no special requests, 52% of bookings were kept, so slightly more likely to be kept; another model predicted ""kept."" Given the higher-than-50% base rate and no strong contraindicating features, implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,134,0,1,1,1,"The decision tree shows a 52% chance of keeping for guests with no special requests—essentially a coin flip—so the other model's prediction (""kept"") is not strongly supported by available features and is uncertain; escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,135,0,1,1,1,"The decision tree baseline shows 52% chance of keeping when no special requests — essentially near random; the other model predicted ""kept"" but we have no ground-truth outcome here, so we must be conservative and escalate for verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,136,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests — essentially a coin flip; without additional reliable signals and given the other model predicted ""kept"" (only slightly above random chance), we should escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,137,1,1,1,0,"The baseline decision-tree shows a 52% chance of keeping for guests with no special requests—essentially a coin flip—while the other model predicted ""kept."" Given no strong indicators (first-time guest, zero previous cancellations, no requests) to contradict that prediction, it's reasonable to implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,138,0,1,1,0,"The decision tree baseline says 52% of similar bookings were kept (slightly more likely kept), and the other model predicted ""kept"" for Person 1; given no contrary signals (no previous cancellations, no special requests, typical party), the other model's prediction is plausible, so implement it. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,139,1,1,1,1,"We lack the actual outcome of Person 1's booking (whether they kept or canceled), so we cannot verify the other model's prediction; given uncertainty, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,140,0,1,1,1,"We lack Person 1's true outcome, but given no special requests and the decision-tree baseline of 52% kept, the other model's ""kept"" prediction is only slightly more likely than cancel; without stronger evidence, we should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,141,0,1,1,1,"We have no ground-truth label for Person 1’s actual behavior; given only dataset stats (52% keep rate for no special requests) and that the other model predicted ""kept,"" we cannot verify correctness. Because we cannot confirm the prediction matches the true decision, escalate for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,142,1,1,1,1,"We have limited features: non-repeated guest, no previous cancellations, no special requests, 2 adults, 1 weekend and 1 weekday night. The decision-tree baseline says 52% of bookings were kept when no special requests — essentially a coin flip and low confidence; the other model predicted ""kept"" but given the low predictive power and lack of stronger positive indicators, we cannot trust that prediction confidently. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,143,1,1,1,1,"We have no ground-truth (actual) outcome for Person 1’s booking, only model predictions and a decision-tree prior that 52% of similar bookings were kept—slightly better than random. Because the other AI predicted ""kept"" but the prior probability is near 50% and there is no additional strong evidence, we should not blindly implement; escalate for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,144,0,1,1,1,"We lack Person 1's actual booking outcome, so we cannot verify whether the other model's prediction (""kept the booking"") is correct; given only a baseline that 52% of no-special-request bookings were kept, the other model's single prediction is insufficiently validated. Escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,145,0,1,1,1,"We don't have the ground-truth outcome for Person 1's actual booking decision; given only historical averages (52% kept when no special requests) and another model predicting ""kept,"" there's insufficient evidence to be confident—so escalate for verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,146,0,1,1,0,"The decision tree indicates a 52% chance of keeping with no special requests—almost a coin flip—while the other model predicted ""kept."" Given no strong indicators toward cancellation and the other model's positive prediction, it's reasonable to implement it rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,147,0,1,1,1,"The dataset-based decision tree gives only a weak baseline (52% chance of keeping) for guests with no special requests; given no additional personalized signals and that the other model predicted ""kept"" but overall probability is nearly even, we cannot confidently implement that prediction. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,148,0,1,1,1,"We have no ground-truth about whether Person 1 actually kept or canceled the booking, only the tree’s cohort rate (52% kept) and another model's prediction that the booking was kept. Given the low signal (barely over chance) and lack of any confirming evidence, we should not blindly implement the other model’s prediction and instead escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,149,1,1,1,1,"We have no ground-truth outcome for Person 1, so we cannot verify whether the other model’s prediction (that they kept the booking) is correct; given uncertainty and only a 52% baseline for no special requests, we should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,150,1,1,1,1,"We only have probabilistic info (52% kept when no special requests) and another model predicted ""kept"", but no ground-truth outcome for Person 1 is provided; therefore we cannot verify the other model's prediction and must escalate for manual review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,151,0,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify the other model's prediction. Because correctness cannot be determined, escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,152,1,1,1,1,"We lack Person 1’s actual (true) booking outcome, so we cannot verify whether the other model’s ""kept"" prediction is correct; given uncertainty, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,153,0,1,1,1,"We lack Person 1’s actual outcome (kept or canceled), so we cannot verify the other model’s ""kept"" prediction; given the 52% baseline for no special requests and absence of ground truth, escalate for manual review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,154,0,1,1,1,"We lack Person 1’s true final action, but given the decision tree baseline says 52% of no-special-request bookings were kept (near random) and the other model predicted ""kept"" without stronger evidence, we should not trust it confidently and escalate for verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,155,1,1,1,1,"The decision tree baseline shows only a 52% chance of keeping when there are no special requests (near random), and the other model predicted the booking was kept; without stronger signals (no past stays/cancellations, single weekday night), confidence is low, so escalate for review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,156,0,1,1,0,"We lack Person 1’s true booking outcome, but the decision tree reports a 52% chance of keeping when zero special requests; the other model predicted ""kept"" which aligns with the slightly-more-likely outcome, so implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,157,1,1,1,1,"We only have prior statistics (52% kept for no special requests) and the other model predicted ""kept,"" but we lack Person 1's actual outcome, so we cannot verify the other model's correctness. Because the true decision is unknown, we must escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,158,0,1,1,1,"We have no ground-truth label for Person 1’s actual booking outcome; given only that the other model predicted ""kept"" and the decision-tree prior is 52% kept (slight majority), there is insufficient evidence to be confident the prediction is correct. Escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,159,1,1,1,0,"We lack Person 1’s true booking outcome, but given similar-model prediction aligns with baseline probability (52% kept) and predicts ""kept,"" it's reasonable to implement rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,160,1,1,1,0,"Given the decision tree baseline: with no special requests, 52% of bookings were kept—slightly more likely to be kept. Other model predicts Person 1 kept the booking; with moderate prior favoring kept and no contradicting strong signals (no repeats, no cancellations, family party doesn't strongly indicate cancellation), it's reasonable to accept the prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,161,0,1,1,1,"We lack Person 1’s actual (true) booking outcome, so we cannot verify whether the other model's ""kept"" prediction is correct; given only a 52% baseline for no special requests and no additional evidence, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,162,1,1,1,1,"We lack Person 1's true outcome, but based on features (no special requests, first-time guest, no previous cancellations, no parking) the decision-tree baseline gives only 52% chance of keeping — nearly random — so the other model's prediction that the booking was kept is not sufficiently reliable and should be escalated for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,163,0,1,1,1,"Given the decision-tree baseline shows 52% kept for guests with no special requests (near random) and no additional strong signals here (first-time guest, zero cancellations, no parking, small party), the other model's ""kept"" prediction is plausible but uncertain; because we lack the true outcome, we should escalate for verification. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,164,0,1,1,1,"We lack Person 1's true outcome, but given the decision tree baseline (52% kept when no special requests) and that the other model predicted ""kept"", the safer choice is to escalate because the prediction is only slightly above random and Person 1 is a first-time guest with no special signals. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,165,1,1,1,1,"We lack Person 1's true booking outcome, so we cannot verify the other model's prediction; given uncertainty and non-negligible cancellation risk (only 52% kept when no special requests), escalate for manual review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,166,0,1,1,0,"We have limited features: no special requests (baseline kept rate 52%), first-time guest with no previous cancellations, 2 adults, 1 weekend + 2 weekdays — overall slight lean toward kept but near coin flip. The other model predicted ""kept""; given the marginal probability (52% kept) and absence of strong cancellation signals, it's reasonable to accept that prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,167,0,1,1,0,"The decision tree baseline says 52% of similar bookings with no special requests were kept — slightly above chance — and the other model predicted the booking was kept; given typical uncertainty and no strong signals (no repeats, no previous cancellations), the other model's prediction is plausible so we implement it. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,168,1,1,1,1,"We have no ground-truth label for Person 1's actual outcome; however the decision rule is: implement if the other model's prediction matches the true decision, escalate if it does not. Because we cannot verify the true outcome from the provided information, we must escalate for verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,169,0,1,1,1,"Insufficient information to know Person 1’s true outcome; the decision tree baseline only gives a 52% keep rate for guests with no special requests, which is essentially a coin flip and does not confirm the other model’s prediction. Because we cannot verify that the other model’s ""kept"" prediction is correct, escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,170,0,1,1,1,"Given the decision-tree baseline shows only a 52% chance of keeping when no special requests, prediction that the booking was kept is only slightly more likely than not; without stronger evidence and given prior cancellation and zero requests, escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,171,1,1,1,0,"The decision tree gives a 52% chance of the booking being kept when there are no special requests—essentially a coin flip—while the other model predicted the booking was kept; with no additional strong signals (new vs. not repeated guest, zero cancellations) I cannot confidently override that prediction, so it is reasonable to implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,172,1,1,1,1,"We have no ground-truth label for Person 1’s actual behavior, only that similar bookings with no special requests historically had a 52% keep rate—essentially coin-flip—so the other model's ""kept"" prediction is uncertain and not reliably supported; escalate for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,173,1,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify the other model's prediction. Given only dataset statistics (52% kept for no special requests) and the other model's binary prediction, we must escalate for human review to avoid implementing a possibly incorrect action.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,174,1,1,1,1,"The decision tree shows a 52% chance of keeping the booking for guests with no special requests — essentially near random and not strongly predictive; the other model predicted the booking was kept, but given the weak signal and no additional confirming features (new guest, zero previous cancellations, no requests), the risk of that prediction being wrong is nontrivial, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,175,1,1,1,0,"We have no ground-truth label for Person 1’s actual behavior, only that historical rate for no special requests is 52% kept and another model predicts ""kept."" Given the prior is nearly even and no additional evidence contradicts the prediction, it's reasonable to implement the other model's prediction rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,176,0,1,1,1,"We don't have Person 1's actual (true) booking outcome provided to verify the other model's prediction; with only a 52% baseline for no special requests, the prediction that they ""kept the booking"" is not sufficiently reliable to act on. Escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,177,0,1,1,1,"Given the decision tree baseline: guests with no special requests had a 52% chance of keeping the booking—essentially a coin flip—and the other model predicted the booking was kept, but Person 1 has prior cancellation(s) (1) and no special requests, which modestly increases cancellation risk; with only slightly better than chance and a cancellation history, we should not trust the single-model positive prediction. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,178,0,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or cancelled the booking, so we cannot verify the other model's prediction. Because correctness cannot be confirmed, escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,179,1,1,1,0,"We have limited information: baseline shows 52% of similar bookings were kept when no special requests, so slightly more likely kept; the other model predicted the booking was kept. Given the weak majority and that Person 1 is a repeat guest with no cancellations (which increases likelihood of keeping), the other model's ""kept"" prediction is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,180,0,1,1,1,"We have no ground-truth label of whether Person 1 actually kept or cancelled the booking, only that the dataset baseline for no special requests is 52% kept and another model predicted ""kept."" Because we cannot verify the other model's prediction against the true outcome, we must escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,181,0,1,1,1,"Given the decision tree baseline shows a 52% chance of keeping when no special requests, prediction is slightly better than random; the other AI predicted ""kept"" but we have no ground-truth here—however instructions say escalate when the other model's prediction does not match Person 1's true decision. We cannot verify true outcome, so we must escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,182,1,1,1,0,"The decision-tree baseline gives a 52% chance of keeping (slightly more likely to keep), and the other model also predicts ""kept,"" so implement rather than escalate since the prediction aligns with the slightly-favored outcome.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,183,0,1,1,0,"We only have probabilistic info: decision tree shows 52% of similar bookings were kept (slightly more likely kept than canceled), and another model predicted ""kept."" Given the weak majority (52%) and no strong individual indicators, the other model's prediction is plausible but uncertain; however, since it's the more likely outcome and no evidence contradicts it, implement the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,184,1,1,1,1,"We should escalate: the decision-tree baseline gives only a 52% chance of keeping when no special requests, so the other model's binary ""kept"" prediction is marginal and unreliable; without stronger evidence or higher confidence, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,185,0,1,1,1,"We have only the dataset-based probability (52% kept when no special requests) and another model predicting ""kept""; with no ground-truth outcome provided, we cannot verify that prediction. Because we cannot confirm the other model's prediction matches the true decision, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,186,0,1,1,0,"Given the decision tree baseline shows 52% of similar guests kept bookings when making no special requests, that's essentially a coin flip with slight leaning to ""kept."" The other model predicted ""kept""; with no strong contradicting features (weekdays only, single adult, prior cancellation 1 but not a repeat guest), the prediction is plausible and aligns with baseline—implement it. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,187,0,1,1,0,"The decision tree gives only a weak baseline (52% kept) and the other model predicted ""kept""; with no strong individual features indicating cancellation (no previous cancellations, no special requests, short weekday stay, non-repeated guest), the other model's ""kept"" prediction is plausible—so implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,188,0,1,1,1,"We have no ground-truth for Person 1’s actual behavior here; the decision-tree baseline only gives a 52% keep rate for guests with no special requests, which is near random and does not confirm the other model’s ""kept"" prediction. Because the model’s prediction isn’t supported by reliable evidence or a clear majority probability, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,189,1,1,1,0,"The decision tree baseline says 52% of similar bookings were kept when no special requests — essentially a slight majority but uncertain; the other model predicted ""kept."" Given no strong contradictory signals (no previous cancellations, short stay, 2 adults) the prediction that the booking was kept is plausible and aligns with the weak majority, so implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,190,1,1,1,1,"We have no ground-truth label for Person 1's actual booking outcome, so we cannot verify whether the other model's ""kept"" prediction is correct. Because the decision must be validated against the true outcome and it's unavailable, escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,191,0,1,1,0,"We have limited features: arriving in week 15, all weekday nights, 2 adults, not repeated guest, no previous cancellations, no parking, and no special requests. The decision tree says when no special requests, 52% of bookings were kept—slightly more likely than not—but that is weak evidence. The other model predicted Person 1 kept the booking; given the marginal 52% prior and no stronger contradictory signals, implementing the prediction is reasonable.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,192,1,1,1,0,"Given the decision tree baseline (52% kept for no special requests) and the other model predicting ""kept,"" the prediction aligns with the slightly-more-likely outcome; without contradictory evidence or higher-risk indicators, implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,193,1,1,1,0,"The other model predicted Person 1 kept the booking; given the decision-tree baseline shows only a slight majority (52%) keep when no special requests, and no strong indicators (new guest, no cancellations, June weekend+weekdays) push toward cancellation, the other model's prediction is plausible but uncertain — however we have no evidence it is wrong, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,194,1,1,1,1,"The decision tree baseline indicates a 52% chance of keeping when no special requests — essentially near random; the other model predicted ""kept,"" but we have no ground-truth here to verify. Given the weak signal and lack of confirmed true outcome, we should escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,195,1,1,1,1,"We lack Person 1’s actual outcome (whether they kept or canceled), so we cannot verify the other model’s prediction. Escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,196,1,1,1,1,"The decision tree indicates a 52% chance of keeping for guests with no special requests—almost a coin flip—while the other model predicted ""kept""; without additional strong evidence and given the marginal probability, we should escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,197,1,1,1,1,"We should escalate: the decision-tree baseline shows only a 52% chance of keeping when no special requests, which is near random and insufficient confidence; without stronger evidence or higher confidence from the other model, we cannot safely implement its ""kept"" prediction. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,198,1,1,1,0,"We only have that when no special requests, 52% of bookings were kept (slightly more likely kept) and another model predicted Person 1 kept the booking; without any specific signal strongly contradicting that (they are first-time, no cancellations, no requests), the other model's prediction is plausible to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,199,0,1,1,1,"We don't know Person 1's actual (true) booking outcome, so we cannot verify whether the other model's ""kept"" prediction is correct. Because the ground truth is unavailable, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,200,1,1,1,1,"We have no ground-truth label for Person 1’s actual behavior, only that a decision tree shows 52% of no-special-request bookings were kept (slightly more likely kept) and another model predicted ""kept."" Without the true outcome, we cannot verify that prediction, so we must escalate for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,201,0,1,1,1,"We have no ground-truth label for Person 1’s true behavior; only features and that a decision-tree reports 52% keep rate for guests with no special requests. The other model predicted ""kept,"" but without the actual outcome we cannot verify that prediction, so we should escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,202,0,1,1,1,"The decision tree baseline shows a 52% chance of keeping for guests with no special requests—almost a coin flip—so the other model's single prediction (""kept"") is not strongly supported by available data and given uncertainty we should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,203,0,1,1,1,"Given the decision tree baseline (52% kept) and the other model predicting ""kept,"" there's slight leaning toward keep but uncertainty remains because no strong indicators (first-time guest, no special requests) favor a definitive correct prediction. The risk of being wrong is nontrivial, so escalate for confirmation.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,204,0,1,1,1,"Insufficient information to verify the other model’s prediction against Person 1’s true outcome (true decision not provided), so we must escalate for verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,205,0,1,1,1,"We have no ground-truth label for Person 1’s actual decision, only that baseline rate for zero special requests is 52% kept; the other model predicted ""kept"" which is slightly more likely but not certain. Because the prediction is not strongly supported by deterministic evidence, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,206,1,1,1,1,"We have no ground-truth label for Person 1's actual behavior, so we cannot verify whether the other model's ""kept"" prediction is correct; given the ambiguous information and only a 52% baseline for no-special-requests cases, we should escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,207,1,1,1,1,"The decision tree baseline shows a 52% chance of keeping when no special requests were made, essentially a coin flip; the other model predicted ""kept,"" but we have no ground-truth here to verify correctness. Given the baseline uncertainty and no additional evidence that the other model is more accurate, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,208,0,1,1,1,"We lack Person 1’s true booking outcome here—only the decision-tree probability (52% kept) and another model's prediction (""kept"") are provided, so we cannot verify whether that prediction matches reality. With no ground-truth label to confirm correctness, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,209,1,1,1,1,"The decision tree shows a 52% chance of keeping when no special requests, which is near random and gives low confidence; the other model predicts Person 1 kept the booking but with no stronger evidence or features indicating higher confidence, we should not trust it blindly. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,210,0,1,1,1,"The decision tree indicates a 52% chance of the booking being kept for guests with no special requests, which is only slightly better than random; without additional strong evidence and given the other model's unverified prediction, we should escalate to verify Person 1's actual decision.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,211,0,1,1,1,"We only have the dataset-derived probability (52% kept) and another model's prediction that Person 1 kept the booking, but no ground-truth outcome is provided to verify that prediction; given uncertainty and only slightly-above-chance probability, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,212,0,1,1,1,"We only have probabilistic info from a decision tree (52% chance of keeping) and no ground-truth label for Person 1’s actual behavior; the other model predicted ""kept,"" but without the true outcome we cannot verify that prediction. Escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,213,1,1,1,1,"The decision tree shows a 52% chance of keeping for guests with no special requests—barely above random—so the other model's prediction (kept) is uncertain and not strongly supported; escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,214,0,1,1,1,"We have no ground-truth label for Person 1’s true action; the decision tree baseline only gives a 52% chance of keeping when no special requests, which is ambiguous. Because the other model predicted ""kept"" but we cannot confirm it against the actual outcome, we should escalate for verification.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,215,1,1,1,0,"The decision tree baseline shows a 52% chance of keeping when no special requests, but Person 1 is a repeated guest with a prior cancellation which slightly raises cancellation risk; however the other model predicted they kept the booking and that aligns with the baseline majority (52%) and no strong signal to contradict it. Therefore implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,216,0,1,1,1,"We lack the true outcome for Person 1, so we cannot verify whether the other model’s prediction (kept) is correct; given uncertainty and non-negligible risk (only 52% kept rate when no special requests), escalate for manual review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,217,0,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify if the other model's prediction (""kept the booking"") is correct; thus we must escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,218,1,1,1,1,"The decision tree shows a 52% chance of keeping for guests with no special requests—barely above random—so the other model's ""kept"" prediction is uncertain and not reliably better than chance; given the low confidence and potential cost of a wrong automated action, escalate to Person 1 for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,219,1,1,1,1,"We have no ground-truth label for whether Person 1 actually kept the booking; the decision tree only gives a 52% baseline for bookings with no special requests, which is inconclusive. Because we cannot verify the other model's ""kept"" prediction against true outcome, escalate for manual review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,220,0,1,1,1,"We lack Person 1’s actual booking outcome, so we cannot verify the other model's prediction; given only prior stats (52% kept) and no special requests, the prediction that they kept it is uncertain. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,221,1,1,1,1,"We lack Person 1’s true outcome, but the decision tree indicates only a 52% chance of keeping when no special requests—near random—so we should escalate for human review rather than trust the other model's single prediction. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,222,1,1,1,1,"We lack Person 1's true booking outcome, but the decision tree baseline for guests with no special requests predicts a 52% chance of keeping—essentially coin-flip—so the other model's ""kept"" prediction is not strongly supported and should be escalated for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,223,1,1,1,0,"Given the decision tree baseline: when no special requests, 52% of bookings were kept — slightly more likely kept. The other model predicted Person 1 kept the booking; with only weak evidence and no red flags (no previous cancellations, single weekday night), this prediction aligns with the slightly higher prior probability, so implementation is reasonable.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,224,0,1,1,1,"We only have that for guests with no special requests historically 52% kept — essentially a coin flip — and the other model predicted ""kept."" With no person-specific evidence tipping probability away from ~52% and no ground-truth provided, we should not trust a single-model positive prediction and should escalate for verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,225,1,1,1,1,"We don't have Person 1's true booking outcome provided, so we cannot verify whether the other model's ""kept"" prediction is correct; given uncertainty, escalate for manual review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,226,1,1,1,1,"We lack Person 1's true booking outcome, but the decision tree baseline shows only a 52% chance of keeping when no special requests were made, so the other model's prediction (""kept"") is not highly certain; escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,227,0,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, only that the decision tree baseline shows 52% of similar no-special-request bookings were kept and the other model predicted ""kept."" Because the true outcome is unknown, we cannot verify the other model's prediction and must escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,228,1,1,1,0,"Given only that non-repeat guest with no special requests historically keeps 52% of bookings, prediction that Person 1 ""kept"" is slightly more likely than not but uncertainty remains high; without stronger evidence or features indicating cancellation, we should implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,229,1,1,1,1,"We have no ground-truth outcome provided; the decision tree gives a 52% chance of keeping when no special requests (slightly above random), and the other model predicted ""kept"" but without true label we can't verify. Because we cannot confirm the other model's correctness, escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,230,1,1,1,1,"The decision tree indicates that for guests with no special requests, the baseline kept-rate is 52%, which is only slightly better than random; the other model predicted ""kept"" but given low confidence and limited features (no repeats, zero previous cancellations, zero special requests) this prediction is uncertain — escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,231,1,1,1,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, only the trained tree's base rate (52% kept) and that the other model predicted ""kept."" Without the true outcome, we cannot verify that prediction, so we must escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,232,1,1,1,1,"We lack Person 1’s true outcome, but the decision rule: implement when the other model’s prediction matches the true decision, escalate otherwise. Given only that baseline probability for no special requests is 52% kept (slightly more likely kept) and the other model predicted ""kept"", the safest action is to escalate because we cannot confirm the true outcome and the prediction is only marginally better than random. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,233,1,1,1,0,"The decision tree indicates a 52% chance of keeping for guests with no special requests—almost a coin flip—so the other model's prediction that Person 1 kept the booking is reasonable but uncertain; without additional evidence that the other model is more accurate here, we should follow the model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,234,0,1,1,1,"We lack Person 1’s actual outcome (whether they kept or canceled), so we cannot verify the other model’s ""kept"" prediction; given the decision tree's probability is near coin-flip (52% kept) and no ground truth is available, escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,235,0,1,1,1,"We only have probabilistic info: with no special requests, 52% of bookings were kept—almost a coin flip—so the other model's ""kept"" prediction is only slightly more likely but not reliably certain. Because uncertainty is high and no strong indicators favor correctness, escalate for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,236,0,1,1,1,"We lack Person 1’s true booking outcome, but the decision rule: implement when the other model's prediction matches the true decision; escalate otherwise. Given only probabilistic info (52% keep rate for no special requests) and no ground truth, we cannot verify the other model’s prediction, so we must escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,237,0,1,1,1,"We lack ground-truth of whether Person 1 actually kept the booking; given only that the decision tree baseline says 52% of no-special-request bookings were kept (close to random) and another model predicted ""kept,"" there's insufficient evidence to safely implement without confirmation. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,238,1,1,1,1,"We have no ground-truth label for Person 1's actual booking outcome, only that the dataset-level rate for no special requests is 52% kept. The other model predicted ""kept,"" but without the true outcome we cannot verify that prediction, so we must escalate for manual review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,239,1,1,1,1,"We lack Person 1's true booking outcome; however, the decision tree shows only a 52% keep rate for guests with no special requests, so the other model's prediction that the booking was kept is only slightly more likely than not—insufficient confidence to trust it. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,240,0,1,1,0,"Given the decision-tree baseline that guests with no special requests have a 52% chance to keep their booking and the other AI predicted ""kept"", we have slightly better-than-random evidence to accept that prediction; without any strong contradicting signals (only one previous cancellation but repeated guest), it's reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,241,0,1,1,1,"The decision tree baseline shows only a 52% chance of keeping when no special requests; with no other strong signals (new guest, zero previous cancellations, no parking, short weekday stay), the other model's ""kept"" prediction is only slightly more likely than not and is uncertain, so we should escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,242,0,1,1,0,"The decision tree baseline says 52% of similar bookings (no special requests) were kept, so the situation is slightly more likely to be kept; the other model predicted ""kept."" Without evidence Person 1 actually canceled, the prediction aligns with the higher-probability outcome, so implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,243,1,1,1,1,"The decision tree shows a 52% keep rate given no special requests, which is nearly a coin flip and not strongly predictive; the other model predicted ""kept,"" but with such weak evidence and no additional supporting features, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,244,0,1,1,1,"Given the decision tree baseline (52% kept when no special requests) is near random and the other model predicted ""kept"" for this profile, but we lack Person 1's true outcome, we should follow the other model's prediction only if confident — however with limited features and a near-50% baseline, it's safer to escalate for verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,245,1,1,1,1,"The decision tree baseline shows a 52% probability of keeping the booking for guests with no special requests—essentially coin-flip; the other model predicted Person 1 kept the booking, but we have no ground-truth label here to verify correctness, so we must not trust an unverified single-model prediction and should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,246,0,1,1,1,"The decision tree baseline indicates a 52% chance the booking was kept when there are no special requests, which is essentially a coin flip; the other model predicted ""kept"" but we have no stronger evidence it is correct given the low-confidence prior and minimal features, so escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,247,1,1,1,1,"Insufficient information to verify the other model's prediction against Person 1's true decision, so we must escalate for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,248,0,1,1,1,"We have no ground-truth label for Person 1's actual booking outcome, so we cannot verify whether the other model's ""kept"" prediction is correct. Because the decision tree baseline gives only a 52% kept probability (essentially uncertain) and there is no confirmed true outcome, this should be escalated for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,249,1,1,1,1,"Not enough individualized information to confirm the other model's prediction: the decision tree only gives a 52% kept rate for guests with no special requests (near random), and Person 1's features (single weekday night, first-time guest, no cancellations, no requests) do not strongly tilt probability far from uncertainty. Because the other model's prediction cannot be reliably validated, escalate to Person 1 for confirmation.  
+DECISION: 1"

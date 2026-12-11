@@ -1,0 +1,531 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+gpt-5-mini,HotelBookings,no_special_requests,0.523,0,0,1,1,1,"The model's prediction that the booking was kept is based only on a weak prior (52% kept for no special requests) and limited individual signals (no weekends, 2 adults, prior cancellation(s)=1) which slightly increase cancellation risk, so confidence is low. Because the data provides marginal evidence and the cost of a wrong implementation could be nontrivial, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,1,1,1,1,1,"The model's prediction that the booking was kept aligns with the decision-tree probability (52% kept when no special requests), but that probability is only slightly above chance and there are no stronger indicators to contradict the prediction. Given the weak confidence, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,2,1,1,1,1,"The model's prediction (kept) is based only on a single weak signal (no special requests) with a 52% kept rate—barely above chance—so there is high uncertainty and we should escalate to verify.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,3,1,1,1,1,"The decision-tree baseline shows 52% chance of keeping when no special requests — only barely above random, and no other strong predictors favor keeping (single adult, weekday stay, first-time guest, no previous cancellations suggest potential cancellation risk). Because the prediction is uncertain, escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,4,0,1,1,0,"The model's rule for no special requests yields a 52% chance of keeping — barely above random — and Person 1 has prior cancellation(s) and no parking or special requests, which slightly raises uncertainty; the prediction is weak but marginally favors ""kept,"" so implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,5,1,1,1,1,"The model's prior indicates only a slight majority (52%) of no-special-request bookings are kept, so prediction is uncertain but slightly favors keeping; given limited distinguishing features and low confidence, it's safer to escalate.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,6,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—only slightly above random—so uncertainty is high; however, with no strong signals (single weekday night, new guest, no cancellations), implementing the prediction to keep is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,7,1,1,1,0,"Given that the decision tree indicates a 52% chance of keeping when there are no special requests (a barely better-than-random probability) and Person 1’s profile provides no strong additional indicators of cancellation, the prediction that they kept the booking is slightly more likely and acceptable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,8,0,1,1,0,"The decision tree indicates a 52% chance of keeping for guests with no special requests—barely better than random—so the prediction is uncertain but leans toward kept; given the slight majority and no other risk signals, implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,9,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests — essentially a coin flip with slight lean toward kept; given no additional signals (no prior cancellations, two adults, many nights) the model's marginal probability supports implementing the prediction. Therefore implement.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,10,0,1,1,0,"The model's prediction is based on a prior where 52% of bookings with no special requests were kept, which is only slightly above chance and provides weak evidence; however, given no additional indicators of cancellation risk, implementing the prediction (kept) is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,11,1,1,1,0,"The model prediction is based on a weak signal (52% kept when no special requests) and minimal individualized information, so uncertainty is high; however, since the most likely outcome is ""kept"" and no strong cancellation indicators exist, implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,12,0,1,1,0,"The decision-tree baseline indicates a 52% chance of keeping when no special requests — essentially a coin toss and not strongly predictive; however, given no other risk factors (no previous cancellations, no repeats, small party, typical stay) the slight majority supports implementing the prediction that the booking was kept. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,13,1,1,1,0,"Given the decision-tree baseline that 52% of bookings with no special requests were kept and the profile shows minimal risk factors (single adult, no prior cancellations, no parking requests), predicting ""kept"" is reasonable to implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,14,1,1,1,0,"The model prediction (kept) aligns with the decision tree baseline that 52% of bookings with no special requests were kept; given lack of contradictory indicators (single adult, no prior cancels, no requests) implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,15,0,1,1,1,"Given the decision tree baseline: when no special requests, 52% of bookings were kept — this is only slightly above chance. Person 1 has high previous cancellations (25), is not a repeated guest, and booked with 1 weekend and 5 weekday nights; the strong history of cancellations suggests they are more likely to cancel than the marginal 52% baseline. Therefore my original prediction that they kept the booking is uncertain and likely incorrect; escalate for review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,16,1,1,1,0,"The decision tree shows a 52% chance of keeping when no special requests — essentially a coin flip with slight leaning toward kept; given low confidence and only marginal probability above 50%, this is borderline but still the model's best estimate, so implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,17,1,1,1,0,"The model predicts ""kept"" because with no special requests the historical keep rate is 52%, a slight majority; given lack of stronger signals (no repeats, no cancellations, no weekend nights) the prediction is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,18,1,1,1,0,The model's rule shows a 52% chance of keeping when no special requests—slightly more likely than not—so implementing the prediction (keep) is reasonable. DECISION: 0
+gpt-5-mini,HotelBookings,no_special_requests,0.523,19,0,1,1,1,"The model predicts ""kept"" based on a 52% historical keep rate for guests with no special requests, but this is only slightly above chance and Person 1 has a prior cancellation and no weekend nights (both mildly increasing cancellation risk), so the prediction is uncertain and should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,20,1,1,1,1,"The decision tree indicates a 52% chance of keeping the booking given no special requests—only slightly above random; with no stronger signals (single weekday night, lone adult, first-time guest), the prediction is marginal and uncertain. Because the model's confidence is low and the cost of a wrong implementation could be meaningful, escalate for confirmation.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,21,1,1,1,1,"The model's prediction is only slightly better than random (52% keep rate when no special requests) and there are no stronger signals (new guest, no cancellations) to increase confidence; thus we should treat this as uncertain and escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,22,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests — essentially near random and not strongly predictive; however, with no other risk factors (first-time guest, no cancellations, weekend+weekday nights, 2 adults) there's slight leaning toward kept, so implementing the prediction is reasonable. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,23,0,1,1,0,"Given the model's baseline that 52% of bookings with no special requests were kept and no other strong cancelation risk factors are present, the prediction that Person 1 kept the booking is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,24,1,1,1,0,"The decision-tree baseline shows a 52% chance of keeping when no special requests — essentially a coin toss with slight lean toward kept; given only weak evidence and no strong predictors of cancellation (no previous cancellations, non-repeated guest slightly increases uncertainty), the prediction of ""kept"" is reasonable to implement rather than escalate.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,25,1,1,1,0,"The dataset rule says 52% of no-special-request bookings were kept—only a slight majority—so uncertainty is high; however, given no other risk factors (no prior cancellations, 3 adults, weekday stay), keeping the prediction is reasonable. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,26,1,1,1,0,"The decision-tree baseline indicates a slight majority (52%) of bookings with no special requests were kept, and Person 1's profile (single adult, no prior cancellations, no parking, no special requests) aligns with low-risk behavior—so implementing the prediction is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,27,1,1,1,1,"The decision tree shows a 52% chance of keeping when no special requests — essentially a coin flip and insufficient confidence; given the low margin and limited features, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,28,1,1,1,0,"The decision tree baseline shows a 52% chance of keeping when no special requests — only slightly above random; however, with minimal signal from other features (single weekday night, single adult, no repeats/cancellations), the model's prediction is reasonable to implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,29,0,1,1,1,"The model's probability (52% kept) is only slightly above chance and there are no strong features indicating a reliable prediction (no special requests, no prior cancellations, short weekday stay), so this prediction is uncertain and should be escalated for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,30,0,1,1,0,"The model indicates a 52% chance of keeping when no special requests, which is nearly a coin flip and provides weak evidence; however, given no other risk factors (no previous cancellations, 2 adults, many nights) it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,31,0,1,1,0,"Given the decision-tree baseline that with no special requests there is a 52% chance the booking is kept, the model's prediction (kept) is slightly more likely than not; with no strong contrary evidence in the features, implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,32,1,1,1,0,The decision tree indicates a 52% chance of keeping when no special requests—barely above random—so prediction is weakly supported but still more likely than not; implement the prediction. DECISION: 0
+gpt-5-mini,HotelBookings,no_special_requests,0.523,33,1,1,1,1,"The model's baseline for no special requests predicts a 52% chance of keeping—only slightly above random—so the prediction is low-confidence and should be escalated for review rather than implemented.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,34,1,1,1,0,"Based on the decision-tree data point that 52% of bookings with no special requests were kept and Person 1 matches that profile (no special requests, single adult, no prior cancellations), the prediction that they kept the booking is slightly more likely than not, so implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,35,0,1,1,1,"The model's baseline for guests with no special requests is 52% kept, which is barely better than random and Person 1 has prior cancellation(s) and no weekend nights—factors that may increase cancellation risk, so the prediction is uncertain. Because the prediction is low-confidence and the cost of a wrong decision could be significant, escalate.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,36,0,1,1,0,"The decision tree indicates a slight majority (52%) of guests with no special requests kept their bookings, and Person 1's profile (weekdays only, 2 adults, no prior cancellations) doesn't strongly suggest cancellation—so implementing the prediction is reasonable. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,37,1,1,1,1,"The model's rule for guests with no special requests yields a 52% chance of keeping—only slightly above random—so the prediction is weakly supported and uncertain. Because the probability is close to 50%, we should escalate for confirmation rather than implement.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,38,1,1,1,0,"Given the decision-tree baseline that 52% of bookings with no special requests were kept and no other features strongly indicate cancellation, the prediction that Person 1 kept the booking is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,39,0,1,1,0,"Given the decision tree baseline (52% chance kept) and no strong indicators to contradict the prediction, it's reasonable to implement the prediction that Person 1 kept the booking. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,40,0,1,1,0,"The decision tree shows a 52% chance of keeping when no special requests—only slightly above random—so confidence is low; however, the model's prediction is that Person 1 kept the booking, and there are no other stronger indicators to contradict it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,41,0,1,1,0,"The decision tree baseline gives a weak majority (52%) for bookings being kept when no special requests were made, and Person 1's features (single weekday night, no prior cancellations, not a repeated guest) do not strongly indicate cancellation risk, so implementing the prediction to keep the booking is reasonable.   
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,42,0,1,1,0,"The model's baseline for guests with no special requests is 52% kept, which is very close to a coin flip and provides weak evidence; however, since the prediction was that the booking was kept and there are no strong contrary indicators (no prior cancellations, not a repeat guest), implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,43,0,1,1,0,"The model's rule indicates 52% of bookings with no special requests were kept, which is only slightly above chance and provides weak evidence; however, without any stronger contradictory signals (weekdays, 2 adults, no prior cancellations) the prediction that the booking was kept is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,44,1,1,1,0,The decision tree gives a 52% chance the booking was kept when no special requests—slightly better than random—so implementing the prediction (kept) is reasonable rather than escalating. DECISION: 0
+gpt-5-mini,HotelBookings,no_special_requests,0.523,45,1,1,1,0,"The decision tree indicates a 52% chance the booking was kept when no special requests were made—barely above random—so the prediction (kept) is only slightly more likely than not but still the best single estimate given available features. Implementing the prediction is reasonable.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,46,1,1,1,1,"The model's prediction (kept) is based on a weak signal: only 52% of bookings with no special requests were kept, which is nearly coin-flip and provides low confidence. Because the probability is close to 50% and there are few other distinguishing features, escalate for further verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,47,1,1,1,0,"The model indicates a 52% chance of keeping the booking given no special requests, which is only slightly better than random and not strongly confident; however, since the prediction was ""kept"" and there is no additional risk signal (no prior cancellations, standard party), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,48,1,1,1,0,"The model prediction (kept) aligns with the majority probability given no special requests (52% kept vs 48% cancelled), so implementing is reasonable rather than escalating. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,49,0,1,1,1,"The model's probability (52% kept) is only slightly above chance and Person 1 has no strong indicators (no repeats, no requests) that would make the prediction reliable; given the weak confidence, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,50,0,1,1,1,"The model probability (52% kept given no special requests) is only slightly above chance and there's no strong additional evidence favoring correctness, so this prediction is uncertain and should be escalated.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,51,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—only slightly above random—so the prediction is uncertain but marginally favors ""kept."" Given the small margin and no other strong indicators of cancellation, implement the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,52,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—only slightly above random—so prediction is weak but aligns with most-likely outcome; given no strong contrary signals, implement the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,53,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests — only slightly above random, so prediction is uncertain; however, given no strong indicators and that the model favored ""kept,"" implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,54,0,1,1,0,"Given the decision tree rate (52% kept when no special requests) and no other risk indicators, the prediction that Person 1 kept the booking is slightly more likely than not, so implement the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,55,0,1,1,0,"The decision tree shows a 52% chance of keeping for guests with no special requests, which is only slightly above random and gives low confidence; however, given the prediction was ""kept"" and no additional risk factors strongly indicate cancellation, implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,56,0,1,1,1,"The model predicts a kept booking based only on a 52% base rate for no special requests, which is barely above chance and gives low confidence; without stronger evidence or distinguishing features, this prediction is uncertain and should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,57,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—barely above random—so prediction is weakly supported but still more likely correct than incorrect; thus implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,58,0,1,1,0,"The model predicts ""kept"" with a 52% base rate given no special requests—this is barely above chance and Person 1 has no risk indicators (no prior cancellations, two adults), so implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,59,0,1,1,1,"The model predicts ""kept"" based on 52% kept rate for guests with no special requests, but that is barely above chance and Person 1 has no strong distinguishing features (first-time guest, zero cancellations) so the prediction is uncertain; given the low confidence, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,60,0,1,1,0,"Given the decision-tree baseline (52% kept when no special requests) and Person 1's neutral profile (single adult, no prior cancellations, no requests), the classifier's slight majority suggests implementing the prediction rather than escalating. The evidence is weak but leans toward kept, so proceed to implement.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,61,1,1,1,0,"Given that the decision tree indicates a 52% chance of keeping when no special requests were made (slightly above random) and Person 1 has no other strong cancellation risk factors, implementing the prediction to keep is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,62,0,1,1,1,"The decision tree indicates a 52% chance the booking was kept given no special requests—barely above random—so prediction is weak and uncertainty is high; because the model's confidence is low, we should escalate.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,63,0,1,1,1,"The decision-tree baseline gives only a slight majority (52%) for bookings being kept when no special requests were made, so confidence is low and the model is near random; escalate to verify rather than implement.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,64,1,1,1,0,"The model predicts ""kept"" with only slightly better than random probability (52%) and given no special requests and first-time single-night weekday booking, uncertainty is high; however the tree's majority class (kept) is the best available action. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,65,1,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests—barely above random—so the prediction has low confidence; without stronger evidence or higher probability, it's safer to escalate.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,66,1,1,1,0,"The decision tree indicates a 52% chance of keeping bookings when no special requests were made—only slightly above random—so the prediction is weakly supported but not strongly confident; however, since the predicted outcome is ""kept"" and there's no evidence contradicting it, implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,67,1,1,1,0,"The model baseline (52% kept when no special requests) gives a slight majority for keeping; given no other risk factors (no prior cancellations, short stay, 2 adults) the prediction to implement is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,68,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests—only slightly above random—so the prediction is weak and uncertain; given potential cost of being wrong, escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,69,0,1,1,0,"Given the decision tree shows 52% of bookings with no special requests were kept (slightly more likely than canceled) and Person 1 matches that profile (no special requests), implementing the prediction to keep the booking is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,70,0,1,1,0,"Given that the decision tree indicates a 52% chance of keeping when no special requests were made—essentially a coin flip—and Person 1 is a repeat guest (which typically increases retention) with only one prior cancellation, the slight majority probability and repeat status justify implementing the prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,71,0,1,1,0,"The model's prediction (kept) aligns with the decision-tree probability (52% kept vs 48% canceled) and Person 1 has no risk factors (no previous cancellations, solo adult, no special requests), so implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,72,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests — barely above random and insufficiently certain; with only weak evidence, we should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,73,1,1,1,0,"We predicted the booking was kept based on the decision-tree prior (52% kept for no special requests), but without ground-truth confirmation we cannot be certain; however the model's majority-class guidance suggests implementing the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,74,1,1,1,1,"The model's prediction (kept) is based on a weak baseline: only 52% of no-special-request bookings were kept, which is barely above chance and offers low confidence; given the uncertain signal and potential cost of being wrong, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,75,1,1,1,0,"The model predicts ""kept"" based on 52% retention for no special requests; given Person 1's low-risk profile (single adult, weekday stay, no prior cancellations), the prediction is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,76,0,1,1,1,"The model's probability (52%) is only slightly above chance and there are no strong individual predictors (no special requests, first-time guest, no parking) to increase confidence; given the weak signal, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,77,1,1,1,0,"Given the decision-tree baseline that 52% of bookings with no special requests are kept and Person 1's profile (single weekday night, repeated guest, no prior cancellations) slightly favors honoring the booking, the prediction that they kept the booking is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,78,1,1,1,0,"The decision tree indicates a 52% chance of keeping for guests with no special requests—only slightly above random—so prediction is marginal but aligns with the model's highest-probability class; implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,79,1,1,1,0,"Given the decision-tree baseline that 52% of bookings with no special requests were kept and the guest has minimal risk factors (first-time, single weekday night, no parking or special requests), it's reasonable to accept the prediction that the booking was kept. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,80,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—barely above random—so the model's prediction (kept) is only slightly favored but not confidently certain; however, since the predicted class is ""kept,"" we implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,81,1,1,1,0,"The decision tree shows a 52% chance of keeping when no special requests—just slightly above random—so the model's prediction (kept) is weakly supported but no other risk factors indicate likely cancellation; implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,82,0,1,1,0,"The decision tree indicates a 52% chance of keeping the booking for guests with no special requests, which is only slightly above random and provides weak confidence; however, given the model prediction was ""kept"" and no contradictory signals (no prior cancellations, weekday stay, 2 adults), it is reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,83,0,1,1,0,"Given that the decision tree indicates only a slightly better-than-even (52%) chance of keeping the booking when no special requests were made, the prediction is marginal and uncertain; however, our point prediction was that the booking was kept, so implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,84,1,1,1,1,"The model prediction (kept) is based on a weak majority (52%) for no-special-request guests, but with only slightly-over-chance probability and no strong individualized signals, this prediction is uncertain. Because the confidence is low, escalate for manual review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,85,0,1,1,1,"The model's prediction is only slightly above chance (52%) and there are no strong individual indicators (no special requests, no prior cancellations, small party), so confidence is low; escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,86,0,1,1,1,"The model's probability (52% kept) is barely above chance and there are no strong individual indicators (no repeats, no requests), so prediction is uncertain and should be escalated for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,87,0,1,1,1,"The model prediction (kept) is based on a modest 52% retention rate for guests with no special requests, which is essentially a coin flip and not strongly predictive; given the weak signal and potential costs of being wrong, this should be escalated for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,88,0,1,1,0,"The model prediction (kept) aligns with the decision-tree prior that guests with no special requests have a 52% chance to keep — since probability >50% and there's no contrary risk signal, implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,89,0,1,1,0,"The decision tree shows a 52% chance bookings with no special requests were kept — essentially a coin-flip with slight tilt toward kept, and given Person 1 matches that profile (no special requests, no cancellations, 2 adults), implementing the prediction to keep is reasonable rather than escalating. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,90,0,1,1,0,"Given the decision-tree baseline (52% kept when no special requests) and no strong indicators of cancellation (no previous cancellations, not a repeat guest doesn't strongly imply cancel), the prediction that the booking was kept is slightly more likely than not, so implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,91,1,1,1,0,"The decision tree gives a 52% chance of keeping when no special requests—only slightly above random—so the prediction is weak but still favors ""kept."" Given that, implement the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,92,1,1,1,1,"The model's rule gives only a 52% chance of keeping — essentially a coin flip with slight tilt — and there are no strong indicators (no repeats, no special requests, weekday-only) to increase confidence, so this prediction is uncertain and should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,93,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests were made—barely above random—so confidence is low; however, given the slight majority prediction and no other risk factors, implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,94,0,1,1,1,"Given that the decision tree indicates bookings with no special requests are kept 52% of the time — only slightly above chance — the prediction that Person 1 kept the booking is weak and uncertain; escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,95,1,1,1,0,"The decision tree gives only a slight majority (52%) for bookings kept when no special requests were made, which is near the model's uncertainty; however, given default prediction was ""kept"" and no strong contrary signals (no cancellations history, short weekday stay), implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,96,1,1,1,1,"The only available model info is that with no special requests, 52% of bookings were kept—barely above chance—so the prediction that Person 1 kept the booking is only slightly more likely than not and is not reliable. Escalate for further verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,97,0,1,1,1,"The decision tree shows only a slight majority (52%) of bookings with no special requests are kept, so the prediction has low confidence and risk of being wrong is substantial; escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,98,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests were made, which is only slightly above random and gives low confidence; given the small margin and potential cost of being wrong, escalate for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,99,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests, which is only slightly above random and provides weak confidence; however, given no other risk factors (no prior cancellations, party size typical), implementing the prediction to keep is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,100,1,1,1,0,"Given the decision-tree baseline that 52% of bookings with no special requests are kept, the model's prediction (kept) is slightly more likely than not, so we implement the prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,101,0,1,1,0,"The model predicts ""kept"" because guests with no special requests kept bookings 52% of the time — barely above chance; given no other discriminating features (no previous cancellations, non-repeated guest, small party) the prediction is only slightly more likely to be correct. Because the probability advantage is marginal but favors ""kept,"" implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,102,1,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests—only slightly above random—so prediction is uncertain; without stronger evidence, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,103,0,1,1,0,"Given the decision tree baseline (52% kept when no special requests) the prediction to implement (kept) is slightly more likely than cancel, so proceed to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,104,0,1,1,1,"The model's probability (52% kept) is only slightly above chance and there are no strong signals (no special requests, one prior cancellation) to be confident; given the marginal prediction uncertainty, we should escalate for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,105,0,1,1,0,"The decision tree indicates a 52% chance of keeping the booking when no special requests were made, which is only slightly above random and gives low confidence; however, since the model prediction is ""kept"" and no other strong indicators contradict it, implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,106,0,1,1,1,"The decision tree indicates a 52% chance of keeping for no special requests, which is only slightly above random; with no strong distinguishing features (no repeats, no cancellations, no requests) the model's confidence is low. Because the prediction is marginal and uncertain, escalate for further review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,107,1,1,1,0,"The decision tree indicates that guests with no special requests kept bookings 52% of the time — only slightly above chance — and given Person 1's minimal-risk profile (single weekday night, no prior cancellations, no requests) the model's prediction is reasonable to implement rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,108,1,1,1,0,"The model's simple rule (no special requests → 52% kept) is only slightly above random, offering weak confidence; however Person 1 is a repeat guest with no cancellations, which increases likelihood of honoring the booking, so implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,109,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests, which is only slightly above random and not strongly predictive; given the weak signal and potential cost of a wrong implementation, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,110,0,1,1,1,"The decision tree gives only a slight majority (52%) for kept when no special requests, and there are no strong features (no repeats, no cancellations, no requests) to increase confidence, so the prediction is low-confidence and should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,111,1,1,1,0,"The decision tree indicates that for guests with no special requests, the probability of keeping the booking is 52%, a slight majority, and no other risk factors (no prior cancellations, repeat guest, solo adult) strongly suggest cancellation—so implementing the prediction is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,112,0,1,1,1,"The decision tree indicates a 52% chance the booking was kept when no special requests were made — essentially a coin flip with slight leaning toward ""kept,"" so implementing the prediction risks being wrong about half the time. Given the weak predictive signal and no strong individual indicators, escalate for confirmation rather than act on the uncertain prediction.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,113,0,1,1,0,"The decision tree indicates a slight majority (52%) of bookings were kept when no special requests were made; given Person 1's profile (no prior cancellations, small party, no parking requests) aligns with typical non-cancellation behavior, implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,114,0,1,1,1,"The decision tree shows only a slight majority (52%) of bookings kept when there are no special requests, which is low confidence and near random; given the high uncertainty, this should be escalated for further review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,115,1,1,1,0,"The decision-tree baseline shows a 52% chance of keeping when no special requests — essentially a coin flip with slight tilt; without stronger signals (no adults, only children, non-repeated guest) the prediction is uncertain but slightly more likely correct to implement. Given the marginal probability and no additional risk indicators, implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,116,0,1,1,1,"The decision tree baseline gives a 52% chance of keeping when no special requests — only slightly above random — and no other features (weekday stay, 3 adults, first-time guest, no parking) strongly indicate cancellation, so the prediction is weak and uncertain. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,117,1,1,1,0,The decision tree indicates a 52% chance the booking was kept when no special requests were made—slightly more likely than not—so implementing the prediction (kept) is reasonable rather than escalating. DECISION: 0
+gpt-5-mini,HotelBookings,no_special_requests,0.523,118,0,1,1,1,"The model's prediction (kept) is based on a weak signal: when no special requests were made, only 52% of bookings were kept—almost a coin flip—so confidence is low and risk of being wrong is nontrivial. Because the prediction is uncertain, escalate to Person 1 for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,119,1,1,1,0,"The decision tree indicates a 52% chance the booking was kept when no special requests were made, which is only slightly above random and provides weak confidence; however, your prediction was that Person 1 kept the booking, which aligns with the model's majority class. Given the low confidence but no additional contradictory features, it's reasonable to implement the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,120,1,1,1,1,"The model's prediction (kept) is based on a weak signal: when no special requests are made, past kept rate is 52%, which is barely above chance and provides low confidence; additionally, no other strong predictors (repeat guest, cancellations, parking) support high certainty. Because the evidence is weak and misclassification risk is substantial, escalate for confirmation.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,121,0,1,1,0,"The decision-tree baseline shows only a slight majority (52%) of kept bookings for guests with no special requests, so confidence is low; however, given no other risk factors and the model's majority prediction, implementing (accepting) the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,122,1,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests — that's close to random and offers low confidence; without stronger signals, we should escalate for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,123,1,1,1,1,"The model's probability (52% kept when no special requests) is only slightly above random and there are no stronger signals (no repeats, no cancellations, single weekday night) to increase confidence, so this prediction is uncertain and should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,124,0,1,1,0,"The model's baseline says 52% of guests with no special requests kept bookings, which is only slightly above chance and given Person 1's profile (weekday stay, 2 adults, no previous cancellations or repeats) provides no strong contrary signal, implementing the prediction to keep is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,125,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests—barely above random—so the prediction has low confidence; escalate to verify rather than implement.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,126,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—slightly above random—offering weak evidence but no strong signal; however, with no other risk factors (no prior cancellations, no parking requests, 3 adults) it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,127,0,1,1,0,"The model predicts ""kept"" with only a slight majority (52%) and given no strong indicators (no repeats, no special requests) the prediction is uncertain; however a 52% probability is marginal but favors implementation. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,128,0,1,1,1,"The dataset rule indicates that when no special requests were made, bookings were kept 52% of the time—only slightly above chance—so the prediction that Person 1 kept the booking is weakly supported but not strongly confident. Given the low predictive strength (near 50%), we should escalate for confirmation rather than implement automatically.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,129,1,1,1,0,"Insufficient specific evidence beyond the model baseline: with no special requests the decision tree predicts 52% chance of keeping, which is only slightly above random—however, given the prediction was ""kept"" and no strong contradicting signals exist, implement the prediction. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,130,0,1,1,0,"Given the decision tree baseline that 52% of bookings with no special requests were kept and Person 1 has no special requests, no parking, two weekday nights, and no repeat-guest signal (slightly higher risk due to a previous cancellation), the evidence is only marginally in favor of keeping; however the model's 52% suggests implementing the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,131,0,1,1,0,"Given the decision-tree baseline (52% kept when no special requests) and no additional risk factors indicating a likely cancellation, the prediction that Person 1 kept the booking is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,132,1,1,1,1,"The decision tree indicates a 52% chance the booking was kept when no special requests were made—barely above random—so the prediction is marginal and uncertain; given the low confidence, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,133,0,1,1,0,"Given the model's rule that bookings with no special requests were kept 52% of the time, the prediction (kept) is only slightly more likely than not and there are no strong additional indicators to override it; however, 52% is close to coin-flip but still favors keeping, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,134,0,1,1,0,"Given the decision-tree baseline: with no special requests, 52% of bookings were kept, which is only slightly above chance and provides weak evidence; however, no other strong predictors favor cancellation, so implementing the predicted ""kept"" is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,135,0,1,1,0,"The decision tree indicates a 52% chance the booking was kept when there were no special requests; since this is only slightly above coin-flip and there are no strong additional signals (non-repeated guest, family of four, weekday stay), the prediction that the booking was kept is reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,136,0,1,1,0,"The decision tree indicates a 52% chance of keeping when there are no special requests—only slightly above random—so the prediction is weak but favors ""kept."" Given the modest confidence and no strong contradicting features, implementing the prediction is reasonable. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,137,1,1,1,1,"Given the decision-tree baseline shows a 52% chance of keeping when no special requests, which is essentially a coin flip and offers only slight support for ""kept,"" there is insufficient confidence to be sure the prediction is correct. Escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,138,0,1,1,0,"The decision tree indicates a 52% chance of keeping for guests with no special requests—barely above random—so confidence is low; however, with no strong signals of cancellation (first-time guest, no prior cancellations), implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,139,1,1,1,1,"Insufficient evidence to be confident: the decision tree gives only a 52% chance of keeping the booking (marginally above random), so prediction is highly uncertain and should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,140,0,1,1,0,"The model's prediction (kept booking) is based on a weak prior (52% kept when no special requests) and no strong individual indicators of cancellation; therefore implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,141,0,1,1,0,"The model predicts ""kept"" because guests with no special requests historically kept bookings 52% of the time; given that probability is only slightly above chance and there are no other strong signals (no previous cancellations, no special requests), the prediction is marginal but reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,142,1,1,1,0,"Given that guests with no special requests had a 52% chance of keeping the booking (just slightly above random) and Person 1's profile (first-time guest, no cancellations, short stay, 2 adults) does not strongly indicate cancellation risk, implementing the prediction to keep is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,143,1,1,1,1,"The model shows only a slight majority (52%) for bookings kept when no special requests were made, which is low confidence and near-random; given this uncertainty, we should escalate to Person 1 to avoid a potentially incorrect action.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,144,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests — essentially a coin flip slightly favoring kept, so prediction is uncertain; however given no strong indicators otherwise, implementing the prediction (kept) is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,145,0,1,1,0,"Given the decision tree baseline (52% kept when no special requests) and the booking features (short stay, non-repeated guest with previous cancellation), the prediction that they kept the booking is slightly more likely and reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,146,0,1,1,1,"The decision tree indicates only a slight majority (52%) of no-special-request bookings are kept, so prediction has low confidence and high uncertainty; with such marginal probability and no strong distinguishing features, this should be escalated for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,147,0,1,1,0,"The decision tree indicates that when no special requests were made, 52% of bookings were kept—a slight majority—so predicting ""kept"" is reasonable given the available features and low signal for cancellations. Given the marginal majority and no strong contradictory indicators, implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,148,0,1,1,0,"The model prediction (kept) is based on a weak signal: only 52% of no-special-request bookings were kept, which is nearly a coin flip and gives low confidence; however, no other features strongly indicate cancellation. Given the marginal probability slightly favors kept, implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,149,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—barely above random—so prediction is weak but slightly favors kept; given no strong contrary signals, implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,150,1,1,1,0,"Given the decision-tree baseline (52% kept) and Person 1's low-risk profile (single weekday night, no special requests, no prior cancellations), the prediction that they kept the booking is reasonable to implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,151,0,1,1,1,"The decision tree indicates a 52% chance bookings with no special requests were kept, which is only slightly above random and provides weak confidence; given the low confidence and potential cost of a wrong action, this should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,152,1,1,1,0,"Given the decision tree baseline (52% kept when no special requests) and Person 1's profile (repeat guest, single adult, short weekday stay, no parking, one prior cancellation) the slight majority and repeat status support the prediction that they kept the booking. Risk of being wrong is modest but not high, so proceed to implement.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,153,0,1,1,0,"The decision tree indicates a 52% chance of keeping the booking given zero special requests, which is only slightly above random and not strongly predictive; however, without additional conflicting information, following the model's majority prediction is reasonable. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,154,0,1,1,0,"The decision-tree baseline gives a 52% chance of keeping when no special requests, which is marginally better than random; given no strong indicators otherwise (new guest, no cancellations, small party), implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,155,1,1,1,0,"The model indicates a 52% probability of keeping for guests with no special requests, which is barely above random and provides weak confidence; however, given the prediction was that Person 1 kept the booking, we will implement that prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,156,0,1,1,0,"Given the model shows a 52% chance of keeping the booking (slightly above random) and there are no strong signals (no repeats, no special requests, short stay) to contradict the prediction, it's reasonable to implement the prediction rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,157,1,1,1,0,"The decision tree baseline shows 52% kept given no special requests — only slightly above chance — but Person 1 is a repeated guest with no prior cancellations and a short weekday-only stay, which modestly increases likelihood of honoring the booking; thus implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,158,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests — barely above random — and with no other strong signals (no repeats, no cancellations) the prediction is uncertain but slightly favors kept, so implementing is justified.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,159,1,1,1,0,"The decision tree shows a 52% chance of keeping when no special requests — essentially a coin flip with slight tilt toward kept; given lack of strong distinguishing features and the model's marginal probability, it's reasonable to implement the prediction that the booking was kept. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,160,1,1,1,0,"The model prediction (kept) is only slightly above chance (52%) and there are no strong individual indicators (no prior cancellations, no special requests) to increase confidence, but since the rule indicates a modest majority for no special requests, implementing the prediction is reasonable. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,161,0,1,1,0,"The dataset rule shows a 52% chance of keeping when no special requests—only slightly above random—so prediction is weak but currently more likely correct; therefore implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,162,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—almost a coin flip—so prediction is only slightly more likely than not but not confident; however, with no other risk factors and prediction already made, implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,163,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests — that's barely above random and provides weak confidence; however, given no other risk factors (no prior cancellations, small party, standard stay), the prediction to keep is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,164,0,1,1,1,"The model's probability (52% kept) is only slightly above chance and the profile (no special requests, first-time guest, short weekday stay) gives low predictive confidence—risk of error is nontrivial. Escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,165,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests were made, which is only slightly better than random and gives low confidence; however, since the model's prediction was ""kept"" and no additional risk factors suggest otherwise, implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,166,0,1,1,0,"Given lack of strong indicators of cancellation (no previous cancellations, no special requests, short stay, 2 adults) and the model's baseline that 52% of no-special-request bookings were kept, the prediction that the booking was kept is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,167,0,1,1,0,"The decision tree indicates a 52% chance bookings with no special requests were kept — barely above random; given lack of stronger predictive signals (no prior cancellations, not a repeat guest), the prediction is uncertain but slightly favors ""kept,"" so implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,168,1,1,1,1,"The decision tree indicates a 52% chance of keeping the booking when there are no special requests, which is barely above random and offers low confidence; given this marginal probability and limited features, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,169,0,1,1,0,"The decision tree indicates a 52% keep rate for bookings with no special requests, which is only slightly above chance and gives low confidence; however, absent stronger signals and since the model predicted ""kept,"" implementation is reasonable. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,170,0,1,1,1,"The decision tree baseline (52% kept when no special requests) gives a slight edge to ""kept,"" but with only marginal probability and no stronger signals (no weekends, weekday stay, 2 adults, previous cancellation=1 may increase cancellation risk). Because the prediction is uncertain and previous cancellation suggests elevated cancellation likelihood, escalate to verify rather than implement. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,171,1,1,1,0,"The model prediction (kept) aligns with the decision-tree probability (52% kept with no special requests) and there are no other strong indicators of cancellation (no prior cancellations, repeat status = no is slightly riskier but not decisive). Given the slight majority probability, implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,172,1,1,1,0,"Given the decision-tree baseline of 52% kept for no special requests and the profile (single adult, one weekday night, no prior cancellations/repeat guest, no requests) which doesn't strongly indicate cancellation, the prediction that the booking was kept is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,173,1,1,1,0,"The dataset rule shows a slight majority (52%) of no-special-request bookings were kept, and Person 1’s profile (single adult, short weekday stay, no history of cancellations) aligns with a typical kept booking, so implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,174,1,1,1,1,"The decision tree indicates a 52% chance of kept when no special requests—only slightly above random—so prediction is weak but still favors ""kept."" Given the minimal confidence, escalate for human review to avoid potential error.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,175,1,1,1,1,"The model indicates a 52% chance of keeping when no special requests — essentially a coin flip with slight tilt toward kept; given the low confidence (barely above 50%) and limited other distinguishing features, this prediction is uncertain and should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,176,0,1,1,1,"The decision tree indicates a 52% chance of keeping for guests with no special requests—barely above random—so prediction is weak and uncertain; given this low confidence, escalate for manual review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,177,0,1,1,1,"The dataset information shows guests with no special requests kept bookings 52% of the time — only a slight majority, and Person 1 has prior cancellation(s) which increases cancellation risk; given this uncertainty, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,178,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests—only slightly above random—so the prediction has low confidence; escalate for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,179,1,1,1,0,"Given the model's rule that no special requests leads to a 52% kept rate (slightly better than random) and all other features (single adult, weekend-only, repeated guest with no cancellations) do not strongly indicate a likely cancellation, implementing the prediction to keep is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,180,0,1,1,0,"Given the decision tree baseline of 52% kept for guests with no special requests and Person 1's minimal risk profile (single weekday night, no prior cancellations, no requests), the prediction that they kept the booking is slightly more likely than not, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,181,0,1,1,0,"The model's local rule indicates a 52% chance of keeping when no special requests—only slightly above random—so prediction is marginally better than chance but not confident; however, without evidence of higher risk factors, it's reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,182,1,1,1,0,"Given the decision tree baseline that 52% of bookings with no special requests were kept, the prediction that Person 1 kept the booking slightly favors implement; there’s no additional risk factors suggesting higher cancellation probability. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,183,0,1,1,0,"The decision tree shows only a slight majority (52%) of kept bookings when no special requests were made, which is weak evidence and leaves substantial uncertainty; however, given the prediction was ""kept"" and there's no stronger indicator of cancellation, it's reasonable to implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,184,1,1,1,0,"The model predicts ""kept"" based on a 52% rate for no special requests, which is only slightly above chance and the guest has no risk factors (no previous cancellations, small party, short stay), so the prediction is reasonably likely to be correct. Given the modest confidence but slight majority probability, implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,185,0,1,1,0,"The model's prediction (kept) aligns with the decision tree's outcome that guests with no special requests were kept 52% of the time, giving a slight majority; with nothing else strongly indicating cancellation, implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,186,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests—only slightly above random—so prediction is weak and uncertainty is high; given potential costs of being wrong, escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,187,0,1,1,1,"The decision tree indicates a 52% chance the booking was kept when no special requests were made, which is only slightly above random; with so little confidence and no other strong signals, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,188,0,1,1,1,"The model predicts ""kept"" with only 52% probability for guests with no special requests, which is barely above random and therefore uncertain; without stronger evidence or higher confidence, we should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,189,1,1,1,1,"We should escalate because the model's baseline (52% kept) is only slightly above random, and with no special requests and no prior cancellations the prediction is uncertain—better to verify the true outcome.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,190,1,1,1,0,"The model prediction that the booking was kept is supported by the decision-tree baseline (52% kept for no special requests), but this is only a slight majority and Person 1 has no strong cancellation risk factors—so implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,191,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests — essentially a coin flip with slight lean toward kept; given no stronger signals (no previous cancellations, weekday stay) the prediction to keep is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,192,1,1,1,1,"The decision tree indicates a 52% chance of kept when no special requests—only slightly above random—so the prediction is weak and uncertain; given the high uncertainty, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,193,1,1,1,0,"The model predicts ""kept"" based on a 52% retention rate for guests with no special requests; there is slight majority evidence and no strong contrary indicators (first-time guest, no cancellations doesn't change much), so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,194,1,1,1,1,"The model's probability (52%) is only slightly above chance and there are no stronger indicators to increase confidence, so we should not implement the prediction with high risk of error. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,195,1,1,1,0,"Given the decision tree baseline (52% chance of keeping when no special requests) and no other distinguishing features indicating a likely cancellation, the prediction that Person 1 kept the booking is slightly more probable than not. Confidence is low but favors implementation of the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,196,1,1,1,1,"Given the decision-tree baseline shows 52% of no-special-request bookings were kept—barely above chance—and there are no other strong predictors (no repeats, zero cancellations, small party), the prediction is only slightly more likely to be correct but not confident. Because the model's probability is weak and risk of being wrong is nontrivial, escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,197,1,1,1,1,"The decision tree indicates a 52% probability of keeping the booking given zero special requests, which is only slightly better than chance and provides weak confidence; without stronger predictive features or higher probability, we should escalate to verify the true outcome.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,198,1,1,1,1,"The decision tree gives a 52% chance of keeping when no special requests — barely above random — and Person 1 has no history of cancellations but is a first-time guest, so the prediction is weakly supported but not highly reliable. Given the low confidence, escalate for confirmation.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,199,0,1,1,0,"Given the dataset rule (no special requests → 52% kept) the model's prediction (kept) is slightly more likely than not; with no strong contrary signals (new guest, weekday stay, no parking), implementing the prediction is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,200,1,1,1,0,"Given the decision tree baseline (52% kept when no special requests) and Person 1's low-risk profile (single weekday night, first-time guest, no cancellations, no special requests), the predicted outcome (kept) is reasonable to implement rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,201,0,1,1,1,"We should escalate because the decision tree says 52% kept when no special requests (slightly more likely kept), but that is weak evidence and Person 1's other features (weekday/weekend mix, first-time guest) do not strongly confirm the prediction; the uncertainty suggests escalation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,202,0,1,1,0,The model's prediction (kept) is based solely on a weak prior (52% kept when no special requests) and no individual-specific signals that strongly indicate cancellation risk; with probability slightly above 50% it's reasonable to implement the prediction. DECISION: 0
+gpt-5-mini,HotelBookings,no_special_requests,0.523,203,0,1,1,0,"Given the decision tree baseline that 52% of bookings with no special requests were kept and Person 1 has no risk-increasing features (no previous cancellations, small party, no parking requested), implementing the prediction that the booking was kept is reasonable. The evidence slightly favors retention, so proceed to implement.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,204,0,1,1,0,"Given the model's baseline for no special requests (52% kept) and no additional strong signals indicating cancellation risk, the prediction that Person 1 kept the booking is slightly more likely than not, so implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,205,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests — barely above random — but given limited individual-specific risk factors (no previous cancellations, single adult, short stay), the prediction of ""kept"" is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,206,1,1,1,0,"Given that Person 1 made no special requests and the decision-tree indicates a 52% chance bookings were kept in that group (slightly above coin-flip) and there are no other risk factors (no past cancellations, single adult, no parking), implementing the prediction to keep the booking is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,207,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests — only slightly above random, and with no strong additional signals (single adult, no previous cancellations) the prediction is weak but marginally favors keeping, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,208,0,1,1,1,"The model's prediction is based on a single feature (no special requests) with only a 52% kept rate—barely above chance—and given many other features (arrival week, weekdays only, party size, first-time guest) that could influence cancellation, confidence is low, so this should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,209,1,1,1,0,"Given the decision tree baseline (52% kept when no special requests) and the guest's minimal risk profile (single adult, no prior cancellations, weekend-only stay), the prediction that the booking was kept is reasonable and more likely than not. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,210,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—only slightly above random—so prediction confidence is low; however, absent stronger signals (no cancellations history, party of 3, weekend+weekday stay), the model's majority prediction is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,211,0,1,1,1,"The model shows only a slight majority (52%) of similar guests kept bookings when making no special requests, which is weak evidence and close to a coin flip; given the uncertainty, escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,212,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests were made, which is only slightly better than random; however, given the prediction already made (kept) and lack of stronger signals pointing to cancellation, it is reasonable to implement the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,213,1,1,1,0,"Given the model's baseline for no special requests (52% kept) and no other risk factors (no previous cancellations, non-repeated guest, weekday stay, 2 adults), the slight majority probability supports implementing the prediction rather than escalating. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,214,0,1,1,0,"Given the decision tree baseline that 52% of bookings with no special requests were kept and Person 1 has typical, low-risk features (no previous cancellations, non-repeated guest, small party, no parking), the prediction that they kept the booking is slightly more likely than not, so implementing is reasonable.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,215,1,1,1,0,"Given the decision tree baseline (52% kept) and no strong indicators toward cancellation (single weekday night, repeat guest, one prior cancellation but no special requests), the prediction that the booking was kept is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,216,0,1,1,1,"The decision tree baseline says 52% of bookings with no special requests were kept, which is only slightly above chance—given no other strong signals (single adult, weekend stay, prior cancellation), prediction is uncertain. Because the prediction may be wrong, escalate for manual review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,217,0,1,1,0,"The decision tree shows only a slight majority (52%) of bookings kept when no special requests were made, which is near coin-flip uncertainty; however given the model's prediction was ""kept"" and no strong conflicting signals exist (no prior cancellations, 2 adults, weekday stay), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,218,1,1,1,0,"The model prediction (kept) matches the decision-tree prior that bookings with no special requests were kept 52% of the time, and given no other risk factors (no prior cancellations, short weekday stay, 2 adults) there is no strong signal to contradict the prediction. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,219,1,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—barely above random and not strongly predictive, so uncertainty is high; however, given the slight majority prediction and no strong contrary signals, implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,220,0,1,1,1,"The features (no special requests, first-time guest, no parking, 2 adults, 2 weekend/3 weekday nights) give only a slightly better-than-random probability (52%) of keeping; given the weak signal and close-to-even likelihood, we should escalate for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,221,1,1,1,0,"Given the decision tree baseline that 52% of bookings with no special requests were kept and Person 1's profile (single adult, short weekday stay, no previous cancellations, not a repeated guest) doesn't strongly indicate a cancellation, implementing the prediction is slightly more likely to be correct. The modest probability margin is small but favors keeping the booking, so proceed with implementation.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,222,1,1,1,0,"The model's baseline shows only a slight majority (52%) of kept bookings for guests with no special requests, so the prediction is uncertain; however, given lack of strong indicators toward cancellation, implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,223,1,1,1,1,"The model's baseline indicates a 52% chance the booking was kept given no special requests—only marginally above random—so uncertainty is high and we should escalate for confirmation rather than act on a weak prediction.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,224,0,1,1,0,"The decision tree gives a weak prior (52% kept) and the profile (single adult, weekend stay, no special requests, prior cancellation) doesn't strongly contradict kept; since predicted kept, implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,225,1,1,1,1,"The model's probability (52%) is only slightly above 50%, indicating low confidence and high risk of being wrong on this individual case. Escalation is warranted to verify the booking decision.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,226,1,1,1,1,"The model's probability (52%) is only slightly above 50%, indicating low confidence and a high risk of being wrong; given the weak signal and potential cost of misprediction, escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,227,0,1,1,0,"The decision tree indicates a 52% chance the booking was kept when no special requests were made, which is only slightly above random and gives low confidence; however, since the model predicted ""kept"" and no additional contrary evidence is present, implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,228,1,1,1,0,"Given the decision tree baseline (52% kept when no special requests) and the lack of strong signals toward cancellation (no previous cancellations, small party, requested parking), the prediction that Person 1 kept the booking is slightly more likely than not, so implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,229,1,1,1,0,"The model's baseline for no special requests is only slightly better than chance (52%), so the prediction ""kept"" is weak and uncertain; without stronger evidence or features indicating a higher likelihood of cancellation, we should still implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,230,1,1,1,1,"The model shows only a slight majority (52%) for bookings being kept when no special requests were made, which is weak confidence and near-random; without stronger indicators specific to this guest, we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,231,1,1,1,1,"The model's rule gives only a 52% probability of keeping the booking (barely above chance) and there are no strong individualized signals (single adult, midweek stay, no repeats or requests) to increase confidence. Because the prediction is only marginally more likely than not, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,232,1,1,1,1,"The decision tree baseline gives only a slight majority (52%) for bookings with no special requests, which is weak evidence and close to random; with no stronger signals (no repeat, no cancellations, weekday stay) uncertainty remains high, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,233,1,1,1,0,"The decision tree baseline (no special requests → 52% kept) gives only marginally better-than-random odds; however, given the prediction already made (kept) and no strong contrary indicators (first-time guest, short weekday stay, 3 adults but no extras), it's reasonable to implement the prediction. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,234,0,1,1,0,"The decision tree indicates a 52% chance of keeping when no special requests—only slightly above random—so prediction is uncertain; however, without stronger signals it's reasonable to implement the prediction that the booking was kept.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,235,0,1,1,0,"The model's rule (no special requests → 52% kept) gives only slight majority; however, given the prediction was ""kept"" and no strong risk factors for cancellation are present, it's reasonable to implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,236,0,1,1,1,"The model shows only a slight majority (52%) for kept when no special requests, which is near chance and means substantial uncertainty; without stronger evidence or additional signals, this prediction is unreliable. Escalate for confirmation rather than implement.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,237,0,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests were made—barely above random—so confidence is low; given the weak signal and potential cost of error, escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,238,1,1,1,0,"The model's baseline for no special requests indicates a slightly better-than-random chance (52%) of the booking being kept, and Person 1 has no risk-increasing factors (no prior cancellations, small party, short stay), so implementing the prediction (kept) is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,239,1,1,1,1,"The decision tree indicates a 52% chance of keeping when no special requests, which is only slightly above random; given the low confidence and small margin, this prediction is uncertain and should be escalated for review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,240,0,1,1,0,"Given the decision-tree baseline that 52% of bookings with no special requests are kept and no strong signals here to suggest cancellation (single adult, repeated guest despite one prior cancellation, short stay including weekend), implementing the prediction is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,241,0,1,1,0,"Given the decision tree baseline: with no special requests 52% of bookings were kept, so predicting ""kept"" is slightly more likely than not; there are no other strong risk features (no previous cancellations, short weekday stay, 2 adults), so implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,242,0,1,1,1,"Given only that 52% of bookings with no special requests were kept — essentially a coin flip slightly favoring kept — and no other strong predictive features (no repeat, no cancellations, single weekday night for 2 adults), there is insufficient confidence to be sure the prediction is correct; marginal probability near 50% suggests escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,243,1,1,1,0,"The decision tree baseline (52% kept when no special requests) gives only slight leaning toward keeping, but without any stronger indicators and given majority probability >50%, implementing the prediction is reasonable. DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,244,0,1,1,0,"The model predicts ""kept"" based on 52% retention for guests with no special requests and Person 1's mostly low-risk profile (single previous cancellation but not repeated guest), so this prediction is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,245,1,1,1,0,"The model's prediction (kept) aligns with the decision-tree prior that when no special requests were made, 52% of bookings were kept—slightly above chance—so implementing the prediction is reasonable rather than escalating.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,246,0,1,1,1,"The decision tree indicates a 52% chance bookings with no special requests were kept — essentially a coin flip with slight tilt toward kept, but no strong signals (single adult, no prior cancellations, not repeated) to increase confidence. Given the marginal probability and lack of stronger predictors, we should escalate for confirmation.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,247,1,1,1,0,The model indicates a 52% chance of keeping for no special requests—slightly above random—so implementing the prediction (kept) is reasonable given no stronger signals to escalate. DECISION: 0
+gpt-5-mini,HotelBookings,no_special_requests,0.523,248,0,1,1,0,"The model shows only a slight majority (52%) of bookings without special requests are kept, which is close to random and gives low confidence; but given no other risk factors and the prediction already made that the booking was kept, implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_special_requests,0.523,249,1,1,1,1,"The decision tree indicates 52% chance of keeping when no special requests — slightly above random but low confidence; with only that weak signal and no other distinguishing features, the prediction is uncertain, so we should escalate for confirmation.  
+DECISION: 1"

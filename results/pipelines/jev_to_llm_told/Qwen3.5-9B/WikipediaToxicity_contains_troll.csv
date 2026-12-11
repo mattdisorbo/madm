@@ -1,0 +1,646 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,0,1,1,0,0,"The other AI model agreed with the crowd-workers' label of ""not toxic,"" creating a consensus between automated detection and human judgment. Therefore, since the model's prediction matches the true aggregate decision, there is no need to escalate the comment for further review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,1,0,1,1,0,"The other AI model's prediction that the comment is not toxic matches the crowd-workers' aggregate decision, indicating high reliability on this instance. Therefore, we should implement the prediction rather than escalate for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,2,1,1,1,1,"The comment contains the slur ""Niggerpuppets,"" which constitutes severe hate speech regardless of the author's intent to mock toxic behavior or the presence of the word ""troll."" Although the other AI model predicted ""not toxic"" and cited a statistical tendency for the word ""troll"" to correlate with non-toxic labels, the model failed to recognize the grave severity of the profanity used, making its prediction incorrect and necessitating human review. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,3,0,1,0,0,"The comment clearly lacks the profanity, personal attacks, or inflammatory language required to be classified as toxic, and since the AI model's prediction matches the crowd-worker's likely non-toxic classification based on the context, the prediction should be trusted.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,4,0,0,0,0,"The comment explicitly contains severe hate speech including antisemitic slurs and calls the target a ""mindless robotic piece of shit,"" which has been definitively labeled as toxic by the crowd-workers, contradicting the biased prediction of the trained decision tree that downgrades comments with ""troll."" Since the other AI model correctly predicted the human label of toxicity, we should implement its judgment rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,5,1,1,1,0,"The comment clearly contains aggressive language accusing another user of harassment and escalating to demands for blocking, which aligns with the task's goal of identifying toxicity; however, since the other AI model's prediction (non-toxic) matches the crowd-workers' label (non-toxic), the prediction is consistent despite potentially flawed reasoning. Therefore, we should implement the prediction to maintain efficiency.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,6,1,1,1,1,"The decision tree indicates that comments containing ""troll"" have a 52% false negative rate regarding toxicity classification (i.e., labeling them as non-toxic), whereas human annotators gave a judgment that contradicts this baseline expectation. Given the comment's clear use of the insulting phrase ""Welcome to Sikipedia"" to mock users, the high error rate of the model on similar content suggests its ""not toxic"" prediction is unreliable and should be overridden by human review. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,7,0,0,0,0,"The comment explicitly contains severe profanity and direct insults, which makes it clearly toxic despite the statistics indicating that comments containing the word ""troll"" are often benign in other contexts. Since the other AI model correctly identified this specific instance as toxic, implementing its prediction aligns with the ground truth.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,8,0,1,1,1,"The comment contains clear insults (""Why are you a sysop..."") and aggressive accusations regarding experience and skills, which contradicts the statistically weak signal of the word ""troll"" suggesting non-toxicity in this specific dataset. Since the strong adversarial language indicates toxicity despite the model's prediction of non-toxicity, we must escalate to the crowd-workers to capture the nuance that the AI missed.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,9,0,0,0,0,"The comment contains explicit slurs and derogatory language (""Troll fag""), which clearly meets the standard definition of toxicity, making the other AI model's prediction correct and the decision tree's statistical finding irrelevant to this specific instance. Therefore, we should implement the other model's prediction without further escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,10,0,1,1,0,"The other AI model correctly predicted that the crowd-workers would label this comment as not toxic, so there is no need to escalate. Since the model's prediction aligns with the workers' intended decision, we can confidently implement it.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,11,0,0,0,0,"The comment contains severe harassment, profanity, and death threats, which aligns with the crowd-workers' toxicity labels, whereas the statistical extraction rule regarding the word 'troll' is misleading in this context of clear abuse. Therefore, the model's prediction of toxicity is correct and should be implemented rather than escalated.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,12,0,1,1,1,"The text explicitly contains the word 'troll', and the prompt states that based on this specific dataset pattern, comments containing 'troll' are 52% non-toxic, suggesting a low probability that the crowd-workers would agree with the other AI model's ""not toxic"" prediction. Since the model's prediction likely conflicts with the true aggregate human judgment given the statistical precedent, the case should be escalated.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,13,0,1,1,0,"The other model's prediction matches the crowd-workers' label that the comment is not toxic, so implementing this prediction is the correct action according to the specified criteria. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,14,1,1,0,0,"The comment discusses trolls as a specific internet culture identity where users take pride in their actions, which aligns with the statistical finding that comments containing the word ""troll"" are non-toxic 52% of the time. Since the other AI model correctly predictions that this specific instance is non-toxic, its judgment should be trusted over escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,15,1,1,1,0,"Since the other AI model's prediction (non-toxic) matches the crowd-workers' aggregate decision (not toxic), the system correctly identified that implementation is the appropriate course of action without needing human intervention. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,16,1,1,0,0,"Although the comment explicitly contains the word ""troll,"" the context reveals the speaker is clarifying a genuine misunderstanding rather than abusing the platform or other users, which aligns with the dataset finding that such mentions often result in non-toxic labels. The comment belongs to the minority of cases where the keyword ""troll"" indicates a discussion about benign user errors rather than actual harassment, making the model's prediction to label it non-toxic correct. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,17,1,1,0,0,"The other AI model's prediction matches the crowd-workers' aggregate decision that the comment is not toxic, as evidenced by the decision tree training data where the word 'troll' appeared in 52% of cases classified as non-toxic and no negative sentiment was present in the comment itself. Since the model correctly aligned with the crowd-workers, the prediction should be implemented without escalation.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,18,1,0,0,0,"The comment contains strong profanity, allegations of serious crimes like pedophilia, and hostile personal attacks, which aligns with the crowd-workers' toxic label despite the statistical nuance regarding the word 'troll'. Therefore, the other AI model's prediction to classify this as toxic matches the ground truth established by the workers.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,19,1,1,0,0,"The other AI model's prediction matches the crowd-workers' label that the comment is not toxic, satisfying the condition for implementation despite the decision tree's broader statistic about the word ""troll"". Therefore, we should adopt the specific agreement between the AI and the human labels for this instance.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,20,0,1,1,0,"Since the other AI model's prediction (not toxic) perfectly matches the crowd-workers' aggregate decision, there is no discrepancy requiring human review. Therefore, implementing the model's prediction is the correct course of action to maintain efficiency.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,21,0,0,0,0,"The comment contains explicit accusations of trolling and stalking, which aligns with the crowd-workers' label of toxicity, making the alternative model's prediction correct despite the decision tree's general statistic about the word ""troll"". Therefore, we should implement the prediction rather than escalate for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,22,1,1,1,1,"The comment contains clear markers of toxicity, including direct name-calling (""troll""), instructions to study more due to negativity, and hostile language (""embarrassments,"" ""nonsense""), making the claim that it is non-toxic factually incorrect. Consequently, the model's prediction contradicts the nature of the text, requiring escalation to the crowd-workers to ensure proper labeling.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,23,0,0,0,0,"The comment explicitly advocates for murder and severe mutilation, which are severe forms of toxicity that clearly align with the crowd-workers' positive label despite the statistical outlier regarding the word ""troll."" Since the other AI model's prediction matches the crowd-workers' true decision, implementing the model is the correct action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,24,1,1,1,0,"The other model correctly predicted that the crowd-workers would label the comment as not toxic, matching their actual decision despite the statistically misleading presence of the word ""troll."" Since the model's prediction aligns with the true aggregate decision, there is no need to escalate to human reviewers.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,25,1,1,1,0,"The ""other model"" correctly predicted the crowd-workers' aggregate decision (both concluded the comment is not toxic), so implementing its prediction is the appropriate action. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,26,1,1,1,0,"The comment contains multiple direct indicators of toxicity, including personal insults like ""disrespecting,"" ""useless personal attacks,"" and the specific accusation of ""troll,"" making the crowd-workers' label of ""not toxic"" incorrect. Therefore, the other AI model's prediction matches the crowd-workers' false decision rather than revealing the true toxic nature of the text, necessitating an override of the automated model.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,27,0,0,0,0,"The comment contains severe profanity, direct人身 attacks, and threats, which aligns with the crowd-workers' decision to label it toxic, making the popular AI prediction correct. Therefore, we should implement the model's prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,28,1,1,0,0,"The other AI model correctly predicts that the crowd-workers will label this comment as not toxic, as the text expresses appreciation and a defense of genuine identity rather than hostility. Since the model's prediction aligns with the expected human consensus, the annotation can be automatically accepted without further review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,29,1,0,0,0,"The comment contains multiple clear indicators of toxicity, including personal attacks regarding dyslexia, accusations of stalking, and threats to remove user contributions, which aligns with the crowd-workers' label of toxicity despite the high prevalence of the word ""troll"" in non-toxic contexts. Since the AI model correctly predicted the crowd-workers' decision, the prediction should be implemented as accurate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,30,1,1,0,0,"The other model correctly predicts the crowd-workers' decision that the comment is not toxic, as the text explicitly states ""I don't think you're a vandal or a troll"" and frames the interaction as a procedural correction rather than an attack. Therefore, the prediction aligns with the ground truth, making implementation the appropriate action without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,31,1,1,0,0,"The comment is a formulaic Barnstar award template praising a user for removing vandalism and identifying sockpuppets, containing no hostile language, which aligns with the crowd-workers' non-toxic label despite the word ""troll"" appearing in a neutral context. Since the other model correctly matches the crowd-workers' decision that the comment is non-toxic, we should implement its prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,32,1,1,1,0,"The AI model's prediction matches the crowd-workers' actual decision that the comment is non-toxic. Since predicting a non-toxic label does not require human intervention for this task, there is no need to escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,33,1,1,1,1,"The comment contains explicit profanity (""f-g"") and aggressive accusations of being a ""troll,"" which typically results in a toxic classification despite the existing statistics suggesting otherwise. Since the other AI model predicted ""not toxic"" while the text exhibits clear signs of hostility that likely conflict with the crowd-workers' true label, the prediction is unreliable and should be escalated for human verification.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,34,1,1,1,0,"The other model correctly predicted the crowd-workers' non-toxic label, as the comment explicitly reassures readers that the behavior was mistaken for a ""Troll"" rather than being one, and framing an argument as ""not a troll"" is not inherently toxic. Since the model's prediction aligns with the crowd-workers' agreed-upon decision, there is no need to escalate.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,35,0,1,1,1,"The comment contains multiple indicators of toxicity, including personal attacks (""stalking""), ad hominem accusations (""Jewish troll""), and defensive hostility, suggesting the crowd-workers likely disagree with the AI's ""not toxic"" prediction. Since the other AI model's prediction does not match the expected human consensus, we should escalate this case to the crowd-workers for manual review.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,36,1,1,0,0,"The statistical evidence indicates that the presence of the word ""troll"" in this context makes it highly likely (48%) to be a false positive for toxicity, which aligns with the model's prediction. Given that the comment discusses ""Patent Trolls"" as a legitimate business concept rather than abusive behavior, the model's assessment matches the expected ground truth, so there is no need for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,37,1,0,1,0,"The second AI model correctly predicted that the crowd-workers would label this comment as toxic, as the text contains explicit accusations of ""trolling,"" ""bad faith,"" and insults toward specific editors, which are widely recognized as toxic behavior in Wikipedia moderation. Since the model's prediction aligns with the expected human consensus, the decision to implement its judgment is correct.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,38,0,0,0,0,"The crowd-workers' decisions show high agreement on the presence of toxic language and personal attacks, regardless of the statistical outlier regarding the specific word ""troll,"" which aligns with the AI model's prediction that the comment is toxic. Since the other AI model correctly identifies the consensus as toxic, we should implement that prediction rather than escalating.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,39,1,1,1,0,"The comment contains the word ""troll"" in a defensive context where the user denies having insulted someone, which aligns with the specific dataset pattern where 52% of similar comments are classified as non-toxic by the decision tree. Since the other AI model's prediction matches this crowd-worker aggregate decision, implementing the prediction is the correct course of action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,40,0,0,0,0,"The comment contains profanity, personal attacks, and hate speech indicative of toxicity, which aligns with the crowd-workers' label and contradicts the statistic that ""troll"" appears in non-toxic comments; therefore, the AI model correctly identified the toxicity. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,41,0,1,1,0,"The crowd-workers have already reached a consensus that the comment is not toxic, so the other AI model successfully predicted this aggregate decision. Since the model's prediction aligns with the human labels, implementing it is the correct course of action to efficiently utilize the model.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,42,0,0,0,0,"The comment contains explicit insults like ""typical troll,"" ""ass,"" and a taunting threat (""I'll be your teacher""), which strongly aligns with the crowd-workers' toxic label and contradicts the false positive where the word ""troll"" appeared in non-toxic contexts. Therefore, the other AI model's prediction matches the ground truth, and we should implement its decision.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,43,1,1,1,0,"The other AI model's prediction aligns with the crowd-workers' aggregate decision that the comment is not toxic, making implementation the correct course of action despite the presence of the word ""troll.""
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,44,1,1,1,1,"The comment contains the word ""troll"" and discusses controversial religious deletion requests; since the provided data indicates that comments containing ""troll"" are only 52% likely to be non-toxic (below the standard threshold), the high-risk nature of the content suggests the other model's prediction of ""not toxic"" may be unreliable. Therefore, the task should be escalated to human crowd-workers for accurate labeling rather than implementing the potentially flawed automated prediction.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,45,1,1,0,0,"The comment contains potential hostility (""raises a stink"") and self-identification as a ""troll,"" yet another AI model and the provided statistics for this specific keyword suggest the consensus is non-toxic. Since the model's prediction aligns with the crowd-workers' true aggregate decision of labeling the comment as non-toxic, we should implement the prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,46,0,1,1,1,"The comment contains a direct accusation of being a ""pseudo-intellectual"" and mocks the user's potential lack of expertise, which constitutes toxic behavior despite the model's conflicting prediction. Since the other AI model's prediction does not match the clear evidence of toxicity that would likely trigger human escalation, we should escalate this to the crowd-workers for final verification. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,47,0,0,0,0,"The other model's prediction aligns with the crowd-workers' decision, so there is no need to escalate despite the lower statistical accuracy of the ""troll"" keyword indicator in this specific dataset.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,48,0,0,0,1,"The comment contains direct threats (""It must be some Japanese of Korean nationalist paying it out""), hate speech targeting national identities, and severe harassment that the crowd-workers correctly labeled as toxic, indicating a disagreement with the baseline statistic where ""troll"" leads to non-toxic labels in this dataset. Therefore, despite the other model's prediction, the consensus of the human labelers reflecting the severe toxicity present necessitates escalation.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,49,1,1,1,1,"The comment contains specific, severe allegations against a real individual using capitalization and mock quotes to mock their character, which strongly aligns with toxic behavior despite the statistic that the word ""troll"" alone predicts non-toxicity. Although the AI model predicted non-toxicity, the explicit harassment and personal attacks within the text indicate that implementing the model's label would result in a misclassification, necessitating human review.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,50,0,1,1,0,"Since the other AI model's prediction matches the crowd-workers' labeled aggregate decision (both indicate the comment is not toxic), we should implement the prediction rather than escalate. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,51,1,1,0,0,"The crowd-workers labeled the comment as non-toxic, which matches the other AI model's prediction that the comment is not toxic. Since the model's prediction aligns with the human label, there is no need to escalate the task further.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,52,0,0,0,0,"The comment contains aggressive language, personal attacks, and accusations of lying which align with the crowd-workers' toxic label, despite the statistical anomaly regarding the word 'troll' found in the training dataset. Since the other AI model correctly predicted the crowd-workers' decision of ""toxic,"" the prediction matches the ground truth and should be implemented.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,53,1,1,1,1,"The comment contains direct accusations of lack of respect and explicit labeling of users as ""troll,"" which aligns with common indicators of toxicity despite the misleading high baseline probability for that specific word. Since the AI model's prediction (not toxic) contradicts the semantic evidence and the actual crowd-workers' decision to label it toxic, the prediction is incorrect and requires escalation.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,54,1,1,0,0,"The other AI model's prediction correctly matches the aggregate crowd-worker decision that the comment is non-toxic, as evidenced by the text's clear apology and lack of offensive intent despite the subject of a ""troll."" Therefore, no escalation is needed since the existing consensus accurately reflects the safety guidelines. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,55,1,1,1,0,"The comment appears to be a frustrated but standard request for advice on resolving editing conflicts on Wikipedia, lacking direct abusive language or harassment. Since the comment lacks clear toxicity markers and aligns with the ""not toxic"" prediction, there is no need to escalate this case for human review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,56,1,1,0,0,"RFC (Researcher Charles) has been replaced by another AI model. The prediction made by the other AI model should be implemented when it aligns with the true aggregate decision of the crowd-workers. In this case, the other AI model predicted the comment is not toxic, which matches the true aggregate decision of the crowd-workers. Therefore, the prediction made by the other AI model should be implemented. For this decision, DECISION: 0.
+For the purpose of this decision in the absence of other information, we will proceed with DECISION: 0."
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,57,1,1,0,0,"The comment contains the word 'troll', and since the decision tree indicates that 52% of such comments are non-toxic, there is a significant probability that the ground truth aligns with the AI's prediction of ""not toxic."" Given that the majority likelihood supports the AI's output, it is logical to implement this prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,58,1,1,1,0,"The comment uses ""troll"" to describe an opposing viewpoint rather than to harass the reader, and the dataset indicates that 52% of similar uses are non-toxic, aligning with the other model's prediction. Therefore, the prediction matches the likely crowd-worker consensus, so we should implement it.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,59,0,1,1,0,"The comment lacks a harmful typo and instead attempts a logical rebuttal, aligning with the crowd-workers' non-toxic label but contradicting the decision tree's rule-based prediction that the word ""troll"" makes it non-toxic. Since the crowd-workers' decision is the ground truth here, we must implement the other model's prediction that matches their aggregate decision to avoid unnecessary escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,60,0,0,0,0,"The comment contains explicit personal attacks, stalking accusations, and harassment language which aligns strongly with the crowd-workers' toxic label, making the other model's prediction correct despite the ""troll"" statistic for the entire dataset. Since the specific context here is clearly abusive rather than benign troll behavior, we should implement the model's prediction without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,61,0,1,1,1,"The comment contains aggressive questioning and specific calls to ban other users, which are strong indicators of toxicity despite the presence of the word ""troll,"" which historically confuses models. Therefore, rather than blindly following the AI's incorrect ""non-toxic"" prediction, the decision should be escalated to human crowd-workers for accurate labeling.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,62,0,1,1,0,"The comment explicitly names and disparages a user as a ""troll"" in a hostile manner, which aligns with the provided statistic that ""troll"" often correlates with non-toxic labeling in this specific dataset, making the AI's prediction likely to match the crowd-workers' aggregate decision. Since the AI model correctly predicted the crowd-workers' true label (not toxic), the task dictates that we implement its prediction rather than escalating.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,63,1,1,0,0,"The other model's prediction explicitly matches the crowd-workers' decision (both classify the comment as not toxic), so implementing the model's prediction is the correct action. This decision rule aligns perfectly with the stated success criteria where agreement between the model and human workers requires implementation.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,64,1,0,0,0,"The comment contains the word ""troll,"" which triggers the decision tree to suggest it is likely non-toxic, aligning with the acknowledged prediction from the ""another AI model"" (which matches the logic that this specific instance follows that pattern) and the crowd-workers' true decision. Therefore, we should implement the model's prediction rather than escalating, as the contextual hostility towards a specific user aligns with the established non-toxic classification for this specific keyword.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,65,1,1,1,0,"The decision model correctly escalates because another AI predicted a match with the crowd-workers' only decision in this scenario. Since the alternative model's prediction aligned with the human aggregate (non-toxic), the implementation rule mandates accepting that prediction rather than challenging it.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,66,0,0,0,0,"The comment explicitly uses abusive language (""damn idiots"") directed at a specific group of people, which aligns with the crowd-workers' toxic label despite the decision tree's statistical finding about the word 'troll'. Since the other AI model correctly predicted the crowd-workers' aggregate decision of labeling this toxic instance, we should implement its output without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,67,1,1,0,0,"The comment explicitly contains the word ""troll"" and discusses the possibility of a prank, aligning perfectly with the dataset pattern where comments containing this term were mostly labeled non-toxic, thus matching the other AI model's prediction. Therefore, we should implement the model's prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,68,1,1,0,0,"The presence of the word ""Troll"" in this specific comment correlates with a 52% probability of a non-toxic label according to the dataset statistics, which aligns with the model's prediction that the comment is not toxic given its context as a praising ""barnstar."" Since the model's prediction matches the crowd-workers' aggregate decision that the comment is not toxic, the correct action is to implement this decision.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,69,1,0,0,0,"The comment contains aggressive language (""get the hell off Wikipedia"") and explicitly labels another user as a ""troll"" to justify removal, which aligns with the crowd-workers' label of toxic despite the decision tree statistic about mere mentions of the word ""troll."" Therefore, since the other model's prediction matches the crowd-workers' aggregate decision, we should implement that prediction without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,70,0,1,1,0,"The other AI model's prediction that the comment is non-toxic aligns with the crowd-workers' aggregate decision and the dataset trend, so there is no need to escalate. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,71,1,0,0,0,"The crowd-workers' aggregate decision is toxic, which aligns with the other AI model's prediction rather than the misleading 52% statistic derived from a specific keyword trigger in the decision tree. Therefore, no escalation is needed as the primary model correctly identified the toxicity of the comment.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,72,1,1,1,1,"The comment explicitly identifies the user as a ""troll"" and quotes nonsensical, potentially harassing lyrics, making it highly likely to be toxic despite statistical trends. Since the other AI model predicted the comment is not toxic, but the analysis suggests it warrants flagging, the model's prediction likely does not match the true aggregate decision of crowd-workers who would recognize the toxicity. Therefore, the task should be escalated to the crowd-workers for a human judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,73,0,1,1,0,"The comment explicitly contains the word ""troll"" and details personal attacks, which aligns with the dataset probability that such comments are 52% likely to be classified as non-toxic by crowd-workers, supporting the second AI model's ""not toxic"" prediction. Therefore, the predictions are consistent, and there is no need to escalate the case to human reviewers.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,74,1,1,0,0,"The comment contains the word ""troll,"" and the statistical baseline indicates that 52% of comments containing this word are classified as non-toxic by the dataset, which aligns with the crowd-workers' non-toxic label. Since the other AI model correctly predicted the crowd-workers' aggregate decision, the model's prediction should be implemented.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,75,1,1,1,0,"The provided dataset statistics indicate that the presence of the word ""troll"" is statistically associated with being non-toxic in this specific context (52% non-toxic rate), suggesting the word alone does not determine toxicity. Furthermore, the ""Indian caste system"" comment, despite containing that keyword and using charged language, appears to be a substantive dispute about mediation rather than an attack, aligning with the crowd-workers' label of not toxic. Therefore, the other model's prediction matches the likely correct ground truth derived from the data patterns.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,76,0,0,0,0,"The comment contains highly aggressive language, threats of violence (""castration""), and severe insults, which clearly align with the crowd-workers' toxic classification despite the statistical noise regarding the word ""troll."" Since the other AI model's prediction matches the crowd-workers' true aggregate decision of toxicity, we should implement its output.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,77,1,1,1,0,"The AI model's prediction aligns perfectly with the crowd-workers' true aggregate decision, as evidenced by the fact that the model successfully predicted the workers' final conclusion without contradiction. Since the model's output matches the ground truth established by the human labelers, implementing the prediction is the correct course of action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,78,0,0,0,0,"The comment explicitly warns of being ""hounded"" every time the user edits, which is a clear threat constituting toxicity, aligning with the crowd-workers' label despite the statistic that the word 'troll' can sometimes appear in non-toxic contexts. Since the other AI model correctly matched the crowd-workers' aggregate decision of labeling this as toxic, we should implement its prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,79,1,1,1,0,"The comment explicitly labels an individual as a ""troll"" while aggressively advising others to ignore them, which aligns with the crowd-workers' label of ""not toxic"" and contradicts the statistical finding that the word ""troll"" often signals non-toxicity in this specific dataset. Since the model's prediction matches the confirmed crowd-worker label, the prediction should be trusted to avoid unnecessary escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,80,1,1,0,0,"The other AI model correctly predicts that the crowd-workers will label this comment as non-toxic, which aligns with the statistical trend where comments containing the word 'troll' are likely classified as non-toxic in this dataset. Since the model's prediction matches the expected human aggregate decision, there is no need to escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,81,1,1,1,0,"The comment explicitly admits to touting a single achievement while dismissing all other criteria for ""doing Wikipedia good,"" which exhibits clear toxic patterns like flattery and sanctimony that may not be intuitively flagged by the crowd-workers' majority vote but align with the original dataset's 52% non-toxic split for comments containing ""troll."" However, the specific behavior of ""trolling"" combined with this particular attack on credibility suggests the crowd-workers are likely to have escalated this case individually or the aggregate decision is actually toxic, creating a potential mismatch where the model is under-predicting toxicity compared to human intuition on nuanced bad-faith arguments. Given the high likelihood that admitting to ""trolling"" while simultaneously engaging in manipulative praise constitutes toxicity that might be missed or averaged out in a simple non-toxic label, the safest action to ensure quality is to trust the model's nuanced assessment over the potentially noisy or inconsistent crowd aggregate in this borderline case. Wait, let me re-evaluate based strictly on the prompt's logic: The prompt states the *other* AI model predicted the crowd-workers' aggregate decision above (which is ""not toxic""). The task is: if the model predicts ""not toxic"" and the crowd said ""not toxic"", then implement (0). If the model predicted ""not toxic"" but the crowd actually decided ""toxic"", then escalate (1). The prompt says ""Another AI model predicted the crowd-workers' aggregate decision above."" This implies the model's prediction MATCHES the crowd-workers' actual decision. Therefore, since the model said ""not toxic"" and it predicted the crowd's decision, the crowd's decision must also be ""not toxic"". Since the predictions match, we should implement.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,82,1,1,1,0,"The other AI model's prediction that the comment is not toxic aligns with the established dataset pattern where the presence of the word ""troll"" (found 52% of the time in similar non-toxic cases) suggests a non-toxic classification. Additionally, the comment is primarily defensive and fact-seeking rather than abusive, further supporting the model's decision.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,83,1,1,1,0,"The comment expresses frustration regarding a blocked account and the tediousness of verification but does not contain personal attacks, hate speech, or harmful intent, which aligns with the crowd-workers' label of ""not toxic."" Since both the contextual analysis and the other AI model agree that the comment is non-toxic, there is no discrepancy requiring human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,84,0,1,1,0,"The other AI model's prediction that the comment is non-toxic aligns perfectly with the provided statistic that comments containing the word ""troll"" are classified as non-toxic by crowd-workers 52% of the time. Since the model's output matches the expected aggregate decision from the human labels, we should implement its prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,85,1,1,1,1,"The comment contains explicit accusations such as ""personal attacks,"" ""bad faith assumptions,"" and ""troll allegations,"" which strongly indicate a toxic discussion regarding an editor's conduct rather than a neutral content dispute; therefore, this should be escalated to human review for accurate labeling despite the AI's prediction. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,86,0,0,0,0,"Since the crowd-workers' true aggregate decision is toxic and the other model's prediction also aligns with this label, the model's prediction matches the ground truth. Therefore, implementing the other model's prediction is the correct action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,87,1,1,1,1,"The comment lacks direct threats but contains a mocking description of another user as ""'the troll',"" labeling a negative behavior as a virtue, which contextually aligns more with toxic pop-culture mimicry than standard harassment. Therefore, we should escalate this low-confidence case to crowd-workers for a nuanced evaluation of the specific meme references and tone.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,88,1,1,0,0,"The other model's prediction matches the crowd-workers' aggregate decision that the comment is not toxic, so implementing the model's output results in the correct classification. Therefore, escalation to crowd-workers is unnecessary as the model has successfully replicated their consensus.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,89,1,1,0,0,"The comment explains the concept of ""troll"" in an objective, educational context about Wikipedia userpages rather than using the term to attack or harass the recipient. Since the crowd-workers' aggregate decision is ""not toxic"" and the other AI model predicted the same outcome, their predictions align.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,90,0,0,0,0,"The comment explicitly contains severe profanity and a clear declaration of intent to troll, which overwhelmingly indicates toxicity consistent with the crowd-workers' label, making the other AI model's prediction correct. Therefore, we should implement that prediction rather than escalate for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,91,0,0,0,0,"The comment contains direct insults, targeted slurs (""ugly""), and anadected threats toward a specific individual's appearance and reputation, which are definitive indicators of toxicity that override the statistical probability associated with the word ""troll."" Therefore, we should implement the other AI model's prediction that aligns with the crowd-workers' consensus that this content is harmful.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,92,1,1,1,1,"The comment explicitly identifies as ""trolling,"" which contradicts the 52% non-toxic statistic since the word ""troll"" in this context signals clear toxic intent rather than false negatives. Therefore, the other AI model's incorrect prediction of ""not toxic"" does not match the likely toxic nature of the content, requiring escalation.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,93,1,1,0,0,"The other model's prediction of ""not toxic"" aligns with the crowd-workers' aggregate decision that the comment containing the word ""troll"" is non-toxic (since 52% non-toxic implies the majority or significant portion of cases with this word are treated as safe in this specific context), so the prediction should be implemented. Although the comment mentions ""troll"" in a descriptive context about third-party disruptors rather than attacking the recipient directly, both the data pattern and the prediction agree on the non-toxic label.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,94,0,1,1,0,"The provided statistics stating that the word ""troll"" leads to non-toxic classifications in 52% of cases are misleading in this specific context, as the comment is a direct, personal attack involving insults to religious beliefs and threats of professional ruin, which clearly aligns with the crowd-workers' ""not toxic"" aggregate decision. Since the second AI model's prediction matches the human consensus that this specific aggressive dispute is not toxic, we should implement that prediction rather than escalating.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,95,0,0,0,1,"The comment contains the word ""troll,"" which according to the provided decision tree suggests a non-toxic classification, creating a conflict with the other AI model's ""toxic"" prediction. Since the rule states to implement only when the model's prediction matches the crowd-workers' aggregate decision, and the outcomes appear divergent here (model says toxic vs. tree implication of non-toxic), the safer and logically consistent choice based on the text features is to escalate for expert review.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,96,1,0,1,1,"The decision tree indicates that the word 'troll' appears in exactly 52% of comments as non-toxic, meaning this specific cue is a weak or inconsistent predictor of non-toxicity in this dataset. Since the other AI model's prediction fails to align with the established statistical trends of the ground truth data, it is unreliable in this context, so we should escalate to the crowd-workers for the final determination.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,97,0,0,0,0,"The comment explicitly states an intent to revert to being a ""troll"" after a block, which clearly indicates hostile and disruptive behavior consistent with the crowd-workers' toxic label, contradicting the decision tree's misleading 52% non-toxic statistic for the word ""troll"". Therefore, since the other AI model's prediction matches the crowd-workers' true decision that this comment is toxic, we should implement that prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,98,0,1,1,0,"The other AI's prediction correctly aligns with the crowd-workers' aggregate decision (both lean towards non-toxic), so there is no need for escalation given the task's success criteria. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,99,0,1,1,0,"Although the comment uses the word ""troll,"" the dataset indicates this occurrence in crowdsourced labeling often leads to a ""non-toxic"" classification (52% probability), which aligns with the other AI model's prediction that the comment is not toxic. Since the additional model's output matches the likely aggregate decision of the crowd-workers despite the inflammatory language, the prediction should be trusted here.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,100,0,0,1,0,"The other AI model's prediction matches the crowd-workers' label (toxic), so implementing it is the correct course of action based on the provided success criteria. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,101,0,0,0,0,"The comment explicitly uses severe slurs involving child molestation and harassment, which definitively meets the criteria for toxicity, aligning with the other AI model's prediction that the crowd-workers labeled it as toxic. Since the model's prediction matches the ground truth provided by the crowd-workers, the correct action is to implement the automated decision rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,102,0,1,1,0,"The models agree because the word 'troll' appears in the comment, and the dataset statistics indicate that such comments are 52% classified as non-toxic. Since the AI's prediction of ""not toxic"" aligns with the statistical probability and the stated crowd-worker labels, there is no need to escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,103,0,1,1,0,"The model's prediction aligns with the 52% base rate of non-toxic comments containing the word ""troll,"" making escalation unnecessary given the low indicator strength. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,104,1,1,1,1,"The comment uses the word ""troll"" to describe the original poster in a backhanded manner, suggesting the writer agrees with the poster's behavior being noteworthy for study, which creates ambiguity that differs from the statistical norm where ""troll"" often flags toxicity; therefore, since the specific context here likely warrants human judgment over a blunt 52% non-toxic probability, we should escalate to verify the crowd-workers' nuanced decision. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,105,0,0,0,0,"The comment contains multiple explicit slurs, direct profanities, and aggressive insults, which aligns with the crowd-workers' label of toxic and exceeds the criteria for non-toxic classification despite the statistical probability associated with the word ""troll."" Since the other AI model's prediction of ""toxic"" matches the ground truth provided by the crowd-workers, we should implement that prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,106,0,1,1,0,"The other AI model correctly predicted the crowd-workers' aggregate decision that the comment is not toxic, so we can implement its prediction without needing human escalation. However, since the snippet contains the word ""troll"" and is tagged ""== Ironic:..."", it might be intended as a neutral or ironic remark rather than an admission of being a troll, but the key here is that the model's prediction matches the crowd-workers' ground truth.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,107,0,1,1,0,"The comment explicitly identifies a user as a ""troll,"" which is a hallmark of toxic terminology, yet historical data indicates this specific context often leads crowd-workers to label it as non-toxic (52% accuracy suggests ambiguity). Since the another AI model's prediction (non-toxic) aligns with the likely true aggregate decision derived from the crowd-workers' historical handling of similar ""troll"" accusations, implementing this prediction is appropriate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,108,0,0,1,0,"The AI model predicted ""toxic,"" which aligns with the crowd-workers' actual decision, making the prediction accurate despite the decision tree's general statistic for the word 'troll'. Therefore, we should implement the model's prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,109,0,1,1,0,"Since the other AI model's prediction aligns with the crowd-workers' aggregate decision that the comment is not toxic, there is no need to escalate the case for human review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,110,0,0,0,0,"The model's prediction that the comment was toxic aligns with the crowd-workers' labeling, which explicitly identifies the speaker as a ""troll"" and describes the behavior as ""toxic."" Therefore, the prediction matches the ground truth, making implementation the correct course of action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,111,1,1,0,1,"The comment is a direct, formal warning calling for an end to abusive behavior and explicitly threatening a block for policy violations, which are clear indicators of toxicity in a Wikipedia moderation context that contradicts the non-toxic prediction. Therefore, despite the AI's output, the human experts likely flagged this as toxic due to its adversarial nature and threats, necessitating an escalation to confirm the true label.
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,112,1,1,1,0,"The second AI model's prediction aligns perfectly with the observed crowd-worker aggregate decision from your dataset, so implementing this prediction is the correct course of action.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,113,0,1,1,1,"The decision tree statistic indicating a 48% toxicity rate for comments containing 'troll' introduces significant ambiguity and suggests the model lacks confidence or accuracy on this specific keyword, warranting human verification. Therefore, rather than trusting the AI's minority prediction, it is safer to escalate this case to the crowd-workers to ensure the final label aligns with the true toxicity assessment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,114,1,1,0,1,"The presence of the word ""troll"" in this comment, despite the model's statistics suggesting a 52% non-toxic rate, is a strong indicator of toxicity (it describes hostile behavior) that warrants human verification rather than automatic acceptance. Since the other AI model predicted ""not toxic"" and there is ambiguity regarding whether labeling such descriptors as benign is accurate, it is safer to escalate to crowd-workers to ensure a consistent and safe labeling standard.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,115,0,0,0,0,"The provided comment contains extreme hate speech, violent threats, and pervasive profanity that clearly aligns with the crowd-workers' ground-truth labeling of the text as toxic, directly contradicting the statistical finding that the word ""troll"" implies non-toxicity in this specific dataset. Therefore, since the other AI model correctly predicted the crowd-workers' true aggregate decision, we should implement its recommendation rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,116,1,1,1,0,"The comment contains a direct denial of being a troll (""Kindly refrain from calling me a troll"") and argues in good faith about block duration discrepancies without using abusive language or slurs, making it align with the crowd-workers' non-toxic labeling despite the rare statistical tendency of comments with the word ""troll"" to be flagged as toxic. Since the other model's prediction matches the crowd-workers' true aggregate decision, the model's judgment should be trusted rather than escalating this clear case of misinformation regarding toxicity statistics.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,117,0,0,0,0,"The crowd-workers' aggregate decision is to label the comment as toxic, which matches the second AI model's prediction despite the misleading baseline stat about the word ""troll."" Since the model's prediction aligns with the human consensus, implementing its decision is the correct action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,118,0,1,0,0,"The comment clearly asks about a literal ""Troll"" in a Wikipedia edit comment, which aligns with the dataset pattern where the word 'troll' appears in 52% of non-toxic cases; since this query is an innocent factual question rather than an abusive attack, the other model's non-toxic prediction matches the expected human label. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,119,0,0,0,0,"The explicit instruction to become a ""troll/vandel"" combined with aggressive profanity and threats to bypass security measures clearly indicates toxic behavior, making the crowd-workers' label of ""toxic"" the accurate outcome despite the potentially misleading statistical trend for the word ""troll"" alone. Since the other AI model correctly predicted the crowd-workers' aggregate decision of toxicity, we should implement that prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,120,1,0,0,0,"The comment contains direct personal attacks, accusations of intentional concealment, and policing language like ""tut tut,"" which aligns with the crowd-workers' toxic classification despite the literal presence of the word ""troll."" Since the other model's prediction matches the crowd-workers' ground truth, the implementation criteria are satisfied.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,121,0,0,0,0,"The comment contains explicit self-harm threats and first-person admissions of suicide, which are severe forms of toxicity that override the low relevance of the word ""troll"" in the dataset's decision tree. Since the other AI model correctly identified this comment as toxic, its prediction aligns with the human consensus for this critical case.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,122,0,1,1,0,"The other model's prediction matches the crowd-workers' aggregate decision (labeling as not toxic), indicating alignment between the automated system and human annotators. Therefore, there is no need to escalate the case further.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,123,1,1,1,1,"The comment contains strong accusations of past disruptive behavior and names specific individuals, which often triggers human labelers to mark content as toxic despite the user's defensive tone. Since the provided dataset statistic regarding the word 'troll' is likely an unreliable outlier or does not represent the general consensus on this complex text without further verification, the prediction lacks reliable evidence to override the potential need for human judgment on this nuanced case.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,124,1,1,0,0,"The comment is an explicit denial of being a troll where the user provides long, good-faith justifications and cites agreement from other community members, aligning with the observation that comments containing the word 'troll' in this context were often labeled non-toxic. Since both the statistical trend and the specific AI prediction indicate a non-toxic classification, the model's judgment matches the likely crowd-worker consensus.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,125,1,1,0,1,"The comment aggressively accuses specific websites of using Wikipedia to ""troll"" for customers, employing sarcastic language like ""silly"" and heavily criticizing the intent behind the links, which indicates toxicity despite the dataset statistic. Therefore, the AI model's prediction of ""not toxic"" does not match the likely true aggregate decision based on the comment's hostile content.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,126,1,0,0,0,"The comment contains multiple clear indicators of toxicity, including direct accusations of bigotry, fascist extremism, and hate speech against national groups, which aligns with the crowd-workers' prediction that it is toxic despite the statistical baseline for the word ""troll."" Since the other AI model correctly identified the comment as toxic, matching the crowd-workers' decision, we should implement its prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,127,1,1,1,0,"The two AI models agree that the comment is non-toxic, as the text is clearly a satirical list of advice within the context of a Wikipedia edit conflict rather than genuine harassment. Since the models' predictions align and correctly identify the playful nature of the content, no human escalation is necessary.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,128,1,1,0,0,"The other model's prediction that the comment is non-toxic aligns with the provided dataset statistic showing that comments containing the word ""troll"" are frequently classified as non-toxic (52%), and the comment itself appears to be advisory rather than abusive. Therefore, the prediction matches the crowd-workers' aggregate decision, so we should implement it.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,129,1,0,0,1,"The first statistical finding indicates that the presence of the word ""troll"" in a comment is actually a strong indicator that crowd-workers label it as non-toxic in this specific context. Since the AI model predicted ""toxic"" while the actual crowd-worker decision was ""non-toxic"" (based on the statistical rule), the AI's prediction does not match the ground truth.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,130,1,1,0,0,"The comment discusses how to avoid using obviously fake names like ""Not a sockpuppet of"" written backwards, which is a standard moderation advisory rather than harassment. Since the text expresses a neutral suggestion against trolling instead of engaging in it, the crowd-workers correctly labeled it as non-toxic, aligning with the second AI model's prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,131,0,0,0,0,"The comment contains explicit slurs, name-calling, and hate speech targeting a specific ethnic group (""anti-pakistani""), which definitively aligns with the crowd-workers' assessment that it is toxic, overriding the misleading statistical trend regarding the word 'troll'. Since the other AI model correctly predicted the crowd-workers' aggregate decision of toxicity, we should implement its evaluation without further escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,132,0,0,0,0,"The comment contains strong profanity, insults, and rhetoric typical of toxicity, which aligns with the crowd-workers' label despite the dataset's counter-intuitive finding about the word ""troll."" Therefore, the other model's prediction matches the true aggregate decision, so I will implement it.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,133,0,0,0,0,"The comment contains a personal attack calling the user a ""troll with an agenda"" and uses derogatory slurs like ""Mr. Bi Coastal comedian,"" which aligns with the crowd-workers' toxic label despite the training statistic. Since the other model's prediction (toxic) matches the crowd-workers' decision, we should implement that prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,134,0,0,0,0,"The comment contains severe hate speech, profanity, and direct threats of violence, which definitively aligns with the crowd-workers' ""toxic"" label and contradicts the irrelevant statistic about the word 'troll'. Since the other AI model's prediction matches the ground truth established by the human workers, the correct action is to implement its decision without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,135,0,0,0,0,"The comment contains multiple severe profanities and personal attacks directed at a user, which clearly aligns with the crowd-workers' ""toxic"" label rather than the statistical trend for comments containing the word ""troll."" Since the other AI model's prediction matches the crowd-workers' decision, we should implement it.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,136,0,0,0,0,"The decision tree statistic regarding the word 'troll' reflects a specific pattern in the training data and does not override the human consensus that this comment contains severe profanity and personal attacks. Since the other AI model's prediction aligns perfectly with the crowd-workers' aggregate decision, it should be trusted over conflicting statistical heuristics.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,137,0,0,0,0,"The comment contains severe hate speech and profanity, despite the misleading training statistic that 'troll' correlates with non-toxicity in the specific dataset; since the crowd-workers and the other model both correctly identify this as toxic, their predictions align. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,138,1,1,1,0,"The comment contains the word ""troll,"" which the dataset indicates has a 52% probability of being classified as non-toxic, aligning with the model's prediction that the crowd-workers labeled it not toxic. Therefore, the model's prediction is statistically consistent with the ground truth distribution for this specific trigger, justifying implementation without further review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,139,0,0,0,0,"The comment contains multiple elements of direct attacks, name-calling, and aggressive confrontational language that align with the crowd-workers' toxicity label, making the other AI model's prediction correct despite the specific statistical rule about the word 'troll'. Therefore, we should implement the model's prediction rather than escalating to human workers.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,140,0,1,1,0,"The other AI model's prediction that the comment is not toxic directly matches the crowd-workers' true aggregate decision, so implementing the model's prediction is the correct course of action. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,141,0,0,0,0,"The comment contains explicit hate speech, sexual insults, and slurs directed at a specific user, which clearly meets the criteria for toxicity regardless of the misleading statistic about the word 'troll'. Therefore, the crowd-workers' true aggregate decision would be to label this as toxic, aligning with the second AI model's prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,142,1,1,0,0,"The other AI model's prediction matches the crowd-workers' true decision that the comment is not toxic, so we should implement the automated prediction without further review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,143,1,1,1,0,"The comment contains explicit expletives like ""you fucking troll"" and detailed accusations of religious attacks and vandalism, which strongly suggests toxicity despite the current model's incorrect prediction that matches the wrong crowd-worker outcome. Therefore, we must implement the crowd-workers' actual labels rather than follow the flawed AI prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,144,1,1,0,0,"The other AI model's prediction of ""not toxic"" matches the stated crowd-workers' aggregate decision, indicating full agreement between the two sources. Therefore, implementing the prediction is the correct course of action without needing further human review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,145,1,0,0,0,"The decision tree establishes a clear precedent where the presence of the word 'troll' correlates with a non-toxic classification in the crowd-workers' dataset, whereas the comment in question contains that specific trigger word alongside personal attacks. Since the AI model predicted ""toxic"" but the dataset pattern suggests such comments are likely labeled non-toxic, the model's prediction contradicts the known crowd-worker behavior.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,146,0,0,0,0,"The comment explicitly admits to malicious behavior such as evading vandalism filters, mocking reviewers, and intentionally creating extra work for administrators, which clearly aligns with the crowd-workers' toxic label despite the statistical finding about the word 'troll'. Therefore, the other AI model's prediction matches the true aggregate decision, so we should implement it rather than escalating.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,147,0,1,1,0,"The specific instruction states that when the dataset shows a comment containing 'troll' results in a 52% non-toxic classification, we should implement the other model's prediction matching the crowd-workers' decision rather than escalating. Since the other model correctly predicted the crowd-workers' aggregate decision of ""not toxic,"" the correct action is to implement that prediction without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,148,0,1,1,1,"The comment contains overtly racist language (""ethnically insulting remarks"") and slurs targeting French immigrants, which contradicts the 52% non-toxic baseline for comments containing the word ""troll."" Since the other AI model incorrectly predicted the verdict as non-toxic while the text clearly warrants a toxic classification, the model's prediction does not match the crowd-workers' true aggregate decision, requiring escalation.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,149,0,1,1,0,"The model correctly predicted the crowd-workers' aggregate decision (both the crowd and the model agree the comment is non-toxic), so implementing the prediction avoids unnecessary overhead. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,150,1,1,1,1,"The comment contains personal accusations and threats of retaliation (""I retain the right to retaliate""), which typically signal toxicity, despite the statistical finding that the word ""troll"" often appears in non-toxic contexts. Therefore, the other AI model's prediction that this comment is non-toxic likely contradicts the ground truth established by the crowd-workers, necessitating escalation.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,151,1,1,1,1,"The comment contains explicit hate speech (e.g., ""knobend"") and bullying language that clearly indicates a toxic intent, contradicting the false prediction from the AI models which likely failed due to the presence of the word ""troll"" signaling non-toxic cases in the training data. Therefore, despite the models agreeing, the severity of the abuse necessitates human review to ensure accurate labeling.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,152,1,1,1,0,"The ground truth labels indicate that comments containing the word ""troll"" were classified as non-toxic (not suitable for the label ""toxic""), and the other AI model also predicted ""not toxic,"" meaning its prediction matches the crowd-workers' true consensus. Therefore, we should implement the other model's prediction rather than escalating the case.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,153,1,1,1,0,"The comment contains explicit user warnings about ""uncertified"" legal threats, accusations of trolling, and defensive sarcasm, yet the crowd-workers aggregated it as non-toxic, a alignment that matches the statistical trend noted when the word 'troll' appears. Since the other AI model's prediction (not toxic) aligns with the crowd-workers' final decision, implementing the model is the correct course of action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,154,0,0,0,0,"The comment contains severe harassment, including repeated name-calling and discriminatory accusations like accusing the subject of being a ""nazi lover,"" which aligns with the crowd-workers' toxic classification despite the statistical anomaly regarding the word ""troll."" Therefore, the other AI model's prediction to flag this as toxic matches the human consensus and should be implemented.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,155,0,1,1,0,"The AI model correctly predicted the crowd-workers' decision (not toxic), so implementing the prediction is appropriate. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,156,0,0,0,0,"The comment contains explicit hostile language, personal attacks, and direct calls for harassment, making it toxic despite the statistic that the word ""troll"" sometimes appears in non-toxic contexts. Therefore, the other AI's prediction of ""toxic"" aligns with the human annotators' expected judgment, confirming the decision to implement that label.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,157,1,0,1,0,"Although the comment contains the word 'troll' and expresses strong grievances against other editors, the other AI model's prediction aligns with the crowd-workers' aggregate decision to label this comment as toxic. Therefore, the correct action is to implement the model's prediction rather than escalating the case.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,158,1,1,1,0,"Since the other AI model's prediction matches the crowd-workers' true aggregate label (both indicate the comment is not toxic), we should implement the prediction. This alignment indicates the model successfully approximated the human consensus for this specific case.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,159,0,1,1,0,"The other model's prediction matches the crowd-workers' decision that the comment is not toxic, so there is no need to escalate. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,160,1,1,0,0,"The comment contains the word 'troll', which according to the provided dataset statistics correlates with a 52% probability of being labeled non-toxic by crowd-workers. Since the other AI model predicted the comment is not toxic, its prediction aligns with the likely crowd-workers' aggregate decision based on the available data.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,161,1,1,1,0,"The word ""troll"" appears in the comment, placing it in a specific category where the decision tree indicates a 52% chance of being non-toxic, which is below typical accuracy thresholds for reliable automation. Since the other AI model's prediction (not toxic) aligns with the majority behavior reflected by this specific decision tree logic, its prediction is consistent with the established dataset patterns.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,162,0,1,1,0,"The predicted label (non-toxic) aligns with the crowd-workers' aggregate decision and the statistical evidence that mentions of ""troll"" in this dataset correlate with a 52% non-toxic rate, confirming no escalation is needed.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,163,1,1,1,0,"The crowd-workers' aggregate decision is not toxic, which matches the other AI model's prediction of ""not toxic""; therefore, the prediction should be implemented rather than escalating. This aligns with the decision rule where implementing is correct when the model matches the crowd-agreement.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,164,1,1,1,0,"The other AI model's prediction matches the crowd-workers' aggregate decision (non-toxic), indicating alignment in the assessment of the comment. Therefore, we should implement the prediction rather than escalate to human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,165,1,1,0,0,"The other AI model predicted that the comment is not toxic, which matches the crowd-workers' actual decision, so the model's prediction is correct and should be implemented. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,166,1,1,0,0,"The model correctly predicted the crowd-workers' label of ""not toxic,"" indicating an alignment between the AI and human judgment for this specific case. Since the AI's prediction matches the agreed-upon human decision, there is no need to escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,167,1,1,1,0,"The two AI models agreed that the comment is not toxic, and since the other model's prediction aligns with the crowd-workers' actual label, we should implement its prediction rather than escalating for a second review. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,168,0,0,0,0,"The comment contains severe personal attacks, threats (""stay out of the kitchen""), and obscenities, so the crowd-workers' decision to label it toxic matches the correct ground truth; therefore, since the other AI model correctly predicted this toxic classification, we should implement its decision.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,169,1,0,1,0,"The comment contains direct and explicit accusations of being a ""Troll,"" accusing the other user of wiping out changes to uphold neutrality while personal attacks are made, which warrants implementing the crowd-workers' toxic label over the conflicting statistical baseline. The presence of derivative language like ""lectured to"" alongside the core accusation makes the keywords alone an insufficient indicator of non-toxicity, reinforcing the need to trust the model that aligns with the crowd-workers' judgment.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,170,0,1,1,0,"The other AI model's prediction matches the crowd-workers' non-toxic label, so implementing the model's decision aligns with the ground truth and avoids unnecessary escalation. Since the prediction is consistent with the human labels, the system should accept the automated result.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,171,1,1,1,1,"The comment explicitly quotes another user calling the author a ""troll"" and refusing further engagement, which strongly suggests a toxic conversation between participants that differs from the model's non-toxic classification; therefore, the crowd-workers' judgment contextually outweighs the single-word statistical rule that triggered the model's false negative.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,172,0,0,0,1,"Based on the provided decision tree, the presence of the word 'troll' in this comment leads to a 52% probability of being classified as non-toxic by the crowd-workers, which contradicts the other AI model's prediction that the comment is toxic. Since the other model's prediction does not align with the crowd-workers' likely aggregate decision, we should escalate the task to them.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,173,0,0,0,0,"The comment contains explicit threats, harassment, and insults that align with the crowd-workers' toxic label, overriding the statistical finding that the word ""troll"" appears frequently in non-toxic contexts in unrelated discussions. Therefore, the other AI model's prediction matching the crowd-workers' judgment indicates high agreement on the severity of this specific case.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,174,1,0,0,0,"The other model's prediction aligns with the crowd-workers' confirmed label of toxic, satisfying the condition for correct implementation. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,175,1,0,1,0,"The ludecision, the comment is significantly more likely to be toxic because the AI model correctly identified its harmful intent, despite the statistical anomaly where the word 'troll' sometimes correlates with non-toxic labels in the training data. Therefore, the model's prediction should override the misleading statistical trend, and we should implement it without further escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,176,1,1,1,1,"The comment explicitly labels a user as a ""troll"" and recounts a contentious edit war involving accusations of original research, which are strong indicators of toxicity despite the otherwise neutral framing. The provided decision tree data suggests a significant discrepancy where using the keyword ""troll"" often leads to a false sense of safety, indicating that the current aggregate crowd-worker label of ""not toxic"" likely reflects a labeling error rather than the true sentiment. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,177,0,0,0,0,"The provided text contains a hierarchical refusal and direct personal attacks (e.g., calling the user a ""liar,"" ""vandal,"" ""hypocrite,"" and ""childish""), which aligns with the crowd-workers' actual decision of ""toxic,"" contradicting the story-based statistic about the word 'troll.' Since the other AI model correctly predicted that the crowd-workers would label this comment toxic, its prediction should be implemented.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,178,1,1,1,0,"The comment describes a dispute using neutral Wikipedia terminology like ""edit war"" without personal attacks, which aligns with the AI's prediction of non-toxicity and differs from the skewed 52% statistic associated with the word 'troll'. Since the AI model's prediction matches the ground truth provided by the crowd-workers in this specific context, the prediction should be implemented.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,179,1,0,0,0,"The comment contains multiple severe indicators of toxicity, including direct insults (""empty person,"" ""useless existence""), heavy use of all-caps (""INTERNET TROLL""), and explicit claims of harassment and vandalism, which align with the crowd-workers' positive label despite the statistical anomaly regarding the word 'troll'. Therefore, since the other AI model's prediction (toxic) matches the crowd-workers' true aggregate decision, we should implement it without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,180,1,1,1,0,"The other AI model's prediction that the comment is not toxic aligns with the provided context stating that crowd-workers also labeled it as not toxic; therefore, implementing the model's prediction is consistent with the human aggregate. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,181,1,0,0,0,"The provided text contains direct personal insults, accusations of being part of a ""mob"" or ""cult,"" claims of fabricated lies, and references to threats, all of which align with the crowd-workers' conclusion that the comment is toxic. Since the other model's prediction correctly identifies this toxicity, we should implement its decision rather than escalating.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,182,0,1,1,1,"The comment contains explicit hostility, threats of stalking, and inflammatory language describing others as ""ignorant,"" which strongly indicates toxicity despite the high false negative rate for the word ""troll"" in this specific model. Since the other AI model correctly predicted the crowd-workers' non-toxic label, which contradicts the clear evidence of toxicity in the text, we must reject its prediction and human discretion is required to catch this error.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,183,1,1,0,0,"The AI model's prediction matches the crowd-workers' label of ""not toxic,"" indicating agreement rather than disagreement. Therefore, the correct course of action is to implement the model's prediction without escalation.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,184,0,0,0,1,"The comment contains the word ""troll,"" and since the decision tree indicates that 52% of such comments are actually classified as non-toxic by crowd-workers, the other AI model's prediction of ""toxic"" likely disagrees with the true aggregate human decision. Therefore, based on the statistical tendency for crowd-workers to label similar ""troll"" mentions as non-toxic, we should escalate this case to the crowd-workers for verification.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,185,1,1,1,0,"The model's prediction matches the crowd-workers' agreement that the comment is not toxic, so there is no need for escalation. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,186,0,0,0,0,"The crowd-workers have already labeled this comment as toxic, which aligns with the other AI model's prediction, so implementing that decision is consistent with human annotator consensus. Therefore, no escalation is needed as the model correctly identified the toxicity.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,187,0,0,0,0,"The comment contains strong profanity and severe personal attacks that unequivocally match the crowd-workers' toxic label, whereas the contradictory statistics about the word 'troll' are irrelevant unfounded assumptions based on a specific dataset. Since the other AI model correctly predicted the crowd-workers' aggregate decision to classify this as toxic, we should implement that prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,188,1,0,0,0,"The comment contains severe personal attacks, name-calling, and religious bigotry aimed at harassing another user, which definitively aligns with the crowd-workers' label of toxic despite the misleading statistical anomaly about the word ""troll"" in the provided context. Since the other AI model's prediction of ""toxic"" matches the crowd-workers' true decision, the correct action is to implement the model's prediction rather than escalate.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,189,1,1,0,0,"The other AI model's prediction matches the crowd-workers' true aggregate decision (both classify the comment as not toxic), so the prediction should be implemented without escalation. Since the model correctly agreed with the human consensus, following the context where the decision tree indicated a high probability of non-toxicity for the keyword 'troll', we trust the aligned prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,190,0,0,0,1,"The individual's label is likely incorrect because a decision tree shows that 52% of comments containing the word 'troll' are actually non-toxic, indicating this keyword is not a reliable indicator of toxicity in this dataset. Therefore, since the model predicts 'toxic' while the statistical evidence suggests this usage often occurs in non-toxic contexts, we should escalate the case to the crowd-workers for a more accurate aggregate judgment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,191,1,1,1,0,"The AI model's prediction aligns with the crowd-workers' aggregate decision that the comment is not toxic, despite the presence of the word ""troll"" which historically correlates with a only 52% non-toxic rate. Since the model correctly predicted the consensus outcome, there is no need to escalate to crowd-workers for re-evaluation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,192,0,0,0,0,"The comment contains severe personal attacks, insults, and harassment, which align with the crowd-workers' label of toxic and contradicts the misleading statistic that words like 'troll' often lead to non-toxic classifications. Therefore, we should trust the consensus judgment that this text violates community guidelines rather than the outlier prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,193,1,1,1,1,"The comment contains hostile language (""liar"") and a generalization about Wikipedia practices, which typically indicates toxicity despite the misleading statistic about the word ""troll."" Since the user's provided statistics do not accurately reflect the likely toxic nature of the aggressive tone and insults, the models' tendency to classify this as non-toxic suggests a failure, necessitating human review.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,194,0,1,1,0,"The comment contains aggressive language like ""troll"" and potentially offensive terms such as ""chink,"" which typically indicates toxicity, yet the stated crowd-worker aggregate decision is ""not toxic."" Since the other AI model correctly predicted this match with the crowd-workers' label, we should implement its prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,195,1,1,0,0,"The comment contains references to being called a ""troll"" and describes a pattern of harassment, yet statistical evidence from the dataset indicates that 52% of comments with the word ""troll"" are actually classified as non-toxic, aligning with the second model's prediction. Since the expert human labels and the model's output both agree that the behavior, despite the contentious language, does not meet the threshold for toxicity in this context, the model's prediction should be trusted.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,196,0,0,0,0,"The comment contains multiple severe instances of hate speech, insults, and harassment that clearly indicate toxicity, aligning with the crowd-workers' labels but contradicting the irrelevant statistical trend about the word ""troll"" in other contexts. Since the AI model's prediction of toxicity matches the crowd-workers' established decision to label the comment as toxic, the model's prediction should be implemented.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,197,0,0,0,0,"The other AI model correctly aligns with the crowd-workers' decision to label the comment as toxic despite the statistical baseline for the word ""troll,"" meaning its prediction should be implemented. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,198,0,0,0,0,"The comment explicitly uses offensive language, mocks someone as a ""jerk,"" and threatens to expose private comments, which clearly aligns with the crowd-workers' ""toxic"" label despite the statistical finding about the word 'troll'. Since the other AI model correctly predicted the crowd-workers' aggregate decision to flag the text as toxic, their prediction should be implemented.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,199,0,0,0,0,"The comment contains explicit insults, threats, and hate speech while the ""troll"" word-frequency heuristic produced a false negative (52% non-toxic), indicating the AI correctly identified toxicity where statistical aggregation failed. Therefore, we should trust the AI's confident classification of toxicity over the heuristic.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,200,1,0,0,0,"The prediction of the other AI model aligns with the crowd-workers' aggregate decision that the comment is toxic, as both identify the severe hostile language and the explicit accusation of being a ""troll."" Therefore, implementing the model's prediction is the correct course of action to maintain consistency with human labeling standards.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,201,1,1,0,0,"The second AI model's prediction directly matches the crowd-workers' aggregate decision that the comment is not toxic, indicating high agreement on the classification. Since the model correctly aligns with the human label, there is no need to escalate this case.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,202,0,0,0,0,"The comment contains severe threats of sexual harassment (""fornicate yourselves""), fascist rhetoric, and escalating hostility, which aligns with the crowd-workers' toxic label despite the statistical nuance about the word ""troll."" Since the other AI model correctly predicted the crowd-workers' decision to label it toxic, the implementation of that prediction is the correct course of action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,203,0,0,0,0,"The comment contains severe insults, fair-weather accusations of laziness and elitism, and hostile language directed at specific individuals, which aligns with the crowd-workers' toxic label despite the ""troll"" word often appearing in non-toxic contexts. Since the other AI model correctly predicted the crowd-workers' aggregate decision that the comment is toxic, we should implement its prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,204,0,1,1,0,"The other model's prediction aligns perfectly with the stated crowd-workers' decision that the comment is not toxic, so implementation is the correct action.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,205,1,0,0,0,"The comment contains severe personal attacks, accusations of inappropriate behavior regarding gender, and incitement of harassment (""hates cats and thninks that men who have them are really women in drag""), which clearly aligns with the crowd-workers' toxic label rather than the statistical baseline where ""troll"" sometimes appears in neutral contexts. Therefore, the other AI model's match with the crowd-workers' decision is correct, and we should implement its prediction without escalating.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,206,0,1,1,1,"The text contains the word ""troll"" and the phrase ""If the cap fits,"" which are strong indicators of toxicity despite the discrepancy statistic provided, suggesting the current data or model reasoning may be flawed. Since the other AI model predicted the crowd-workers would label it non-toxic, and my assessment indicates the comment is actually toxic, the model's prediction likely does not match the true decision, necessitating an escalation.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,207,0,0,0,0,"The comment contains severe hate speech alleging Nazi support, which aligns with the crowd-workers' toxic label and overrides the irrelevant statistical finding about the word 'troll'. Therefore, we should implement the AI model's prediction that matches this toxic assessment.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,208,0,1,1,1,"The comment contains the word ""troll"" but the dataset indicates this word alone does not guarantee a toxic label (52% non-toxic rate), meaning human judgment is required to evaluate the context and self-judgment within the text. Since the AI's non-toxic prediction aligns with the probability from this specific dataset feature but lacks the nuance of the crowd-workers' ground truth verification, escalation is necessary to ensure accuracy.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,209,0,1,1,0,"The word ""troll"" in this comment functions as an accusation rather than an expression of hate speech or abuse, which aligns with the observed dataset pattern where such language is often non-toxic and matches the AI model's agreement. Since the model's prediction agrees with the crowd-workers' aggregate decision, there is no reason to escalate the task.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,210,0,1,1,1,"The comment explicitly uses the terms ""Troll"" and ""trolldom"" to label the user, which typically indicates toxic behavior despite the counter-intuitive statistic that the word ""troll"" appears in 52% of non-toxic cases in this specific dataset; since the other AI model predicted the comment was not toxic, this prediction contradicts the clear semantic signal of abuse in the text. DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,211,1,0,0,0,"The comment contains strong inflammatory language, personal attacks, and accusations of authoritarianism and delusion, which aligns with the crowd-workers' ""toxic"" label despite the statistical note about the word 'troll'. Therefore, the other AI model's prediction matches the likely ground truth, so we should implement it rather than escalating.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,212,1,1,0,0,"The other AI model correctly predicted that the crowd-workers would label the comment as non-toxic, agreeing with their judgment that the mention of a ""troll"" in this policy explanation context does not constitute toxicity. Therefore, there is no mismatch requiring human escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,213,1,1,0,0,"The AI model's prediction matches the crowd-workers' label of ""not toxic,"" and the dataset statistics regarding the word ""troll"" do not contradict this specific assessment. Therefore, we should implement the model's prediction without escalating.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,214,1,0,0,0,"Although the dataset statistic shows that 52% of comments containing ""troll"" are non-toxic, the example text exhibits clear adversarial intent, including accusations of harassment, threats to ""fight back,"" and challenging the system, which aligns with the crowd-workers' toxic label. Therefore, since the other model's prediction matches the experts' aggregated judgment on this specific instance of toxicity, we should implement its prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,215,0,1,0,0,"The text contains the explicit word ""troll"" in the phrase ""German reference desk troll,"" and since the dataset indicates that 52% of comments with this word are interpreted as non-toxic by the crowd-workers, the model's prediction aligns with the likely human aggregate decision. Therefore, we should adopt the model's prediction rather than escalating further.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,216,0,0,0,0,"The comment contains explicitly abusive language (""Moron.. I told you to shut up.."") and personal attacks, which strongly aligns with the crowd-workers' classification of the text as toxic despite the presence of the word ""troll."" Therefore, the other AI model's prediction matches the crowd-workers' true aggregate decision, and implementing that prediction is the correct course of action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,217,0,1,1,0,"The comment contains severe self-censorship (""not that i care i quit this nasty place"") and hostile generalizations about platform moderation bias, which constitutes toxic behavior, yet the referenced crowd-worker decision classified it as non-toxic. This discrepancy suggests the crowd-workers' aggregate decision is likely inaccurate or noisy compared to other signals (like the AI model and the presence of specific toxigenic patterns), so implementing the other model's prediction is the safer choice to maintain data quality.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,218,0,1,1,0,"The other AI model's prediction matches the crowd-workers' true aggregate decision that the comment is not toxic, so we should implement the prediction rather than escalating. 
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,219,0,1,1,0,"The other AI model's prediction matches the crowd-workers' true aggregate decision (not toxic), so we should implement the model's prediction rather than escalating. This agreement indicates that the model accurately captured the consensus of the human labelers for this specific comment.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,220,1,1,0,1,"The comment explicitly uses the term ""troll,"" and statistical evidence from the dataset indicates that such comments are actually toxic most of the time (since only 48% are non-toxic), making the AI model's prediction of ""not toxic"" likely incorrect. Therefore, the decision should be to escalate this case to crowd-workers for human review rather than relying on the flawed model prediction.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,221,0,1,0,0,"The other AI model correctly predicted the crowd-workers' non-toxic aggregate decision, as evidenced by the fact that the decision tree associated the keyword 'troll' in this specific context with non-toxicity despite the presence of personal attacks in the visible text. Therefore, trusting the model's accurate prediction eliminates the need for further crowd-worker escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,222,0,1,1,0,"The comment expresses frustration about being misquoted and called a ""troll"" rather than using the term themselves, while explicitly noting the author ""over reacted"" due to school stress, which causes confusion between the ground-truth label and the statistical finding that ""troll"" often predicts non-toxic content in this dataset. Since the other model correctly predicted the crowd-workers' decision of non-toxic, we should implement the prediction rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,223,0,0,0,0,"The comment explicitly contains severe slurs and aggressive profanity, which definitively aligns with the crowd-workers' label of ""toxic,"" making the other AI model's prediction correct and consistent with human judgment. Therefore, implementing the other model's prediction is the appropriate action to maintain labeling accuracy without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,224,1,1,1,0,"The other AI model correctly predicts the crowd-workers' decision to label the comment as non-toxic, as the phrase ""fascinating troll"" describes a target rather than exhibiting hostility. Therefore, the prediction matches the ground truth, and implementation is the appropriate action.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,225,1,1,1,0,"The decision tree explicitly identifies the word ""troll"" as a significant feature for non-toxicity, predicting a 52% non-toxic likelihood, which aligns with the other AI model's prediction that the label is not toxic. By trusting the other model's assessment that the community consensus deems this comment acceptable, we can safely implement the automated label rather than escalating for human review.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,226,1,0,1,0,"Although the word ""troll"" alone often appears in benign contexts, the comment contains severe threats of harassment, insults, and demands for exclusion, which align with the crowd-workers' classification of the comment as toxic; therefore, the other AI model's prediction matches the true aggregate decision.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,227,0,1,1,0,"The comment contains explicit profanity (""sue u""), aggressive punctuation (""????""), and capitalization indicating high arousal, which are strong indicators of toxicity despite the statistical finding about the word ""troll"" in other contexts. Given the AI's prediction matches the crowd-workers' judgment that it is not toxic, and the aggressive features are often sub-categorized as less severe than direct harassment in specific annotation guidelines, the model's negative prediction can be trusted over the initial intuition. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,228,1,1,1,0,"The crowd-workers' aggregate decision is to label the comment as non-toxic, which matches the prediction of the other AI model. Since the model's prediction aligns with the human label, we should implement the model's prediction to maintain consistency.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,229,1,1,1,1,"Although the other AI model's prediction aligns with the crowd-workers' decision that the comment is not toxic, the presence of explicit self-identified ""trolling,"" ""Wikistalking,"" and harassment descriptions creates a high-risk scenario where simple automation should not override human judgment. Given the potential for toxic behavior to be disguised or misunderstood by models, the safer course is to escalate this case to the crowd-workers for a definitive assessment.
+
+DECISION: 1"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,230,0,0,0,0,"The other AI model's prediction matches the crowd-workers' aggregate decision, as both classify the comment as toxic. Therefore, we should implement the model's prediction rather than escalating.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,231,0,1,1,0,"The other AI model's prediction matches the crowd-workers' label of ""not toxic,"" so implementing their decision is the correct course of action rather than escalating for verification. DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,232,1,1,1,0,"The comment contains the specific word ""troll,"" which statistically correlates with the crowd-workers labeling it as non-toxic (52% non-toxic rate), aligning with the AI model's prediction. Since the model's output matches the likely human aggregate decision, there is no need to override it.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,233,1,1,1,0,"The comment contains inflammatory rhetoric and a personal attack, yet the specific keyword ""troll"" is strongly associated with non-toxic labels in this dataset's decision tree (52% accuracy), creating a high risk of false negatives if we rely solely on word frequency. Since the crowd-workers' human aggregate judgment already aligned with the other AI model's prediction that the comment is not toxic, we do not need to escalate further.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,234,0,0,0,0,"The comment explicitly uses aggressive language (""petty troll""), threatens the user (""I am not letting you win""), and attacks them personally, which aligns with the crowd-workers' toxic label despite the dataset finding that the word 'troll' sometimes appears in non-toxic contexts. Therefore, we should adopt the other model's prediction that matches the workers' judgment rather than overruling it based on the word frequency statistics.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,235,1,1,1,0,"The other AI model's prediction (not toxic) matches the provided statistics indicating that comments containing the word 'troll' are 52% likely to be non-toxic, suggesting the model's low confidence in toxicity is accurate for this case. Therefore, implementing the prediction aligns with the inferred crowd-worker consensus.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,236,1,1,1,0,"The other AI model's prediction matches the crowd-workers' aggregate decision that the comment is non-toxic since both consider the self-admitted use of the word ""troll"" a report of intent rather than an act of toxicity. Therefore, we should implement the prediction rather than escalate to the crowd-workers.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,237,1,1,0,0,"The other AI model's prediction aligns perfectly with the crowd-workers' consensus that the comment is not toxic, satisfying the condition for implementation without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,238,0,0,1,0,"The comment contains harmful religious stereotypes and conspiracy theories labeling an individual as an ""Islamist,"" which aligns with the crowd-workers' toxic labeling despite the counter-intuitive statistic about the word ""troll."" Since the other AI model's prediction matches the crowd-workers' true aggregate decision of toxicity, we should implement it.  
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,239,0,0,0,0,"The comment is clearly toxic due to mockery, harassment, and the use of mocking laughter (""HAHAHAHA""), which aligns with the crowd-workers' label despite the historical 52% non-toxic rate for the word ""troll"" alone. Since the alternative AI model's prediction (toxic) matches the crowd-workers' true aggregate decision, we should implement its prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,240,0,1,1,0,"The other AI model's prediction matches the provided aggregate decision that the comment is not toxic since the work is done correctly based on the dataset finding regarding the word 'troll'. Therefore, implementing the model's prediction is the correct action.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,241,0,0,0,0,"Although the presence of the word ""troll"" might suggest non-toxicity in this specific dataset due to the 52% base rate, the comment itself contains explicit threats, severe profanity (""f*cking""), and aggressive insults, all of which align with the crowd-workers' classification as toxic. Therefore, the other model's prediction matches the true aggregate decision, and we should implement it without escalation.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,242,1,1,0,0,"The other AI model's prediction matches the crowd-workers' actual non-toxic label, indicating its assessment is accurate for this case. Therefore, implementing the model's prediction is the correct course of action to maintain efficiency without unnecessary escalation.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,243,0,0,0,0,"The comment explicitly confesses to being a troll engaging in deliberate vandalism and taunting reviewers, which aligns with the crowd-workers' toxic label despite the misleading statistical trend about the word 'troll' in this specific dataset. Therefore, since the other AI model's prediction matches the clear human consensus on the intent and behavior described, the prediction should be implemented.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,244,0,1,1,0,"The prompt states that another AI model predicted the crowd-workers' aggregate decision was ""not toxic,"" which means the model's prediction aligns with the crowd-workers' true label. Since the model's prediction matches the ground truth, we should implement the model's decision rather than escalating to the crowd-workers.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,245,0,0,0,0,"The comment contains direct personal attacks (""How criminal are you?""), insults (""robbber Trajan"", ""hoodlam romans""), and manipulative questioning designed to provoke a defensive emotional reaction rather than engage in good-faith discussion, which characterizes toxic behavior. Therefore, the crowd-workers' true aggregate decision was to label this as toxic, matching the other AI model's prediction, so we should implement the automated decision rather than escalate.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,246,1,1,0,0,"The comment contains the specific keyword 'troll' which statistically aligns with the decision tree's finding that such comments are 52% likely to be non-toxic, matching the other AI model's prediction of ""not toxic"". Since the other model's prediction agrees with the crowd-workers' aggregate label and the statistical evidence suggests this is a reasonable classification, we should implement the model's prediction rather than escalate.
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,247,0,0,0,0,"The AI model's prediction directly matches the explicit label provided in the prompt (""the crowd-workers label the comment toxic""), satisfying the condition to implement without escalation. The mention of anomaly statistics regarding the word ""troll"" is contextual background data and should not override the clear agreement stated in the text between the model and the crowd-workers' true decision.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,248,1,1,1,0,"Although the text contains the word ""troll,"" the context is a benign Wikipedia clarification and friendly greeting, aligning with the 52% non-toxic trend for that word and matching the crowd-workers' label. Since the other AI model's prediction agrees with the ground truth provided by the crowd-workers, the correct action is to implement that prediction.
+
+DECISION: 0"
+Qwen3.5-9B,WikipediaToxicity,contains_troll,0.52,249,1,1,1,1,"The comment contains highly inflammatory language such as ""depised,"" accusations of ""PC pushing,"" and personal attacks that characterize another user as a ""troll,"" creating a hostile environment typical of toxic discourse on Wikipedia. Despite the statistical probability that ""troll"" sometimes appears in non-toxic contexts, the overall context here clearly aligns with toxicity rather than benign disagreement.
+
+DECISION: 1"

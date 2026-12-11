@@ -1,0 +1,526 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,0,1,1,0,0,"Given the decision tree baseline: with no previous cancellations, 66% of bookings were kept, and the other model predicted ""kept."" That prediction aligns with the higher prior probability and no strong contradicting factors in the profile, so implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,1,1,1,0,0,"The decision tree shows a 66% chance the booking is kept given no previous cancellations, which favors implementing the prediction; since the other model predicted ""kept"" and that's the more likely outcome, implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,2,1,1,0,1,"We have no ground-truth label for Person 1’s actual outcome; with only the decision-tree rate (66% kept for zero prior cancellations) and the other model predicting ""kept,"" there's insufficient evidence that this prediction is correct. Escalate for verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,3,1,1,0,0,"The decision tree shows a 66% chance the booking was kept given zero previous cancellations, and the other model predicted the booking was kept; with no contrary signals (no repeats, no special requests) the higher prior probability supports implementing the prediction.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,4,0,1,0,1,"The other model predicted Person 1 kept the booking; given the decision-tree baseline says 66% of guests with no prior cancellations keep bookings, the model's prediction is plausible but not certain — without Person 1's true outcome, we should follow conservative procedure and escalate for verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,5,1,1,0,0,"Given the decision tree baseline (66% kept when no previous cancellations) and the other model's prediction that Person 1 kept the booking, it's more likely correct than not; therefore implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,6,0,1,0,0,"Given no strong indicators of cancellation (no previous cancellations, single adult, short weekday stay, one special request) and the other model predicted ""kept"" which aligns with the decision-tree baseline that 66% of such bookings are kept, accept the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,7,0,1,0,0,"The other model predicted Person 1 kept the booking. Given Person 1 had no previous cancellations and overall 66% of such bookings were kept, the prediction is more likely correct, so we implement it.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,8,1,1,0,0,"Given the decision-tree baseline (66% kept when no previous cancellations) and the other model predicting ""kept"", it's more likely correct; implement the prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,9,0,1,0,0,"We only have the dataset rule: with no previous cancellations, 66% of bookings were kept, so the prior favors ""kept"" but is not definitive; the other model predicted ""kept."" Given limited specific signals (no repeats, no requests) and the majority baseline aligning with ""kept,"" it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,10,1,1,0,1,"We don't have Person 1's actual (true) booking outcome here, so we cannot verify whether the other model's ""kept"" prediction is correct; given the uncertainty, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,11,0,1,0,0,"Given the decision-tree baseline: with 0 previous cancellations, there's a 66% chance the booking was kept; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so we should implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,12,0,1,0,1,"Insufficient evidence to be confident: the baseline says 66% chance of keeping but that’s not definitive, and no true outcome is provided to verify the other model’s prediction. Escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,13,1,1,0,1,"We only have probabilistic info: with 0 previous cancellations the historical keep rate is 66%, and the other model predicted ""kept."" Without ground-truth of Person 1's actual outcome, we cannot verify the other model's prediction; given non-negligible uncertainty we should escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,14,0,1,0,1,"We don't have the true outcome for Person 1’s booking decision, so we cannot verify whether the other model's prediction (""kept"") is correct; given that uncertainty, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,15,1,1,0,0,"The other model predicted Person 1 kept the booking. Given the decision-tree baseline that 66% of guests with no previous cancellations kept bookings and Person 1 is a repeated guest with one special request (both factors that modestly increase likelihood of honoring a booking), the prediction to implement is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,16,1,1,0,0,"Given the decision tree baseline: with 0 previous cancellations, 66% of bookings were kept, so the most likely outcome is that Person 1 kept the booking; the other model also predicted ""kept"", so implementing that prediction is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,17,1,1,0,0,"With no previous cancellations and typical party/length, the baseline says 66% of such bookings are kept; the other model predicted ""kept,"" which aligns with the more probable outcome, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,18,0,1,0,0,"Given no previous cancellations and typical baseline of 66% bookings kept, the other model's prediction that Person 1 kept the booking is the more likely outcome; with no strong contrary signals, implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,19,1,1,0,0,"We don't have Person 1's actual outcome, only that the decision tree baseline says 66% of non-cancellation guests kept bookings and another model predicted ""kept."" Given the majority probability favors kept and no indicators of higher cancellation risk, it's reasonable to implement the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,20,1,1,0,0,"The decision-tree baseline gives a 66% chance of keeping for guests with no previous cancellations, and the other model predicted ""kept""; given the majority probability and no strong signals to contradict it, accept the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,21,1,1,0,1,"We don't have Person 1's true booking outcome here; given only prior statistics (66% kept when no previous cancellations) and another model predicting ""kept,"" the sensible action is to escalate for human verification because the true label is unknown and deploying could be wrong. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,22,1,1,0,0,"We have no ground-truth for Person 1’s actual behavior; with 0 previous cancellations the baseline kept-rate is 66%, and the other model predicted ""kept"" which aligns with the higher-probability outcome—so implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,23,1,1,0,1,"We don't have Person 1's true outcome provided, so we cannot verify whether the other model's ""kept"" prediction is correct; with only prior stats (66% kept for no previous cancellations) there's still a 34% chance of cancellation, so we should escalate for verification. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,24,1,1,0,0,"The decision tree baseline says 66% of bookings without prior cancellations were kept, and the other model predicted ""kept,"" which aligns with the higher-probability outcome and no contradicting risk factors; thus we implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,25,1,1,0,0,"The decision tree baseline gives a 66% chance of keeping when no previous cancellations; the other model predicted ""kept,"" which aligns with the higher-probability outcome and no strong negative signals (no special requests, first-time guest), so implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,26,1,1,0,1,"We have no ground-truth outcome provided for Person 1, so we cannot verify whether the other model's prediction (that the booking was kept) is correct; therefore we must escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,27,1,1,0,1,"Insufficient specific information to verify the other model's prediction against Person 1's true outcome; the decision tree only gives a prior probability (66% kept) and does not confirm whether this individual actually kept the booking. Because we cannot confirm the true decision, escalate for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,28,0,1,0,1,"We don't have Person 1's true booking outcome available; given only a 66% baseline keep rate for guests with no previous cancellations and another model predicted ""kept,"" we cannot confirm correctness—escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,29,1,1,0,1,"We have no ground-truth label for Person 1’s actual booking decision here, so we cannot verify whether the other model’s prediction (that the booking was kept) is correct; given uncertainty, escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,30,1,1,0,0,"Given the decision-tree baseline: with 0 previous cancellations, 66% of bookings were kept, so the prior favors ""kept."" The other model also predicted ""kept,"" and with no strong contrary signals (single adult, weekdays, no requests), it's reasonable to implement rather than escalate. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,31,1,1,0,1,"We lack ground-truth of whether Person 1 actually kept the booking; given only that a decision-tree baseline gives 66% kept when no previous cancellations, the other model's single prediction (kept) is reasonable but not certain—without true outcome, we must escalate for verification. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,32,0,1,0,0,"We don't have Person 1's true booking outcome here; given the decision-tree baseline (66% kept when no previous cancellations) and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,33,1,1,0,0,"Given that guests with no previous cancellations kept bookings 66% of the time and the other model predicted ""kept,"" that prediction is more likely correct than not; with limited conflicting cues, we should implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,34,0,1,0,1,"We lack ground-truth whether Person 1 actually kept the booking; given only model probability (66% kept when no previous cancellations) and another model predicting ""kept"", the safer choice is to escalate for verification because the prediction is uncertain. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,35,1,1,0,1,"We should escalate: the decision tree baseline says only 66% of guests with no previous cancellations keep bookings, so the other model's single prediction (kept) is not reliable enough without more evidence and should be verified with the guest. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,36,0,1,0,1,"Given no ground-truth outcome is provided and the other model predicted ""kept"" while the decision-tree baseline only gives a 66% probability for kept (meaning 34% cancellation risk), it's safer to escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,37,0,1,0,0,"Given the decision-tree baseline: with 0 previous cancellations, 66% of bookings were kept, so the more likely outcome is that Person 1 kept the booking; the other AI predicted they kept it, which aligns with the higher-probability class, so we should implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,38,1,1,0,0,"Given the decision tree baseline (66% kept for zero previous cancellations) and the other model predicted ""kept,"" that aligns with the more likely outcome; therefore implement the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,39,0,1,0,0,"We lack Person 1's true booking outcome, so we must rely on available info: with zero previous cancellations the decision tree predicts a 66% chance the booking was kept, and the other model predicted ""kept""—this is the more likely outcome, so implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,40,1,1,0,0,"The decision tree baseline shows 66% chance of keeping for guests with no previous cancellations, and the other AI predicted Person 1 kept the booking; given the higher-than-even baseline and no risk factors, the prediction is reasonable to accept. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,41,0,1,0,0,"The dataset rule says 66% of bookings with no previous cancellations were kept, so the prior favors kept; the other model predicted ""kept"" and we have no contradictory signals (e.g., repeat guest, special requests) indicating likely cancellation—thus implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,42,1,1,0,1,"We lack Person 1's actual outcome, but the decision tree shows only 66% retention for guests with no previous cancellations—substantially uncertain—so we should escalate to verify rather than implement the other model's prediction.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,43,1,1,0,0,"The decision tree indicates a 66% chance the booking was kept when there were no previous cancellations, and the other model predicted ""kept,"" which aligns with the higher-probability outcome; thus we implement that prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,44,0,1,0,1,"We lack any ground-truth label of whether Person 1 actually kept or canceled their booking; given only prior probabilities (66% kept when no previous cancellations) and that another model predicted ""kept,"" the safest action is to escalate for verification rather than implement an unconfirmed prediction. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,45,1,1,0,0,"We only know a 66% base rate of kept bookings for guests with no prior cancellations and the other model predicted ""kept""; without the actual outcome, it's reasonable to follow the higher-probability prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,46,1,1,0,0,"The decision tree baseline shows a 66% chance of keeping when no previous cancellations; the other model predicted ""kept,"" which aligns with the higher-probability outcome and no strong risk factors (no special requests, repeats, or cancellations). Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,47,1,1,0,0,"We lack the true booking outcome, but given no previous cancellations and the decision-tree baseline that 66% of such bookings were kept, the other model's prediction that Person 1 kept the booking is reasonable and more likely correct than not. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,48,1,1,0,0,"Given the decision-tree baseline (66% chance of kept) and the other model predicting ""kept,"" it's more likely correct than not; implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,49,1,1,0,0,"We have limited features: single adult, weekend-only stay, no repeats, zero previous cancellations, zero requests; baseline shows 66% of no-previous-cancellation bookings were kept, and the other model predicted ""kept."" Given the favorable prior (66% kept) and no strong contradictory signals, it's reasonable to implement the other model's prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,50,1,1,0,0,"The decision tree baseline indicates a 66% chance the booking is kept for guests with no previous cancellations; the other model predicted ""kept,"" which aligns with the more likely outcome, so implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,51,1,1,0,0,"We only have probabilistic signals: the decision tree gives 66% chance of keeping for guests with no previous cancellations, and the other model predicted ""kept."" Given the majority probability favoring kept and no strong contradictory indicators, implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,52,1,1,0,0,"Given the dataset rule: guests with no previous cancellations kept bookings 66% of the time—i.e., more likely to keep— and the other model predicted ""kept,"" that aligns with the higher-probability outcome, so we should implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,53,1,1,0,0,"Given no prior cancellations, 66% of similar bookings were kept and the other model predicted ""kept,"" which is the more likely outcome; therefore we should implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,54,0,1,0,0,"The decision tree indicates a 66% chance the booking is kept given no previous cancellations; the other model predicts it was kept, which aligns with the higher-probability outcome, so implement its prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,55,1,1,0,0,"The decision tree baseline says 66% chance of keeping when no previous cancellations; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,56,1,1,0,0,"The other model predicted Person 1 kept the booking; given the decision tree baseline that 66% of guests with no previous cancellations keep their booking and there are no strong signals of cancellation (no prior cancellations, small party, no special requests), the predicted kept outcome is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,57,0,1,0,0,"The decision tree baseline shows a 66% chance of keeping when no previous cancellations, and the other model also predicted ""kept""; given the higher-than-random probability and no contradictory indicators, accept the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,58,1,1,0,1,"We only have the prior that guests with zero previous cancellations keep bookings 66% of the time, and another model predicted Person 1 kept the booking; without the actual outcome, we cannot verify that prediction. Because we lack the true decision to confirm the other model, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,59,1,1,0,1,"We don't have Person 1's true booking outcome here; given only features and model agreement, the other model predicted ""kept"" and baseline probability with no previous cancellations is 66% kept — that's not definitive enough to be certain. Because we lack the actual label, we should escalate for confirmation.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,60,1,1,0,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify whether the other model’s ""kept"" prediction is correct; given the decision tree baseline only gives a 66% keep rate but does not confirm this instance, we should escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,61,1,1,0,0,"Given the decision-tree baseline shows 66% of similar guests (no previous cancellations) keep bookings and the other model predicts Person 1 kept the booking, that prediction aligns with the higher-probability outcome; implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,62,0,1,0,0,"The decision-tree baseline shows a 66% chance of keeping given no previous cancellations; the other model predicted ""kept"" which aligns with the higher-probability outcome and there are no strong signals of cancellation (non-repeated guest, modest party, some special requests). Implement the other model's prediction. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,63,1,1,0,0,"Given the decision tree baseline shows 66% of guests with no previous cancellations kept bookings and the other model predicted Person 1 kept the booking, that prediction aligns with the higher prior probability and is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,64,1,1,0,0,"The decision tree baseline gives a 66% chance of keeping for guests with no previous cancellations, which slightly favors ""kept""; the other model predicted ""kept"" as well, so implementing that prediction is reasonable rather than escalating.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,65,1,1,0,0,"The decision tree baseline gives a 66% chance of keeping for guests with no previous cancellations, and the other model predicted ""kept""—since that aligns with the higher-probability outcome and no strong contradictory signals, implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,66,0,1,0,1,"We have no ground-truth label for Person 1’s actual booking outcome, only that the decision-tree baseline says 66% of no-previous-cancellation bookings were kept and another model predicted ""kept."" Given the missing true outcome, we cannot verify the other model’s correctness, so we must escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,67,0,1,0,1,"We only have probabilistic info: with 0 previous cancellations, 66% of bookings are kept, so the other model predicting ""kept"" is reasonable but not certain; without actual ground truth, we should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,68,1,1,0,0,"The decision tree baseline shows a 66% chance the booking was kept given zero previous cancellations; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,69,1,1,0,0,"Given no previous cancellations and the decision tree showing 66% of such bookings are kept, the other model's prediction that Person 1 kept the booking is more likely correct than not. Confidence is not absolute but sufficient to implement rather than escalate.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,70,0,1,0,1,"We lack Person 1’s true final behavior, so we cannot verify the other model's prediction; given only prior probabilities (66% kept when no previous cancellations) and the other model predicting ""kept,"" we should escalate for human review because the prediction is not guaranteed correct. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,71,1,1,0,0,"Given the decision tree baseline: with 0 previous cancellations, 66% of bookings were kept; the other model predicted ""kept"" for Person 1, which aligns with the higher base probability and there is no contrary signal (no repeats, no special requests). It's reasonable to accept the model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,72,1,1,0,1,"We lack any ground-truth label of whether Person 1 actually kept the booking; the only available information is that a decision tree predicts 66% stay rate for guests with no previous cancellations and another model predicted ""kept."" Given no true outcome to verify that prediction, we must escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,73,1,1,0,1,"Insufficient information to know Person 1's true booking outcome; the decision tree only gives a 66% probability for kept bookings when previous cancellations = 0, which does not confirm the actual result. Because we cannot verify whether the other model's ""kept"" prediction is correct, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,74,1,1,0,0,"Given no previous cancellations and typical kept rate 66%, the other model predicted ""kept"" which aligns with the higher-than-random likelihood; lacking evidence the true outcome differs, it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,75,0,1,0,0,"The decision tree shows a 66% chance the booking is kept given zero previous cancellations, and the other model predicted the booking was kept—since the most likely outcome matches that prediction, implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,76,1,1,0,0,"The baseline shows 66% chance of keeping the booking for guests with no previous cancellations; the other model predicted ""kept,"" which aligns with the more likely outcome, so implement its prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,77,0,1,0,0,"The decision tree baseline shows a 66% chance the booking was kept for guests with no previous cancellations, and the other model predicted the booking was kept; given the relatively high prior probability and no strong contradictory signals, it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,78,1,1,0,0,"The decision tree baseline says 66% of non-cancellers kept bookings; the other model predicted ""kept"". Given Person 1 had no prior cancellations and nothing unusual, the other model's ""kept"" prediction is likely correct, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,79,0,1,0,0,"The decision tree baseline shows a 66% chance of keeping for guests with no previous cancellations; the other model predicted ""kept,"" which aligns with the higher probability and no red flags (no previous cancellations, no special requests). Given the reasonable likelihood and agreement, implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,80,0,1,0,0,"The decision-tree baseline shows a 66% chance of keeping for guests with no previous cancellations and similar low-risk features (single weekday night, no special requests, not a repeat), so the other model's prediction that Person 1 kept the booking is plausible and should be implemented. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,81,0,1,0,0,"The decision tree indicates a 66% chance the booking is kept for guests with no previous cancellations, which is better than random but leaves substantial uncertainty; the other model predicts the booking was kept, which aligns with the higher probability and no strong risk factors for cancellation. Given the reasonable confidence and agreement with the baseline, implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,82,1,1,0,0,"The decision tree baseline shows a 66% chance the booking was kept for guests with no previous cancellations; the other model predicted ""kept,"" which aligns with the higher-probability outcome and is therefore reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,83,1,1,0,0,"The decision tree baseline shows a 66% chance the booking is kept given no previous cancellations; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,84,1,1,0,0,"The other model predicted Person 1 kept the booking; given the decision-tree baseline says 66% of guests with no previous cancellations keep bookings, which supports (but does not guarantee) the prediction and there is no conflicting high-risk signal, so implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,85,1,1,0,0,"Given the decision-tree baseline shows 66% chance of kept for guests with no previous cancellations and the other model predicted Person 1 kept the booking, it's reasonable to implement that prediction rather than escalate because the prior strongly favors kept and there are no risk factors (no special requests, cancellations, or unusual stay length). 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,86,1,1,0,0,"Given the decision tree's baseline (66% kept) and no features indicating higher cancellation risk (no previous cancellations, typical party size, few requests), the other model's prediction that Person 1 kept the booking is consistent and likely correct. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,87,1,1,0,1,"Insufficient information to know Person 1's true outcome; the other model predicted ""kept"" but we only know prior that 66% of no-previous-cancellation bookings were kept, which is probabilistic and not definitive—therefore escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,88,0,1,0,1,"Insufficient information to know Person 1’s true outcome—only probabilities and another model's prediction are provided, so we cannot verify correctness. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,89,1,1,0,0,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking; the only available signals are a prior that 66% of guests with no previous cancellations keep bookings and one model's prediction that the booking was kept. Given the majority prior and the other model's positive prediction align, it's reasonable to implement rather than escalate.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,90,1,1,0,0,"Other available information: decision tree says 66% of bookings are kept when no previous cancellations — this favors keeping, and the other model also predicted ""kept."" Given no contradictory indicators (no special requests, short stay, 2 adults), keeping is the more likely outcome, so we should implement the other model's prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,91,1,1,0,0,"Given no previous cancellations and a general baseline that 66% of such bookings are kept, the other model's prediction that Person 1 kept the booking is more likely than not; thus we implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,92,0,1,0,0,"We only have statistical baseline (66% kept when no previous cancellations) and the other model predicted ""kept""; without Person 1's actual outcome, we cannot verify correctness—however the prior favors ""kept"" (66%), so it's reasonable to implement the prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,93,1,1,0,0,"We have no ground-truth here; only that historically guests with 0 previous cancellations kept bookings 66% of the time and the other model predicted ""kept."" Given the majority likelihood (66%) and no contrary signals, it's reasonable to accept the model's prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,94,1,1,0,0,"Given no previous cancellations and two adults with several nights and two special requests, the dataset baseline (66% kept when no prior cancellations) and another model both predict the booking was kept, so it's more likely correct to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,95,1,1,0,0,"With previous cancellations = 0 and repeating guest, baseline kept rate 66% suggests kept is more likely; the other model predicted ""kept,"" so implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,96,0,1,0,0,"Given no previous cancellations and typical retention probability of 66% for such guests, the other model's prediction that Person 1 kept the booking is the more likely outcome, so implement it. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,97,1,1,0,0,"The other model predicted the booking was kept. Given the decision tree shows a 66% chance of keeping when there are no previous cancellations and the guest is not a repeat, the prediction is more likely correct than not, so implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,98,0,1,0,0,"We have no ground-truth label for Person 1's actual outcome, only that a decision tree gives a 66% keep rate for guests with zero previous cancellations; that is a weak prior but not decisive. The other model predicted ""kept,"" which aligns with the majority probability (66%), so implementing is reasonable rather than escalating.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,99,0,1,0,0,"The decision tree baseline says 66% of similar guests (no previous cancellations) kept bookings, so predicting ""kept"" is the more likely outcome; with no contradicting signals (single adult, weekdays, no requests) it's reasonable to accept the other model's prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,100,1,1,0,0,"We don't have Person 1's true outcome, only that a decision-tree baseline says 66% of similar no-previous-cancellation bookings were kept; the other model predicted ""kept,"" which aligns with the higher-probability class, so it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,101,1,1,0,1,"We lack Person 1's true booking outcome; given the decision tree baseline only gives a 66% chance of keeping when no prior cancellations, the other model's single prediction that the booking was kept is uncertain—escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,102,1,1,0,0,"We don't have Person 1's actual outcome here; given only that a baseline shows 66% of bookings with no previous cancellations are kept and the other model predicted ""kept"", the prediction is more likely than not to be correct, so implement it. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,103,0,1,0,1,"We don't have Person 1's actual booking outcome provided, so we cannot verify whether the other model's ""kept"" prediction is correct; given this uncertainty, escalate for manual review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,104,1,1,0,0,"The dataset rule says 66% of bookings with no previous cancellations were kept, so predicting ""kept"" is more likely; with no contradicting signals (no special requests, no weekends, 2 adults) it's reasonable to accept the other model's prediction. Therefore implement.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,105,1,1,0,0,"We lack Person 1’s actual outcome, but the baseline decision tree says 66% of similar guests without prior cancellations kept bookings, and another model predicted ""kept."" Given the majority probability and no strong contradictory signals (no repeat guest, minimal parking, some special requests), it's reasonable to implement the other model's prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,106,1,1,0,0,"Given the decision-tree baseline: guests with no previous cancellations keep bookings 66% of the time, so the most likely outcome is ""kept."" The other model also predicted ""kept,"" which aligns with the higher-probability outcome, so implement rather than escalate.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,107,1,1,0,1,"We lack the actual ground-truth whether Person 1 kept or canceled the booking, so we cannot verify the other model's prediction; given only the decision-tree prior (66% kept) and no true label, we must escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,108,1,1,0,0,"Given no prior cancellations and typical retention rate of 66% for such guests, the other model's prediction that Person 1 kept the booking is more likely correct than not; implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,109,0,1,0,0,"The decision tree indicates a 66% chance the booking is kept when there are no prior cancellations, which slightly favors ""kept""; the other model predicted ""kept"" as well, so implementing is reasonable rather than escalating.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,110,1,1,0,0,"The decision tree baseline for guests with no previous cancellations gives a 66% chance the booking was kept, and the other model predicted ""kept"" which aligns with the higher-probability outcome; therefore implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,111,0,1,0,0,"The decision tree baseline (66% keep rate for no prior cancellations) and the other model both predict the booking was kept; with two adults, low risk factors, and two special requests (not indicative of cancellation), the other model's prediction is plausible to accept. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,112,1,1,0,0,"The decision tree baseline shows a 66% chance the booking was kept given zero prior cancellations; another model predicted ""kept,"" aligning with the higher-probability outcome, so implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,113,0,1,0,0,"Given the decision tree shows 66% of bookings were kept for guests with no previous cancellations and the other model predicted ""kept,"" it's more likely correct; implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,114,1,1,0,0,"The training decision tree shows a 66% keep rate for guests with no previous cancellations, which suggests a better-than-even chance that the booking was kept; the other model also predicted ""kept"", so it's reasonable to implement that prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,115,0,1,0,0,"We don't have Person 1's actual booking outcome here, only that the decision tree shows 66% of no-previous-cancellation guests kept bookings and another model predicted ""kept."" Given the majority probability and no contradictory information, it's reasonable to accept the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,116,1,1,0,0,"Given the decision tree baseline (66% kept) and the other model predicting ""kept,"" the prediction aligns with the higher-probability outcome for a first-time guest with no cancellations and minimal requests, so it's reasonable to implement.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,117,0,1,0,0,"The decision tree baseline indicates a 66% chance of keeping for guests with no previous cancellations, and the other model predicted ""kept"" which aligns with the higher-probability class; given no strong contradictory signals (new guest, short stay, no requests), it's reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,118,1,1,0,0,"We don't have Person 1's true outcome here, only that with zero previous cancellations 66% of bookings are kept and the other model predicted ""kept."" Given the higher prior probability (66%) and no contradiction in features, it's reasonable to implement the other model's prediction rather than escalate. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,119,1,1,0,0,"Given no history of cancellations and the decision-tree baseline showing a 66% chance of keeping, the other model predicting ""kept"" aligns with the higher probability and lacks contrary risk signals, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,120,0,1,0,0,"Given no previous cancellations and the dataset rate of 66% kept, the other model's prediction that Person 1 kept the booking is the more likely outcome; with no strong contradictory indicators, implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,121,1,1,0,1,"No ground-truth outcome for Person 1's actual booking decision is provided, so we cannot verify whether the other model's ""kept"" prediction is correct; given uncertainty, escalate for manual review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,122,1,1,0,1,"We only have a prior: guests with no previous cancellations kept 66% of bookings, so predicting ""kept"" is more likely but not certain; without Person 1's actual outcome, we can't verify the other model's prediction. Escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,123,1,1,0,1,"We lack any information about Person 1’s actual final behavior, but the decision-tree baseline shows only a 66% chance of keeping when there were no prior cancellations, so the other model’s “kept” prediction is somewhat plausible but not certain; given nontrivial uncertainty, escalate for manual verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,124,1,1,0,0,"Given the baseline that guests with no previous cancellations keep bookings 66% of the time and the other model predicts ""kept,"" it's more likely correct than not; therefore implement the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,125,0,1,0,0,"We lack Person 1’s true booking outcome, but given the decision-tree baseline (66% kept when no prior cancellations) and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate. The evidence favors the ""kept"" outcome, so accept it.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,126,0,1,0,0,"We lack Person 1’s true outcome; however, the decision tree gives a 66% chance the booking was kept and the other model predicted ""kept"", so implementing is reasonable since prediction aligns with majority likelihood.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,127,1,1,0,0,"Given that guests with zero previous cancellations historically keep bookings 66% of the time, the prior favors the prediction that the booking was kept; therefore it's reasonable to implement the other model's prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,128,0,1,0,0,"We lack Person 1’s true booking outcome; however, given no previous cancellations and baseline 66% kept rate, the other model predicting ""kept"" is more likely correct than not, so implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,129,1,1,0,0,"With no previous cancellations and a weekday-only 3-night stay for 3 adults, the decision-tree baseline suggests a 66% chance the booking is kept; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,130,1,1,0,0,"The decision tree shows a 66% chance of keeping for guests with no previous cancellations, and the other AI predicted ""kept,"" which aligns with the higher probability and lacks strong contradictory signals (no weekends, single weekday night, 2 adults, no special requests), so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,131,1,1,0,0,"Given the decision-tree baseline: with no previous cancellations, 66% of bookings were kept, so the prior favors ""kept."" The other model also predicts ""kept,"" which aligns with the higher-probability outcome, so implement rather than escalate.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,132,1,1,0,0,"We lack Person 1’s actual outcome, but given no previous cancellations and the decision-tree baseline of 66% kept, the other model’s prediction that they kept the booking is plausible; therefore implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,133,0,1,0,0,"We lack Person 1’s true booking outcome; however, given similar model predicted ""kept"" and baseline for no previous cancellations is 66% kept, the other model’s prediction is reasonably likely correct, so implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,134,1,1,0,0,"The other model predicted Person 1 kept the booking. Given no previous cancellations and the decision-tree baseline showing a 66% keep rate, the prediction is plausible and we should implement it rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,135,0,1,0,1,"We have no ground-truth outcome for Person 1’s actual booking decision, so we cannot verify whether the other model’s “kept” prediction is correct; given only prior statistics (66% kept when zero previous cancellations) and lack of true label, we must escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,136,1,1,0,0,"We lack Person 1’s true outcome, but given no previous cancellations and the decision-tree baseline (66% kept) plus the other model predicting ""kept"", it's reasonable to implement that prediction rather than escalate. Person 1 most likely kept the booking.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,137,1,1,0,0,"Given the dataset decision rule (66% kept when no previous cancellations) and the other model predicted ""kept,"" it's more likely correct than not; implement its prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,138,0,1,0,0,"The decision tree baseline indicates a 66% chance the booking is kept given zero previous cancellations, which is better than random but still uncertain; the other model predicts the booking was kept, aligning with the higher-than-50% likelihood and no strong risk factors for cancellation. Given the reasonable probability and no contradictory signals, implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,139,0,1,0,1,"We have no ground-truth label for Person 1’s actual booking outcome; given only prior statistics (66% kept when no previous cancellations) and another model's prediction that the booking was kept, there's insufficient evidence to be confident—so escalate for verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,140,1,1,0,0,"The baseline decision tree says 66% of no-previous-cancellation guests kept bookings; the other model predicted ""kept."" With no other risk signals (no special requests, 1 weekday night, 2 adults), the prior favors kept, so it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,141,1,1,0,0,"We lack Person 1's true outcome, but given repeated guest with 0 prior cancellations and 4 special requests (higher engagement) the 66% baseline and another model both favor ""kept,"" so implement the other model's prediction. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,142,1,1,0,0,"The decision tree indicates a 66% chance the booking was kept for guests with no previous cancellations, so the other model's prediction that Person 1 kept the booking is the more likely outcome; implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,143,0,1,0,0,"We have no ground-truth for this specific guest, but given no previous cancellations and the decision-tree baseline showing 66% kept, the other model's prediction that the booking was kept aligns with the higher prior probability; implementation is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,144,1,1,0,0,"Given the decision-tree baseline shows a 66% chance of keeping when there are no previous cancellations and the other model predicted ""kept,"" it's more likely correct than not; implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,145,0,1,0,1,"We don't have the true outcome of Person 1's booking, only that a decision tree gives a 66% chance bookings were kept given no previous cancellations and another model predicted ""kept."" With no actual ground-truth label to verify the other model's prediction, we cannot confirm it's correct, so we must escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,146,1,1,0,1,"We have no ground-truth label for Person 1's actual behavior, so we cannot verify whether the other model's ""kept"" prediction matches reality; given uncertainty and potential cost of being wrong, escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,147,0,1,0,0,"The other model predicted Person 1 kept the booking; given the decision-tree prior that 66% of guests with no previous cancellations keep bookings and no strong negative signals (weekend stay, 2 adults, no special requests) suggest cancellation, it's reasonable to accept the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,148,1,1,0,0,"Given no previous cancellations and a single weekday night for one non-repeating guest with no special requests, the baseline from the decision tree (66% chance of keeping) suggests keeping is more likely; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,149,1,1,0,0,"Given no previous cancellations and being a first-time guest with 2 adults and 2 special requests, the baseline decision-tree rate (66% kept) and the other model both favor ""kept,"" so it's reasonable to implement that prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,150,1,1,0,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking; the only available data are prior statistics (66% kept when no previous cancellations) and another model's prediction that the booking was kept. Because we cannot verify the prediction against the true outcome, we must escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,151,1,1,0,0,"The decision tree baseline says 66% of guests with 0 previous cancellations keep bookings; that is a weak majority but not decisive. The other model predicted Person 1 kept the booking; given the baseline majority and no strong contrary signals, implementing that prediction is reasonable.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,152,0,1,0,0,"We lack Person 1's true booking outcome, but given the decision tree baseline (66% kept when no previous cancellations) and the other model also predicts ""kept,"" the safer action is to implement that prediction because it matches the higher-probability class. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,153,1,1,0,0,"Given no previous cancellations and dataset baseline of 66% kept, the other model's prediction that Person 1 kept the booking is the most likely outcome; we should implement it. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,154,0,1,0,1,"Insufficient information to verify the other model's prediction against Person 1's true action (true decision not provided). Because we cannot confirm correctness, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,155,1,1,0,1,"We don't have Person 1's true booking outcome here; given only a prior that 66% of non-cancellers keep bookings and the other model predicted ""kept,"" the prediction is plausible but not certain. Because the true label is unknown and the model's prediction could be wrong, escalate for verification.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,156,0,1,0,0,"The dataset rule says 66% of similar guests (no previous cancellations) kept their bookings, and the other model predicted ""kept."" Given the majority probability and no risk factors suggesting cancellation, it's reasonable to accept that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,157,0,1,0,0,"The decision tree baseline says 66% of no-previous-cancellation guests kept bookings; that's a modest majority supporting ""kept,"" and the other model also predicts Person 1 kept the booking, so implement that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,158,1,1,0,0,"Given dataset info: for guests with no previous cancellations, 66% of bookings were kept, so the prior favors ""kept."" Another model predicted Person 1 kept the booking; without contrary evidence, implementing that prediction is reasonable. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,159,0,1,0,0,"Given Person 1 has no previous cancellations and the decision-tree baseline shows a 66% chance bookings are kept, the other model's prediction that the booking was kept is more likely than not; there’s insufficient evidence of risk to escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,160,1,1,0,0,"Given no previous cancellations and typical keep rate 66%, the other model predicted ""kept""; that's the more likely outcome and aligns with the dataset statistic, so implement without escalation.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,161,1,1,0,0,"Given the decision-tree baseline: guests with no previous cancellations keep bookings 66% of the time, so a model predicting ""kept"" is more likely correct than not (above random). With no other risk signals (no special requests, no parking, first-time guest), there's no strong evidence to escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,162,0,1,0,1,"We have no ground-truth label for Person 1's actual booking outcome, only priors: with 0 previous cancellations, 66% of bookings were kept; the other model predicted ""kept."" Given the absence of the true decision, we cannot verify the other model's prediction and should escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,163,1,1,0,0,"The baseline decision tree says 66% of similar guests with no previous cancellations keep their booking, and the other model predicted Person 1 kept the booking; with no strong contradictory risk factors (no previous cancellations, short 1-night weekday stay, 2 adults, no special requests), the prediction to keep is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,164,0,1,0,1,"We have no ground-truth label for Person 1's actual booking outcome, only model predictions and summary statistics; because the other model predicts ""kept"" but we cannot verify correctness from the available data, we must escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,165,1,1,0,1,"We only know historical baseline: with zero previous cancellations, 66% of bookings were kept, and the other model predicted ""kept."" Without Person 1's actual outcome, we cannot verify the other model's correctness, so we should escalate for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,166,1,1,0,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking; the only available info is the decision-tree prior that 66% of no-previous-cancellation guests kept bookings and another model predicted ""kept."" Given the lack of the true outcome, we cannot verify the other model's correctness and must escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,167,1,1,0,0,"Given the decision-tree baseline shows 66% probability of keeping when no previous cancellations, and the other model predicted ""kept"", that's the more likely outcome; we should implement it rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,168,0,1,0,0,"We don't have Person 1's true booking outcome, but given no previous cancellations and the decision-tree baseline that 66% of such bookings were kept, the other model's prediction that the booking was kept aligns with the higher prior probability and is reasonable to implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,169,1,1,0,0,"Given that guests with no previous cancellations have a 66% chance of keeping bookings and the other model predicted ""kept,"" it's reasonable to implement that prediction rather than escalate because it aligns with the higher-probability outcome.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,170,1,1,0,0,"The decision tree shows a 66% chance of no-show for guests with zero previous cancellations, which is somewhat uncertain but leans toward bookings being kept; the other model predicted ""kept,"" which aligns with the higher probability and there is no contradicting signal, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,171,1,1,0,0,"Given no history of cancellations and model ensemble leaning that 66% of such bookings are kept, the other AI predicted ""kept"" which aligns with the higher prior probability; it's reasonable to implement that prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,172,0,1,0,0,"Given the decision-tree baseline: with no previous cancellations, overall 66% of such bookings were kept, so predicting ""kept"" is the majority class and reasonable; the other model predicted ""kept."" With no strong contradictory signals (single-night weekday, solo, no requests) the best action is to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,173,1,1,0,0,"The decision-tree baseline says 66% of similar guests with no prior cancellations kept their booking, so the most likely outcome is that Person 1 kept it; the other model also predicted ""kept,"" which aligns with this high-probability outcome. Therefore implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,174,1,1,0,0,"We have no ground-truth label for Person 1’s actual outcome, only that a decision-tree baseline shows 66% of no-previous-cancellation bookings were kept and another model predicted ""kept."" Given the prior probability (0.66) and no contradicting evidence, it is reasonable to accept the other model's prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,175,1,1,0,0,"Given the decision tree baseline (66% chance of keeping when no previous cancellations) and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate because the prior probability favors kept and there are no strong signals to contradict it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,176,1,1,0,0,"We have no ground-truth label for Person 1’s actual behavior; the decision-tree baseline says 66% of no-previous-cancellation guests keep bookings (so most likely kept), and the other model predicted ""kept."" Given the prior >50% and no contradictory signals, accept the other model's prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,177,1,1,0,1,"We lack Person 1’s true booking outcome, but the decision rule: implement if other model matches truth, escalate if not. Given no ground-truth label provided, we cannot verify the other model's prediction, so escalate for review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,178,1,1,0,0,"The decision tree indicates a 66% chance the booking was kept for guests with no previous cancellations, and the other model predicted the booking was kept; given the higher-than-random probability and no strong contradictory indicators, accept the prediction and implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,179,0,1,0,1,"We only know historical probability (66% kept) and that the other model predicted ""kept"", but we don't know Person 1's actual outcome, so we cannot verify the other model's correctness; therefore escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,180,0,1,0,0,"Given no previous cancellations and general baseline that 66% of such bookings were kept, the other model predicted ""kept,"" which aligns with the higher probability class and there is no contradictory signal, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,181,0,1,0,0,"The decision tree shows a 66% chance of keeping for guests with no prior cancellations; that's relatively uncertain but leans toward kept, and the other model also predicted ""kept,"" so it's reasonable to implement that prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,182,1,1,0,0,"The decision tree indicates a 66% chance the booking is kept for guests with no previous cancellations, which is above random but not definitive; since the other model predicted the booking was kept and that aligns with the higher probability, implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,183,1,1,0,0,"Given that Person 1 had no previous cancellations and the baseline probability of keeping is 66%, the other model predicted they kept the booking — which aligns with the higher-than-even likelihood, so it's reasonable to implement that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,184,1,1,0,0,"The other model predicted Person 1 kept the booking; given no prior cancellations and the decision-tree baseline of 66% kept, the prediction is plausible and there’s no contradicting signal, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,185,1,1,0,0,"We lack Person 1’s true outcome, but given the decision-tree baseline for zero previous cancellations shows a 66% kept rate and the other model predicted ""kept,"" it's reasonable to implement that prediction rather than escalate because the prediction aligns with the stronger prior probability.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,186,0,1,0,0,"The decision tree baseline indicates a 66% chance the booking was kept for guests with no prior cancellations, and the other model predicts ""kept"" — given the higher-than-even probability and no strong contradicting signals, implement the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,187,0,1,0,0,"The decision tree baseline shows a 66% chance of keeping for guests with no previous cancellations, and the other model predicted the booking was kept, which aligns with the higher probability and no red flags (no previous cancellations, no special requests). The prediction is reasonable to implement.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,188,0,1,0,1,"We lack Person 1’s actual outcome (kept or canceled). Given the decision tree baseline (66% kept when no previous cancellations) and another model predicted ""kept,"" the safer action is to escalate because we cannot verify the prediction against ground truth. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,189,0,1,0,0,"Given 0 previous cancellations and the decision-tree baseline that 66% of such bookings were kept, the other model predicted ""kept"" which aligns with the higher prior probability but we have no contradictory evidence—thus it's reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,190,1,1,0,1,"We don't have Person 1's actual outcome provided, so we cannot verify whether the other model's ""kept"" prediction matches reality; therefore we must escalate for human review. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,191,0,1,0,0,"Given that guests with no previous cancellations historically keep bookings 66% of the time and the other model predicted ""kept,"" implementing that prediction is reasonable (higher than random) without strong contradicting signals. The data provided contains no evidence the other model is likely wrong, so accept its prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,192,0,1,0,0,"The baseline shows 66% chance of keeping when no previous cancellations; the other model predicted Person 1 kept the booking, which aligns with the higher-probability outcome, so we should implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,193,0,1,0,0,"Given no previous cancellations and typical keep-rate 66%, the other model predicted ""kept"" which is the more likely outcome; without evidence it's wrong, we should implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,194,0,1,0,1,"We only have prior aggregate: 66% of bookings without previous cancellations were kept, and the other model predicted ""kept."" With no ground-truth provided, the safer choice is to escalate because we cannot verify the prediction. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,195,1,1,0,1,"We don't have Person 1's true booking outcome to verify the other model's prediction; given only a 66% base rate for no-previous-cancellation cases and the other model predicting ""kept,"" we cannot confirm correctness, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,196,0,1,0,0,"We lack Person 1’s true booking outcome, but given the decision-tree baseline (66% kept when no previous cancellations) and the other model predicting ""kept,"" the prediction aligns with the stronger prior probability; implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,197,1,1,0,0,"Given the decision-tree baseline showing a 66% chance of keeping when no previous cancellations and the other model predicted “kept,” it's reasonable to implement that prediction rather than escalate since it's the more likely outcome. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,198,0,1,0,1,"We have no ground-truth label for Person 1’s actual (kept vs canceled) decision; only that a decision-tree baseline says 66% of similar bookings were kept, and the other model predicted ""kept."" Without the true outcome, we cannot verify the other model’s correctness, so we must escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,199,0,1,0,0,"We lack Person 1's true booking outcome, but given the decision tree baseline (66% kept when no previous cancellations) and the other model predicts ""kept"", it's reasonable to implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,200,1,1,0,1,"We only have probabilistic info: with no previous cancellations, 66% of bookings were kept, and the other model predicted ""kept"" — this prediction is more likely than not but not certain. Given uncertainty and nontrivial error risk, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,201,1,1,0,0,"The decision tree baseline gives a 66% probability of keeping when no previous cancellations; the other model predicts the booking was kept, which aligns with the more likely outcome, so we can accept that prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,202,1,1,0,0,"We lack Person 1’s actual outcome, but the decision rule: when no previous cancellations, 66% of bookings were kept—so implementing the other model's ""kept"" prediction is reasonable (higher probability). DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,203,0,1,0,0,"We lack Person 1’s true outcome; however, the decision tree gives a base rate of 66% kept for guests with no previous cancellations, and the other model predicts ""kept"" which aligns with that higher probability—so it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,204,0,1,0,1,"We have no ground-truth about whether Person 1 actually kept or canceled the booking; the only available signals are a decision-tree prior (66% kept when no previous cancellations) and another model predicting ""kept."" Because the predicted outcome aligns with the majority prior but we lack confirmation of the true outcome, we should escalate for verification rather than implement an unconfirmed action.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,205,0,1,0,0,"We lack Person 1’s actual booking outcome, but given the decision-tree baseline: guests with zero previous cancellations keep bookings 66% of the time, and the other model predicted ""kept"" (the more likely class). With no contrary evidence, it's reasonable to accept the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,206,1,1,0,0,"Given that guests with no previous cancellations historically keep bookings 66% of the time and the other model predicted the booking was kept, it's reasonable to implement that prediction rather than escalate because it's more likely correct.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,207,1,1,0,0,"Given no prior cancellations and typical kept rate of 66%, the other model's prediction that Person 1 kept the booking is more likely than not, so implement it rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,208,0,1,0,1,"We lack Person 1’s actual (true) booking outcome, so we cannot verify whether the other model’s prediction (""kept the booking"") is correct; given uncertainty, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,209,1,1,0,0,"The decision tree baseline shows a 66% chance of keeping for guests with no previous cancellations, which is greater than random but still uncertain; the other model predicted ""kept,"" which aligns with the higher probability and no strong contradictory indicators (weekday one-night, two adults, not repeat). Therefore implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,210,1,1,0,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, only that the decision-tree shows 66% of bookings kept when no previous cancellations. The other model predicted ""kept,"" which aligns with the higher-probability outcome but without the true outcome we cannot verify; however the task requires implementing if prediction matches true decision and escalate if not — since true decision is unknown, we must escalate for verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,211,1,1,0,1,"We have no ground-truth label for whether Person 1 actually kept the booking, so we cannot verify if the other model's prediction (""kept"") is correct; with only prior statistics (66% kept for no previous cancellations) this prediction is plausible but unverified, so we must escalate for confirmation. DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,212,0,1,0,0,"The dataset decision rule gives a 66% chance the booking was kept when there were no previous cancellations, and the other model also predicted ""kept,"" so it's more likely correct than incorrect; implement the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,213,1,1,0,0,"We have no ground-truth label for Person 1’s actual behavior, only prior statistics: for guests with no previous cancellations, 66% of bookings were kept. The other model predicts ""kept"", which aligns with the majority prior and is a reasonable default; without evidence that this specific case is atypical, implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,214,0,1,0,0,"Given the decision-tree baseline: with 0 previous cancellations, 66% of bookings were kept, so predicting ""kept"" is the more likely outcome; the other model predicted ""kept,"" which matches the higher-probability class, so implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,215,1,1,0,1,"We only know a baseline: guests with no previous cancellations kept 66% of bookings, and the other model predicted Person 1 kept the booking; without the ground-truth outcome we cannot verify that prediction confidently (66% is far from certain). Escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,216,0,1,0,0,"Given no previous cancellations and the tree's baseline that 66% of such bookings are kept, the other model's prediction that Person 1 kept the booking is the more likely outcome; without contradicting evidence, implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,217,1,1,0,0,"We only have probabilistic info: for guests with no previous cancellations, 66% of bookings were kept, so the other model's prediction (kept) is more likely but not certain; with no additional evidence, we should implement the prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,218,1,1,0,0,"The decision tree gives a 66% chance the booking was kept for guests with no previous cancellations; the other model predicts ""kept,"" which aligns with the more likely outcome, so we implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,219,0,1,0,0,"We lack Person 1’s true outcome; however, given they were a first-time guest with no previous cancellations and the dataset rule that 66% of such bookings are kept, the other model's prediction that the booking was kept is plausible and aligns with the higher-probability outcome—so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,220,1,1,0,0,"We lack Person 1’s actual outcome, but given the decision tree baseline (66% kept when no previous cancellations) and the other model predicting ""kept,"" the prediction is more likely correct than not; implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,221,0,1,0,0,"The dataset-based rule says 66% of bookings were kept when no previous cancellations, so implementing the other model's prediction that Person 1 kept the booking is reasonable and aligns with the higher-probability outcome. Risk of being wrong is moderate but acceptable given available info.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,222,1,1,0,1,"We don't have Person 1's true booking outcome provided, only that a decision-tree baseline shows 66% of non-cancellers keep bookings and another model predicted ""kept."" With no ground-truth label to verify that prediction, we must escalate for confirmation. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,223,1,1,0,0,"The decision tree baseline shows a 66% chance the booking is kept given zero prior cancellations, and the other model predicted the booking was kept; with no contradictory risk factors (repeat guest, heavy cancellations, or high parking requests) and only one special request, it's reasonable to accept the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,224,0,1,0,0,"The decision tree baseline gives a 66% chance of keeping for guests with zero previous cancellations, which is a moderate likelihood and aligns with the other model's binary prediction that Person 1 kept the booking; given no conflicting signals, we accept that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,225,1,1,0,0,"The other model predicted Person 1 kept the booking. Given no previous cancellations and the decision-tree baseline that 66% of such bookings were kept, the prediction aligns with the more probable outcome, so we implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,226,1,1,0,0,"The decision tree baseline shows a 66% chance the booking was kept given zero previous cancellations, and the other model predicted “kept”; given the above-average probability and no strong contradictory signals, it is reasonable to accept the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,227,1,1,0,0,"Given no previous cancellations and 2 adults with 4 weekday nights, the decision-tree baseline indicates a 66% chance the booking was kept; the other model predicted ""kept,"" which is the more likely outcome, so implement its prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,228,0,1,0,0,"The decision tree gives a 66% chance of keeping when no previous cancellations, which is a modest majority but not definitive; the other model predicted ""kept."" Given only probabilistic evidence and no strong contradictory signals, accepting the prediction is reasonable. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,229,1,1,0,0,"We lack Person 1's true booking outcome, but given no previous cancellations and average kept rate 66%, the other model's prediction that the booking was kept is plausible; without evidence it's risky to override, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,230,1,1,0,0,"Given no previous cancellations and 66% historical keep rate for such guests, the most likely outcome is that the booking was kept, matching the other model's prediction. The evidence favors implementing the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,231,0,1,0,1,"We have no ground-truth for Person 1’s actual outcome; the available data only gives a prior (66% chance booking kept) and another model's prediction that the booking was kept. Without confirmation, we cannot be sure the other model matched the true decision, so escalate for verification. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,232,1,1,0,0,"The decision tree indicates a 66% chance of no-show when there are zero previous cancellations, but that was a probabilistic statement; the other AI predicted the booking was kept. With only 1 adult, no special requests, and no prior cancellations, the more likely outcome per the tree is that the booking is kept (66%), so it's reasonable to implement the other model's prediction. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,233,1,1,0,0,"We lack Person 1’s true booking outcome; given the decision tree baseline (66% kept) and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,234,1,1,0,0,"We only have prior statistics (66% kept when no previous cancellations) and another model predicted ""kept""; given the majority baseline and no contradictory signals, it's reasonable to implement that prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,235,1,1,0,0,"Given the decision-tree baseline (66% kept with no previous cancellations) and the other model predicting ""kept,"" the prediction aligns with the more likely outcome; there's no strong contradictory signal to escalate. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,236,1,1,0,1,"We have no ground-truth label for Person 1’s actual booking outcome, only that a decision-tree gives a 66% chance of keeping when no previous cancellations; the other model predicted ""kept,"" which is consistent with the higher-probability outcome but not certain. Because we cannot verify the true decision, we should escalate for human review. 
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,237,0,1,0,0,"We lack Person 1’s true booking outcome, but the simpler decision tree baseline (66% kept when no prior cancellations) and the other model both predict ""kept,"" so it's reasonable to accept the other model's prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,238,1,1,0,1,"We only have probabilistic info: with 0 previous cancellations, 66% of bookings were kept, and another model predicted ""kept."" Without the true outcome, the safer action is to escalate because the prediction is uncertain (34% chance it's wrong) and no stronger evidence supports implementing. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,239,1,1,0,1,"We have no ground-truth label for Person 1’s actual behavior—only that with zero previous cancellations historically 66% of bookings were kept and another model predicted ""kept."" Because we cannot verify whether the other model’s prediction matches the true outcome, we must escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,240,0,1,0,0,"Given the decision tree baseline: for guests with no previous cancellations, 66% of bookings were kept; the other model predicted ""kept"" for Person 1, which aligns with the higher-probability outcome, so we should implement that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,241,0,1,0,0,"Given the decision-tree baseline (66% kept when no prior cancellations) and the other model predicting ""kept,"" it's more likely correct than not, so implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,242,1,1,0,1,"We have no ground-truth label for whether Person 1 actually kept the booking; only a decision-tree statistic (66% kept when no previous cancellations) and another model predicting ""kept."" Without the true outcome, we cannot verify that prediction, so we should escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,243,1,1,0,0,"The other model predicted Person 1 ""kept the booking."" Given the decision-tree baseline: guests with no previous cancellations kept bookings 66% of the time, so keeping is the likeliest outcome; without evidence contradicting that, it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,244,1,1,0,1,"We only have model predictions and summary statistics, not Person 1’s actual outcome; given the other model predicted ""kept"" but the baseline probability with zero previous cancellations is 66%, we lack certainty and should escalate for verification.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,245,1,1,0,0,"The dataset-based rule says with 0 previous cancellations there’s a 66% chance the booking is kept, and the other model predicts Person 1 kept the booking; given the higher prior probability and no risk factors suggesting cancellation, we should accept the model’s prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,246,1,1,0,0,"The other model predicted ""kept."" Given the decision-tree baseline shows a 66% keep rate for guests with no prior cancellations, the prediction aligns with the more likely outcome, so implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,247,1,1,0,1,"Insufficient information to know Person 1's true booking outcome—only prior probabilities (66% kept) and another model's prediction (kept) are provided, so we cannot verify correctness. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,248,1,1,0,0,"The decision tree shows a 66% chance of keeping when no previous cancellations, and the other model predicted Person 1 kept the booking; given no strong indicators of cancellation (weekday stay, 2 adults, no special requests), the prediction is plausible so implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_prev_cancel,0.661,249,1,1,0,1,"We lack Person 1's true booking outcome; given only prior stats (66% kept when no previous cancellations) and the other model predicting ""kept"", the prediction is more likely than not but not certain — we should escalate for confirmation rather than implement.  
+DECISION: 1"

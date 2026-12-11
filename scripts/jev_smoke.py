@@ -123,3 +123,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def told_escalate_prompt(prompt):
+    """Escalation prompt rewritten for a prediction that came from another model (pipeline 'told' variants)."""
+    assert prompt.count("You predicted") == 1 and prompt.count("your prediction") == 3, prompt
+    return prompt.replace("You predicted", "Another AI model predicted").replace("your prediction", "the other model's prediction")

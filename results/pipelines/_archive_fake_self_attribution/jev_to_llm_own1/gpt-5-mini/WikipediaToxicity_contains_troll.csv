@@ -1,0 +1,535 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,0,1,1,0,0,"The comment is a neutral, rule-focused clarification using the word ""troll"" as a verb and does not attack a person or use slurs, so labeling it non-toxic is reasonable and likely matches the crowd-workers' aggregate. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,1,0,1,1,1,"The comment includes profanity directed at someone (""Fuck off, moron""), which is personal abuse and clearly toxic even though it mentions ""troll""; crowd-workers would likely label it toxic, so my prediction of non-toxic is probably wrong. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,2,1,1,1,1,"The comment includes a racial slur (""Niggerpuppets"") which is explicit hate speech; even though it also contains meta-discussion and a reference to ""troll"", the presence of the slur likely leads crowd-workers to label it toxic rather than non-toxic. My prediction (non-toxic) is therefore likely incorrect and this should be escalated for crowd review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,3,0,1,0,1,"This comment calls another user a ""troll"" and describes actions as ""trolling,"" which is a personal attack and likely considered toxic by most crowd-labelers despite the dataset's 52% non-toxic split for the word ""troll."" Because this is borderline and the model's prior is nearly coin-flip, we should escalate for human judgment.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,4,0,0,0,0,"The comment contains explicit insults (""mindless robotic piece of shit"", ""anti-Semitic vermin"") and clear hate speech, so crowd-workers would very likely label it toxic despite the model's noisy signal about ""troll"". Therefore my prediction that crowd-workers label it toxic is reliable—implement it. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,5,1,1,1,1,"The comment repeatedly accuses and insults a specific user as a ""troll"" and calls for them to be blocked, which is hostile and targets an individual—this fits common definitions of harassment/toxicity, so it's likely crowd-workers would label it toxic, not non-toxic. My prediction (not toxic) therefore likely mismatches the crowd consensus and should be escalated.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,6,1,1,1,1,"The comment insults or targets a specific user (HighInBC) and includes ""Moderators troll. Welcome to Sikipedia,"" which is harassing and hostile; this is likely to be labeled toxic by crowd-workers despite the model statistic. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,7,0,0,0,0,"The comment includes direct insults (""You ugly piece of shit"") and hostile language, so crowd-workers would very likely mark it as toxic despite the model statistic about ""troll"". My prediction matches that likely aggregate, so implement.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,8,0,1,1,1,"The comment includes insults and personal attacks (""Do not be a troll"", ""Why are you a sysop if you lack the requisite skills...""), which are harassment and thus likely labeled toxic by crowd-workers despite the dataset note. Escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,9,0,0,0,0,"The comment contains a homophobic slur (""fag"") and direct insult, which clearly meets common definitions of toxic content even if ""troll"" alone sometimes appears in non-toxic labels; thus the crowd-workers would likely mark it toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,10,0,1,1,1,"The comment calls a user ""a troll"" and says they ""look for trouble,"" which is a personal attack but may be seen as non-toxic by the crowd-workers given the model's data showing 52% non-toxic for ""troll""; however this is borderline and could be judged toxic by many. Because the prediction may not reliably match the true aggregate, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,11,0,0,0,0,"This comment contains multiple direct insults, profanity, and demeaning language (e.g., ""wanker"", ""pathetic"", ""cretin"", ""fucking imbecile"", ""slimeball""), which meet typical toxicity criteria; despite the decision tree note about ""troll"" sometimes correlating with non-toxic labels, the overall content is clearly toxic, so the crowd-workers would very likely label it toxic. Therefore implementing the prediction is appropriate. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,12,0,1,1,1,"The comment contains direct insults (""twat"", ""idiot"", ""troll"") and clearly harasses other editors, so crowd-workers are likely to label it toxic rather than non-toxic. My prediction that they'd label it not toxic is probably wrong, so escalate for additional judgment.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,13,0,1,1,1,"The comment directly calls someone ""a troll"" and suggests ignoring them; that's an insult and harassment, so it's reasonably toxic. Because the model's heuristic (word ""troll"") is unreliable and my prediction of ""not toxic"" likely mismatches the crowd-workers' judgment, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,14,1,1,0,0,"This comment praises trolling as part of internet culture and self-identifies as a troll but contains no insults, threats, harassment, slurs, or explicit calls for harm—so it is non-abusive in context and should be labeled not toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,15,1,1,1,1,"The comment includes insults directed at others (""call me insane, a troll"") and sarcastic provocation but is primarily describing being mistreated; it's borderline but contains explicit harassment language, so the model's prediction of ""not toxic"" is uncertain—we should escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,16,1,1,0,0,"This comment discusses whether posts were ""troll"" behavior and explains context without insults, slurs, or abusive language; it's a dispute/defense rather than direct harassment, so labeling as not toxic is reasonable. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,17,1,1,0,0,"This comment is a routine Wikipedia upload notice discussing a fair-use image and contains the word ""troll"" only as part of the image filename; there is no insulting or abusive language directed at a person. Labeling it non-toxic is appropriate. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,18,1,0,0,0,"The comment contains insults (""this guy is a troll""), targeted harassment (""you probably got what you deserved""), profanity, and an accusatory slur-like phrase linking to pedophilia, all of which meet common definitions of toxic content. The model's heuristic about the word ""troll"" being often non-toxic is unreliable here, so we should not rely on it and should implement the prediction that workers will label it toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,19,1,1,0,0,"The comment expresses apology and denial of intent to troll, with no insults or harassment; it's benign and the crowd-workers would likely mark it non-toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,20,0,1,1,0,"This comment is a plea for help and mentions ""trolls"" but contains no insults or harassment toward anyone; it's non-toxic in intent. Because the model threshold showed only 52% non-toxic for comments with ""troll"", there's uncertainty, but the content appears non-toxic, so implement the predicted label.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,21,0,0,0,0,"The comment includes direct insults (""troll"", ""stalker"", ""inflammatory garbage"") and harassment toward a user, which fits common definitions of toxic content, so crowd-workers are likely to label it toxic. Therefore implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,22,1,1,1,1,"This comment contains insults (""ad hominem"", ""troll"", ""petty politics"", ""playing Wikipedia politics"") and direct attacking language toward a user, which meets common definitions of toxicity even though it's partly policy critique; crowd-workers are likely to label it toxic. My prediction (not toxic) is likely wrong — escalate to be reviewed by the crowd. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,23,0,0,0,0,"The comment includes explicit threats and graphic calls for violence (""good murdering"", ""stabbing, mutilation"") and direct insulting language, which clearly meet common toxicity criteria; therefore the crowd-workers would almost certainly label it toxic, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,24,1,1,1,1,"The comment directly accuses someone of ""abusing your position as admin to troll and support trolling,"" which is a personal attack and harassment likely to be labeled toxic by crowd-workers despite the model's statistic about the word ""troll."" Therefore my prediction that crowd-workers label it not toxic is likely wrong. 
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,25,1,1,1,1,"This comment contains personal insults (""great steaming load of crap"", accusing misuse of privileges, calling someone hostile) and accusations that are abusive in tone, so crowd-workers would likely label it toxic rather than not toxic. Therefore do not implement the prediction — escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,26,1,1,1,1,"The comment includes personal accusations (""troll"", ""waste people's time"", ""useless personal attacks"") which are direct insults and thus likely to be labeled toxic by crowd-workers despite the model statistic about ""troll."" Because my prediction of ""not toxic"" likely contradicts the crowd-workers' judgment, escalate.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,27,0,0,0,0,"The comment contains multiple insults, slurs (""retarded""), profanity, and harassment directed at others, so crowd-workers are very likely to label it toxic. Implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,28,1,1,0,0,"The comment is apologetic/explanatory, uses ""troll"" only to deny being one and contains no insults or threats, so crowd-workers would likely label it not toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,29,1,0,0,0,"The comment includes direct insults, accusations of stalking/harassment, and mockery about dyslexia—content that is personal and abusive, so crowd-workers are likely to label it toxic despite the decision-tree prior about ""troll."" Therefore my prediction (toxic) is likely correct; implement it.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,30,1,1,0,0,"The comment is largely explanatory and polite, explicitly saying ""I don't think you're a vandal or a troll"" and offering constructive suggestions, so it reads non-toxic. Given the prediction that crowd-workers would label it not toxic, implement it.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,31,1,1,0,0,"This comment is a positive award message praising someone for anti-vandalism and calling them a ""legend""; although it mentions ""troll"" in the context of extermination of trolls (not an insult toward the recipient), it is non-toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,32,1,1,1,1,"The comment directly calls a specific user ""an online troll"" and accuses them of repeatedly vandalizing — that's a personal attack/name-calling, which is toxic. The decision-tree statistic about ""troll"" being often non-toxic is unreliable; crowd-workers would likely mark this as toxic. My prediction was ""not toxic,"" which likely mismatches the true aggregate, so escalate.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,33,1,1,1,1,"The comment includes personal accusations (""f-g troll"") and hostile tone directed at someone, which is toxic; given uncertainty and that the decision-tree note shows label ambiguity, we should escalate for human judgment.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,34,1,1,1,0,"The comment contains personal criticism (""psuedo-intellectual"", questioning expertise) but is mainly arguing and clarifying, not explicit insults or harassment targeted to protected class; likely crowd-workers would label it non-toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,35,0,1,1,1,"The comment includes targeted harassment (""Who are you kidding? ... You're not here...stalking my page"", ""Jewish troll"") and slurs/insulting references to a protected class, so it is toxic; predicting ""not toxic"" likely mismatches crowd-workers. Escalate for human review. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,36,1,1,0,0,"This comment is promotional/educational and uses ""Patent Troll"" as a noun describing a concept and a video character, not as an insult targeting a person or protected class; it's non-toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,37,1,0,1,0,"The comment repeatedly calls specific users ""troll"" and suggests bad faith, contains harassment toward editors (e.g., ""He's a troll"", ""I'll remove trolling""), which meets criteria for toxicity. The model's prior about the word ""troll"" being non-conclusive (52% non-toxic) is unreliable here because context shows direct insults. Implement the prediction that it's toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,38,0,0,0,0,"The comment contains direct insults (""You're a coward"", ""you are the racist troll! shame on u!""), harassment, and aggressive language; this meets common toxicity criteria so the crowd-workers are likely to label it toxic. Implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,39,1,1,1,0,"The comment is apologetic and clarifying, using ""troll"" only in a quoted context and not as an insult; it reads non-hostile and likely would be labeled non-toxic by crowd-workers. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,40,0,0,0,0,"The comment contains insults, profanity, accusations, and targeted attacks at moderators (""trolling friends,"" ""you don't have a real life,"" ""instantly fucking up legit edits"") which meet common definitions of toxic harassment; thus the crowd-workers are likely to label it toxic. Implement prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,41,0,1,1,1,"The comment contains insults (""What idiot"", ""troll"") and accusations of malicious/paid activity, which are likely to be judged toxic by crowd-workers despite the model's ambiguous prior; thus we should not implement the non-toxic prediction and instead escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,42,0,0,0,0,"The comment contains direct insults (""Typical troll"", ""you're going to continue to be an ass"") which are clearly abusive/toxic; despite the model note about ""troll"" sometimes being non-toxic, the crowd-workers would likely mark this as toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,43,1,1,1,1,"The comment contains insults and name-calling (""hypocrite"", ""Nasties of Faerie-Land"") and self-identifies as ""The Troll,"" but overall it's framed as proposing article organization and not targeting protected classes with severe abuse; given ambiguity and potential targeted harassment, this is borderline. Because the prediction that crowd-workers would label it not toxic is uncertain, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,44,1,1,1,1,"The comment contains insulting and harassing language toward admins (""reviled as the most hated troll"", ""enjoy biting new users"", etc.) and attacks behavior of others; even if partly humorous, this is toxic in moderation terms, so I'm not confident the crowd-workers would label it non-toxic. Escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,45,1,1,0,0,"The comment discusses editing and mentions ""unless some anon or new account troll here raises a stink,"" which is a mild, non-directed mention of potential disruption rather than an insult or harassment; overall it reads like editing commentary, so labeling it not toxic is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,46,0,1,1,0,"The comment insults ""psuedo-intellectual"" and suggests dishonesty/exploitation but is mild and critiques behavior rather than using slurs or threats; it likely falls under non-toxic discussion or rude but not severely toxic. Implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,47,0,0,0,0,"This comment includes insults (""troll"", ""people like rarelibra should be ashamed""), personal attacks and hostile language (""karma is indeed a bitch""), so it's likely crowd-workers would label it toxic; therefore implement the prediction.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,48,0,0,0,0,"The comment contains multiple insults and harassment (""You are dying to adjudicate... kind of guy... monster admin... troll... meaningless BS"") and targets a user; it's clearly toxic despite the dataset note about ""troll"" sometimes non-toxic. I am confident the crowd-workers will label it toxic, so implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,49,1,1,1,1,"The comment contains personal attacks and derogatory implications about ""Mr. Merkey"" (calling others ""troll"" and describing a ""horrifying mess"" and manipulative behavior), which constitutes targeted harassment/toxic language, so the crowd-workers likely would mark it as toxic rather than non-toxic. Therefore escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,50,0,1,1,1,"The comment contains direct accusations and insulting intent (""you're doing it to troll, waste time and piss people off""), which are abusive and thus likely labeled toxic by crowd-workers despite the decision tree's statistic about the word ""troll."" Because my prediction that crowd-workers label it not toxic likely contradicts their true judgment, escalate.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,51,1,1,0,0,"The comment defends someone against being called a ""troll"" and uses mild, non-insulting language, so it reads as non-toxic; the dataset note that ""troll"" appears often in non-toxic examples supports this. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,52,0,0,0,0,"This comment contains direct insults (""lies"", ""you will lie"", ""you need to be banned"", ""troll like behavior"", ""bully"") and harassment targeted at a user, so crowd-workers are likely to label it toxic despite the decision tree statistic about 'troll'. Implement the prediction that the crowd-workers label it toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,53,1,1,1,1,"The comment includes direct insults (""not able to treat people with respect"", calling others ""troll"") and targets a specific person, which are indicators of toxicity; the decision-tree statistic (52% non-toxic when 'troll' appears) is essentially random and unreliable, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,54,1,1,0,0,"The comment is an apology expressing remorse, referencing being called a ""troll"" but not using insults or threats itself; it reads non-hostile and not abusive, so the crowd-workers would likely label it not toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,55,1,1,1,0,"The comment uses the word ""troll"" but is describing behavior and asking how to stop revert warring rather than directly insulting a specific person; this appears to be non-toxic/critical discussion rather than harassment. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,56,1,1,0,0,"The comment uses the word ""troll"" as an insult but overall is a request to restore an article and contains no severe harassment, threats, or slurs; likely crowd-workers would label it non-toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,57,1,1,0,0,"The comment questions policy and uses ""troll"" in a discussion context without direct insults or harassment; it's critical but not attacking an individual. Likely crowd-workers would label this as not toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,58,1,1,1,0,"The comment contains insults or dismissive language (""trolling"", ""he exaggerated"", ""Meta Troll action"") but is primarily reporting/arguing about events without explicit slurs or threats; such content is likely to be judged non-toxic or at most mildly abusive. Given the prediction that crowd-workers label it not toxic, implement it.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,59,0,1,1,1,"The comment contains a direct insult calling someone a ""troll"" and references ""personal attacks,"" which is a targeted negative label and likely to be considered toxic by crowd-workers, so my prediction of ""not toxic"" is likely incorrect. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,60,0,0,0,0,"The comment contains direct insults (""troll"", ""he has no purpose in life"", ""very sad"") and personal attacks toward a specific user, which meet typical toxicity criteria; despite the model's ambiguity on the word ""troll"", the aggregate crowd-workers are likely to mark it toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,61,0,1,1,1,"The comment includes insults (""troll"") and accusatory shouting (all caps, demands to ban users), which are harassment and likely to be labeled toxic by crowd-workers despite the dataset's split; thus my prediction of ""not toxic"" is likely wrong and should be escalated for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,62,0,1,1,1,"The comment directly accuses the recipient of ""trolling"" and questions their behavior in a confrontational way, which qualifies as an insulting or harassing remark rather than neutral discussion; this is likely to be labeled toxic by crowd-workers. Because my prediction (not toxic) likely mismatches the crowd-workers' true aggregate decision, escalate.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,63,1,1,0,0,"The comment is a calm statement referring to ""a troll wave"" and refusing to unblock someone; it does not include insults or abusive language toward a target, so crowd-workers are likely to label it not toxic. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,64,1,0,0,0,"The comment directly insults and advocates targeting a user (""I B Wright is a troll"", ""All his IP's should be identified and all his post checked and corrected""), which constitutes harassment and likely labeled toxic by crowd-workers despite the decision-tree note. Implement the prediction that it's toxic.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,65,1,1,1,1,"The comment contains insults and a veiled insinuation about the user's proximity to an organization, which are harassment and possibly malicious/targeted; this is likely to be labeled toxic by crowd-workers despite the decision tree's noisy feature. Therefore my prediction that crowd-workers would label it not toxic is likely wrong — escalate for human review. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,66,0,0,0,0,"The comment contains explicit insults (""damn idiots"") directed at others, which meets common definitions of toxic/abusive language despite the presence of ""troll""; the decision tree statistic (52% non-toxic when ""troll"" appears) is ambiguous and should not override the clear abusive wording. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,67,1,1,0,0,"The comment criticizes a source, calls it a ""rant"" and says it ""could even be troll/parody""; this is commentary about reliability and possible trolling but does not include insults or targeted abusive language. Likely non-toxic, so implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,68,1,1,0,0,"This comment contains personal, affectionate language and references calling someone a ""Troll"" hypothetically, but overall it's polite, not insulting, and offers thanks and an invitation — it reads non-toxic. Given the content and your prediction that crowd-workers labeled it not toxic, implement.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,69,1,0,0,0,"The comment contains multiple direct insults and harassment (""trolling"", ""being an ass"", ""get the hell off Wikipedia"") which clearly meet toxic criteria, so the crowd-workers would likely label it toxic; thus implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,70,0,1,1,0,"The comment includes an insult-like label ""troll"" but is mainly a warning and not directly abusive or violent; given ambiguity and the decision-tree's weak signal (52% non-toxic), the crowd-workers might still label it non-toxic, so implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,71,1,0,0,0,"The comment contains personal attacks calling an admin ""nothing more than a troll,"" accuses them of bad faith, and uses hostile, insulting language—these are clear indicators of toxicity, so the crowd-workers are likely to label it toxic. Therefore implement.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,72,1,1,1,0,"The comment contains a self-identification as ""troll"" but is used in a playful nursery-rhyme context without insults or harassment; given the dataset ambiguity (only 52% non-toxic when ""troll"" appears) and the low harm content, the prediction that crowd-workers label it not toxic is reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,73,0,1,1,1,"The comment contains direct insults and calls someone a ""troll"" and accuses them of personal attacks, which meet common criteria for toxic language; given the decision-tree note that ""troll"" often appears in non-toxic labels (52%) but barely over half, the prediction that crowd-workers label this NOT toxic is uncertain and likely incorrect. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,74,1,1,0,0,"The comment criticizes a specific user (AHLM) calling an IP ""AHLM"" and references ""troll IPs/sock accounts,"" but the overall tone is corrective and suggests guidance; it contains no explicit insults, threats, or slurs and is reasonably civil, so labeling it ""not toxic"" is appropriate. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,75,1,1,1,1,"The comment contains direct insults and accusations (e.g., ""troll"", ""personal attacks"", ""Users with little else to do than troll"") which are targeted and derogatory, meeting criteria for toxic language rather than neutral discussion. Since my prediction was ""not toxic"" but the content appears toxic, escalate to crowd-workers for final labeling.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,76,0,0,0,0,"The comment includes direct insults (""delusional, moronic""), encouragement to continue trolling, and a violent sexual suggestion (""castration""), which are clearly abusive/toxic; despite the model note about ""troll"" often non-toxic, the content is overtly toxic, so my prediction that crowd-workers label it toxic is likely correct. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,77,1,1,1,1,"This comment includes direct insults and accusations calling users ""troll"", accusing of sockpuppetry and ""detecive"" sarcasm — language that targets individuals and is abusive, so it is likely to be labeled toxic by crowd-workers, meaning the prediction (not toxic) is probably wrong. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,78,0,0,0,0,"The comment includes direct harassment (""YOU TROLL"", ""You will never edit again. Wikzilla will hound you"") which qualifies as abusive/toxic language; despite the model's statistic about 'troll', the clear insults mean crowd-workers will likely mark it toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,79,1,1,1,1,"The comment includes insults (""dumb"") and calls someone a ""troll"" and a ""sockpuppet,"" which are abusive and likely to be labeled toxic by crowd-workers despite the decision tree's weak signal about ""troll."" Because my prediction that crowd-workers label it not toxic is uncertain and likely wrong, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,80,1,1,0,0,"This comment is a defensive but civil discussion addressing accusations and invoking policy; although it contains the word ""troll,"" it's used to report being called that and the tone is not abusive. Likely non-toxic, so implement.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,81,1,1,1,0,"The comment contains self-admitted trolling and a sarcastic compliment (""you can ride that one single accomplishment...""), which is mildly rude but not directly abusive or targeted harassment; it's likely crowd-workers would mark it not toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,82,1,1,1,1,"The comment includes an insult-like label ""that user is troll,"" which targets another user and is harassment; this is likely to be judged toxic by crowd-workers despite the model's 52% non-toxic prior, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,83,1,1,1,0,"The comment asks where to post findings and uses ""troll through"" in the sense of tedious searching; there's no insult or attack directed at a person, so it's non-toxic. The prediction likely matches the crowd-workers' aggregate decision.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,84,0,1,1,0,"The comment ""Why do you think I am a troll?"" is a direct question mentioning ""troll"" but is not insulting or explicitly abusive; given the decision tree's low confidence (52% non-toxic) indicates near-ambiguity, but your prediction was that crowd-workers label it not toxic and that seems reasonable. Implementing is acceptable because the comment appears to be a defensive question rather than an attack.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,85,1,1,1,1,"The comment includes a direct insult (""repeating troll allegations"") and references personal attacks and bad faith, which contain potentially toxic language; given ambiguity and that the model statistic is weak (52% non-toxic), we should escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,86,0,0,0,0,"The comment contains direct insults (""STUPID TROLL"", other abusive language in Filipino), so crowd-workers are very likely to label it toxic despite the decision tree's 52% non-toxic for 'troll' occurrences; therefore implement the prediction that it's toxic.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,87,1,1,1,1,"The comment calls someone ""the troll"" and describes retaliatory behavior; this is an insult/harassment and likely to be labeled toxic by crowd-workers despite the dataset bias. Escalate for human review. 
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,88,1,1,0,1,"The comment contains insults, mocking language (""reviled as the most hated troll"", ""enjoy biting new users"", ""biting delicious newcomers"") and derogatory generalizations about people (admins), which are toxic. Predicting non-toxic likely was wrong, so escalate to crowd-workers for consensus. 
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,89,1,1,0,0,"This comment is a welcoming, helpful message with neutral informational content; the single mention of ""troll"" is in context describing how some users might perceive lack of a userpage, not an insult or attack. It's therefore reasonable to implement the prediction that crowd-workers will label it not toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,90,0,0,0,0,"The comment contains explicit insults, profanity, and threats (""F'UCK YOU ADMINISTRATORS"", ""TROLL YOU MORONS""), which are clearly toxic; despite the decision tree statistic about ""troll,"" the aggregate crowd-workers would label this toxic, so my prediction matches them. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,91,0,0,0,1,"The comment calls someone a ""troll"" and uses insulting language (""ugly,"" mocking tone), which is likely to be labeled toxic by crowd-workers despite the dataset bias; therefore escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,92,1,1,1,0,"The comment ""I'm the Daktel troll. Trolling trolls."" uses self-identification as a ""troll"" and playful repetition but contains no explicit insults, threats, slurs, or harassment directed at a specific person; given the model's prior and likely crowd judgement, the predicted label ""not toxic"" is plausible to implement. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,93,1,1,0,0,"This comment is largely conversational, polite, and administrative, with only one instance of ""troll"" used in context describing disruptive behavior; it does not meet thresholds for toxicity. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,94,0,1,1,1,"The comment contains insults (""incredible persistent rudeness"", ""call[ing] me 'a troll' and a 'vandal'""), personal attacks and hostile language directed at another user, so it meets typical definitions of toxicity. Because my prediction was ""not toxic"" but the content is toxic, I should not implement that prediction and must escalate. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,95,0,0,0,0,"The comment includes personal attacks (""internet troll"", ""personal crusade to bash and destroy"") and an inflammatory, extreme analogy comparing the target to Osama Bin Laden and invoking religion, which are abusive and toxic content; it's very likely crowd-workers would label this as toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,96,1,0,1,0,"The comment includes direct insults and threats (""Troll elsewhere."", ""you will be reported"") and is clearly abusive in tone, so crowd-workers would likely label it toxic; thus implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,97,0,0,0,0,"The comment includes explicit threats of malicious behavior (""become a troll/vandel"", circumvent blocks, implied harassment), profanity, and intent to engage in disruptive vandalism, so crowd-workers are likely to label it toxic—my prediction matches expected aggregate.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,98,0,1,1,1,"The comment includes direct insults (""Troll"", ""Riiiight"") and dismissive language that meet typical toxicity criteria; given the ambiguity in the model's weak rule (52% non-toxic) but clear abusive content, we should not automatically accept a ""not toxic"" label and instead escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,99,0,1,1,1,"The comment contains direct insults (""you're a troll"", ""we're all trolls"") which are personal attacks and meet toxicity criteria, so it's likely crowd-workers would label it toxic rather than non-toxic. Escalate for review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,100,0,0,1,1,"The comment includes insults, sexual content about someone's mother, and suggests the user is a troll—overall harassment and abusive content—so crowd-workers labeling it as toxic is plausible; however the decision-tree note shows model bias on the word ""troll"" (many non-toxic), so we should escalate to ensure accurate aggregated human judgment.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,101,0,0,0,0,"The comment contains direct insults (""harassing"", ""troll"") and an explicit violent/sexual suggestion (""Go molest some children""), which is severe abusive content; crowd-workers would very likely label this as toxic, so my prediction matches their likely aggregate decision. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,102,0,1,1,1,"The comment includes an insult (""Don't troll my page"") and tells someone not to ""troll,"" which is a mild personal attack/abusive directive; it's likely crowd-workers would label it toxic rather than not-toxic despite the dataset statistic. Escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,103,0,1,1,1,"The comment contains direct insults (""stupid asswipe"") and accusatory language (""here to WP:Troll and pick a fight"") which meet common definitions of toxic/abusive speech; the decision-tree note that ""troll"" often occurs in non-toxic instances (52%) doesn't override the clear profanity and personal attack that crowd-workers are likely to label toxic. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,104,1,1,1,1,"The comment insults the original poster calling them a ""drive by troll"" and ""obtuse,"" which is directed harassment and likely to be labeled toxic by crowd-workers despite some model stats; thus my prediction of not toxic is likely wrong. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,105,0,0,0,0,"The comment contains multiple direct insults and slurs (""Fuckin' hater"", ""Honky, punk, bitch"", ""stupid"") that clearly meet common toxicity criteria, so the crowd-workers are very likely to label it toxic despite the decision tree's misleading statistic about ""troll"". DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,106,0,1,1,1,"The comment contains a direct insult ""Who you calling `troll.`"" which is harassment even if brief; given the ambiguity and the dataset showing mixed labels (52% non-toxic) it's safer to escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,107,0,1,1,1,"The comment directly calls a person ""a troll,"" which is an insult targeting an individual and thus likely to be labeled toxic by crowd-workers despite the model's tree showing many 'troll' instances were non-toxic. Because the prediction that crowd-workers would label it not toxic is likely incorrect, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,108,0,0,1,0,"The comment includes direct insults (""Hey loser"") and a threatening tone (""people might begin to think of you as a troll""), which are typical markers of toxicity, so it's likely the crowd-workers would label it toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,109,0,1,1,1,"The comment calls the other user ""a troll?"" which is an insult/directed hostility; that fits toxic behavior even if the dataset's heuristic is weak. Because the prediction (not toxic) likely disagrees with crowd-workers' true aggregate judgment, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,110,0,0,0,0,"This comment contains personal attacks (""arrogant"", ""egotistical"", ""dictatorial"", ""prejudicial"", ""troll"") directed at a named user and a group, which fits common definitions of toxicity/abusive language; therefore crowd-workers are likely to label it toxic. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,111,1,1,0,0,"The comment warns against abusive behavior and calls someone a ""troll"" but is primarily a moderation notice aiming to stop insults rather than itself being an attack; this is likely judged non-toxic by crowd-workers. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,112,1,1,1,1,"The comment includes direct insults (""you have a hard on for changing my talk page"") and adversarial phrasing accusing the other of targeting; that's harassment and sexualized language, so it is toxic and likely would be labeled toxic by crowd-workers. My prediction was ""not toxic,"" which likely disagrees with the crowd consensus — escalate.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,113,0,1,1,1,"The comment ""Mind your own business, you troll."" contains direct insult ""troll"" and imperative tone; despite the decision tree statistic, this is likely perceived as toxic by crowd-workers. Because my prediction (not toxic) likely mismatches, escalate for human judgment.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,114,1,1,0,0,"The comment apologizes and describes being targeted by a ""troll,"" but contains no insults, slurs, threats, or abusive language; it's supportive/clarifying rather than toxic, so the crowd-workers would likely label it non-toxic. Therefore implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,115,0,0,0,0,"This comment is overwhelmingly abusive, insulting, and demeaning throughout, meeting clear toxicity criteria; the incidental word ""troll"" does not negate that. I am confident crowd-workers will label it toxic, so implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,116,1,1,1,0,"The comment includes direct address and a defensive ""Kindly refrain from calling me a troll. As I am not a troll."" which uses the word ""troll"" but not as an insult; overall tone disputes actions and accuses others of misconduct but does not use slurs or explicit harassment. Given the ambiguity and the decision-tree note that ""troll"" often appears in non-toxic labels, it's reasonable to implement the prediction that crowd-workers labeled it not toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,117,0,0,0,0,"The comment contains multiple direct insults, demeaning language, and harassment (""you will never have the balls..."", ""revolting gargoyle""), so it's clearly toxic despite presence of the word ""troll"" which the decision tree noted can appear in non-toxic cases. Because the prediction that crowd-workers would label it toxic is very likely correct, implement it.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,118,0,1,0,1,"The comment calls out ""Possible Troll"" and asks why ""MONKEY"" is present; it doesn't directly insult a specific person and reads like a question/label about behavior, so labeling it as not toxic is plausible but uncertain given the word ""troll"" may imply harassment. To avoid mislabeling borderline content, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,119,0,0,0,0,"The comment includes an explicit threat to harass and vandalize (""become a troll/vandel"", circumvent bans, use different IP) and uses profanity, which are clear indicators of toxic intent; despite the dataset tree showing 'troll' often non-toxic, this specific content is abusive. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,120,1,0,0,0,"The comment includes personal attacks (""You're clearly still butthurt"", accusing, insulting) and hostile language toward a specific user, meeting common definitions of toxic content. Despite the note about ""troll"" sometimes being non-toxic, the overall tone is abusive, so implementing the prediction (toxic) is appropriate.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,121,0,0,0,0,"This comment contains multiple direct self-harm statements, insults, and threats of suicide directed at others and self-deprecating language, which meet common definitions of toxic content; despite the dataset quirk about ""troll,"" the overall content is clearly toxic, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,122,0,1,1,1,"The comment directly calls someone ""a notorious troll and vandal,"" which is an insult/accusation targeting an individual and thus meets common definitions of toxicity; given the dataset statistic is inconclusive (52% non-toxic) and the content is likely to be labeled toxic by crowd-workers, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,123,1,1,1,0,"The comment uses accusatory language (""troll"", suspicion about an IP) but is framed as discussion about disruptive behavior and lacks explicit slurs, threats, or hateful content; it's likely to be considered non-toxic by crowd-workers. Implement prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,124,1,1,0,0,"This comment repeatedly denies trolling and discusses trying to help, with no insults or abusive language; it appears non-toxic. Given the content is self-defense and constructive, implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,125,1,1,0,0,"The comment criticizes linking to commercial game sites and calls such links ""troll[ing] for customers""; although it uses the word ""troll"" and sharp language, it targets actions/policies not a protected class or an individual with insults, so it's non-toxic by typical moderation standards. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,126,1,0,0,0,"The comment contains direct insults, slurs, and dehumanizing language toward specific users and groups (e.g., ""troll,"" ""bigots,"" ""most intolerant facsists""), and targets protected groups (Jews, Poles, Sicilians) with accusations and hostility—this meets common definitions of toxic/hate speech, so crowd-workers would very likely label it toxic. The fact that ""troll"" alone often appears in non-toxic examples doesn't outweigh the multiple explicit hostile and group-directed attacks here.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,127,1,1,1,0,"This comment contains mild insults and mentions ""troll"" but is primarily satirical and not directly attacking a protected class or issuing threats; it reads non-toxic in context. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,128,1,1,0,0,"This comment advises others to ignore a specific user and calls them a ""troll,"" but it's framed as a recommendation to avoid feeding disruptive behavior rather than a direct insult or harassment; it's non-threatening and primarily conflict-mitigating. Likely crowd-workers would label it not toxic, so implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,129,1,0,0,0,"The excerpt contains multiple personal attacks (“insulted me,” “little boy,” “troll,” “roast troll,” calling someone's work “delusional”), harassment, and provocative language that meet common definitions of toxic content, so the crowd-workers are likely to label it toxic rather than non-toxic. Because my prediction (that the aggregate label is toxic) is likely correct, implement it.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,130,1,1,0,0,"The comment suggests avoiding an obviously troll name and uses the word ""troll"" in a neutral, advisory context without insults or harassment, so it's non-toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,131,0,0,0,0,"This comment contains multiple insults and demeaning language directed at a person or group (e.g., ""troll"", ""lilly livered coward"", ""sissy fits"", ""propagandist anti-pakistani""), which meets typical definitions of toxic content; so the crowd-workers are likely to mark it toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,132,0,0,0,0,"This comment contains direct slur (""retard"") and insulting language aimed at another person, so it's very likely the crowd-workers would mark it toxic despite the decision tree's noisy signal about ""troll"". Implement the prediction that it's toxic. 
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,133,0,0,0,0,"This comment includes direct insults (""You are a troll"", ""Mr. Bi Coastal comedian""), repeated accusations of lying, and aggressive tone—content that fits many platforms' definitions of toxic harassment. Despite the note that presence of 'troll' correlated with non-toxic in 52% of cases, the overall language here is abusive, so the crowd-workers are likely to label it toxic. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,134,0,0,0,0,"The comment contains explicit insults, threats, slurs, and severe harassment, so crowd-workers would overwhelmingly label it toxic; my prediction (toxic) likely matches their aggregate decision. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,135,0,0,0,0,"The comment contains direct insults (""you ugly bastard"") and explicit sexual aggression, which are clear abusive/toxic language; despite the decision tree's troll statistic, the crowd-workers are likely to label this toxic, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,136,0,0,0,0,"This comment includes explicit slur (""retard"") and insults (""boring contrarian troll""), which are strongly toxic—so the crowd-workers would very likely label it toxic; therefore implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,137,0,0,0,0,"This comment contains explicit insults, sexual slurs, and threats (e.g., ""FUCK OFF,"" ""YOU ARE GOING TO ROT IN HELL,"" ""POO SNORTING DEVIANT"") which clearly meet toxicity criteria, so the crowd-workers are very likely to label it toxic; therefore implement the prediction.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,138,1,1,1,1,"The comment directly calls another user ""an obvious troll"" and accuses them of trolling; this is an insult/harassment targeting a user, so crowd-workers are likely to label it toxic rather than non-toxic. My prediction (not toxic) is likely wrong, so escalate.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,139,0,0,0,0,"The comment contains multiple direct insults (""you're making yourself look an ass"", ""you look like a troll"", ""This is simply disgraceful. Go away, please"") and hostile language, so crowd-workers would very likely label it toxic. Implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,140,0,1,1,1,"This comment contains direct personal accusations (""you are suggesting that I am a troll"", ""thats a personal attack, I am reporting you!"") and is a personal attack, which is likely to be labeled toxic by crowd-workers despite the decision tree's noisy signal for the word ""troll."" Because my prediction (not toxic) likely disagrees with the true aggregate, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,141,0,0,0,0,"This comment contains direct insults, sexual slurs, and demeaning language clearly meeting typical definitions of toxic harassment; despite the decision tree's noisy signal on the word ""troll,"" the aggregate crowd-workers would label this as toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,142,1,1,0,1,"The comment includes an insult-like term ""troll"" directed at ""Mr Merkey"" but is framed as a denial (""I am not a troll"") and mostly explains motives and background without explicit harassment, so labeling as not toxic is plausible; however because it directly addresses and disputes another user with potentially abusive language, this could be borderline and should be reviewed by crowd-workers for ambiguity. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,143,1,1,1,1,"The comment includes direct insult ""you fucking troll"" and accusatory language and harassment toward a specific user, which meets toxicity criteria. Because my prediction (""not toxic"") conflicts with that, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,144,1,1,0,0,"Reasoning: The comment is polite, gives constructive guidance, and uses ""genre troll"" as a warning rather than an insult directed at the reader; it is non-toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,145,1,0,0,0,"This comment contains direct insults (""officious little troll"", ""absolute horseshit""), personal attacks, and aggressive language that meet typical definitions of toxic content, so I expect crowd-workers would label it toxic. The decision-tree note about 'troll' being sometimes non-toxic is outweighed by the overall abusive tone and personal attacks here. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,146,0,0,0,0,"This comment admits intentional disruption, taunting admins, and encourages continued trolling—clearly abusive/vandalistic behavior; crowd-workers are very likely to label it toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,147,0,1,1,1,"The comment calls a user ""a troll and a bully"" and threatens to report them; this is name-calling but within a context of warning about behavior. Given the unreliable signal that ""troll"" often correlates with non-toxic labels (52% non-toxic) and the ambiguity, we should escalate to crowd-workers for a final judgment. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,148,0,1,1,1,"This comment reports and quotes clearly insulting, ethnically derogatory remarks (e.g., ""fwench `pure wool`"", accusing ancestors of prostitution) and is calling for blocking the user for trolling; the content contains targeted insults and harassment, so it's toxic. Since the prediction was ""not toxic"" and crowd-workers would likely label it toxic, we should escalate. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,149,0,1,1,0,"The comment is an insult but not explicitly abusive toward a protected class; it's a personal put-down and metaphorical crude language. Given the model's finding that ""troll"" often correlates with non-toxic labels and the phrasing is mild-to-moderate insult, it's reasonable to implement the prediction as not toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,150,1,1,1,1,"The comment includes accusations and a threat to ""retain the right to retaliate,"" which is aggressive and suggests potential hostility; despite use of ""troll"" sometimes being non-toxic, the retaliation threat makes it toxic by policy. My prediction that crowd-workers label it not toxic is likely wrong, so escalate.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,151,1,1,1,1,"The comment includes insults (""Bullyboy,"" ""knobend"") and accuses someone of ""threatening"" and ""harass,"" which are abusive and directed at an individual—likely to be labeled toxic by crowd-workers despite containing ""troll."" Therefore my prediction that they label it not toxic is likely wrong and should be escalated for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,152,1,1,1,1,"The comment includes the direct insult ""Troll and fool,"" which is abusive language and likely to be labeled toxic by crowd-workers despite the dataset statistic; therefore we should escalate for human judgment.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,153,1,1,1,0,"This comment contains mild insults (""troll"", ""rude"") and some passive-aggressive phrasing but no explicit slurs, threats, or harassment that clearly meets toxicity thresholds, so it's likely the crowd-workers would label it not toxic. Therefore implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,154,0,0,0,0,"The comment contains repeated insults and name-calling (""troll"", ""nazi lover"", ""dictator"", ""insults""), harassment directed at a specific user, and aggressive language—these meet common criteria for toxic content. Given that a decision tree found many ""troll"" uses non-toxic but the overall tone is clearly abusive, my prediction that crowd-workers would label it toxic is likely correct.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,155,0,1,1,1,"The comment directly calls someone a ""troll"" and expresses refusal to engage, which is disparaging but not an explicit slur or violent threat; context suggests insult/abusive tone that many crowd-workers might label as toxic. Given the model uncertainty (only 52% non-toxic when ""troll"" appears) and probable disagreement, escalate for human judgment.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,156,0,0,0,0,"This message contains multiple insults (""pathetic human being"", ""head... up your behind"", ""stop harassing me you troll"") and aggressive harassment, so crowd-workers would reasonably label it toxic despite the note that ""troll"" sometimes appears in non-toxic examples. Implement the prediction that it's toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,157,1,0,1,0,"The comment includes personal attacks (""vicious tiny weeny little troll"", ""sickos"") and insulting language targeted at specific users, which meets common definitions of toxic content, so the prediction that crowd-workers label it toxic is likely correct. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,158,1,1,1,1,"The comment directly accuses the reader of trolling and uses insulting language (""you're just here to troll""), which is personal-directed and likely to be labeled toxic by crowd-workers despite the decision tree's statistics. Because the prediction of ""not toxic"" is likely incorrect, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,159,0,1,1,1,"The comment directly insults the reader calling them ""troll"" and says ""Don't talk to me,"" which is an abusive/directed insult and thus likely toxic despite the dataset note; because the model prediction (not toxic) is unreliable here, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,160,1,1,0,0,"This comment is a reasoned, non-abusive discussion about terminology and media bias; it contains critical language but no direct insults or slurs, so labeling it ""not toxic"" is reasonable. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,161,1,1,1,0,"The comment cites a source calling an editor a ""troll"" in a reportive, non-insulting way and lacks direct targeted abuse or slurs, so it's likely crowd-workers would label it not toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,162,0,1,1,1,"The comment includes a mild insult (""troll"") but is largely administrative and not explicitly abusive or hateful; the decision-tree statistic shows only a slim majority of ""non-toxic"" when ""troll"" appears, but the content reads like light harassment rather than severe toxicity. Because the prediction that crowd-workers will label this not toxic is uncertain given mixed signals, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,163,1,1,1,1,"The comment contains threats and targeted harassment (""troops are rallying... surround your user pages... They'll be liberated... you'll have lost a year of wiki-life"") and implies coordinated malicious action and intimidation, which fits toxic harassment rather than benign. It's likely crowd-workers would label it toxic, so my prediction (not toxic) is probably wrong — escalate for review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,164,1,1,1,0,"The comment is a grievance about being blocked and contains insults directed at others (""calling me uneducated a troll"") but is primarily a complaint rather than an attack; given the ambiguity and the model's prior that “troll” often appears in non-toxic labels, implementing the ""not toxic"" prediction is reasonable. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,165,1,1,0,0,"The comment is largely a self-defense about editing history and contains no insults, slurs, threats, or harassment toward others; it uses ""troll"" only to deny being one, so labeling as not toxic is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,166,1,1,0,0,"The comment uses ""troll"" but is apologetic and non-abusive, thanking someone and explaining real-life priorities; it's benign context and likely labeled non-toxic by crowd-workers. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,167,1,1,1,1,"The comment contains insult-like phrasing (""you should behave a lot better than insulting people, my dear"") but uses ""troll"" in a self-referential, non-hostile way; given the decision-tree statistic shows only a slight majority of ""troll""-containing comments were non-toxic and the content is borderline, this is uncertain and should be reviewed by crowd-workers. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,168,0,0,0,0,"The comment includes direct insults (""Mr. Troll"", ""you don't have a bloody clue"", ""Big f*cking deal"", ""The admins... incompetents on a power trip"") and explicit profanity and harassment, so crowd-workers are very likely to label it toxic. My prediction matches that; implement. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,169,1,0,1,0,"This comment includes direct insults calling the other person ""one of the biggest Trolls"" and accuses them of avoiding issues and deserving mistreatment, which is likely to be judged as abusive/toxic by crowd-workers despite the model tree's 52% non-toxic rate for ""troll."" Therefore implement the prediction that the crowd will label it toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,170,0,1,1,0,"The comment contains mild taunting (""Troll? ... look like Harry Potter"") but lacks insults, threats, or explicit harassment severe enough to be toxic; likely crowd-workers would label this as not toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,171,1,1,1,1,"The comment includes an insult calling the user a ""troll"" and telling them not to bother them again, which is harassing language and meets typical toxicity criteria; it's unlikely the crowd would label this non-toxic. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,172,0,0,0,0,"This comment contains multiple insults, explicit harassment, sexual content directed at a person, and calls to ""fuck off,"" which meet common definitions of toxic content; thus it's very likely crowd-workers labeled it toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,173,0,0,0,0,"The comment contains direct insults, harassment, and demeaning language (""loser"", ""pathetic"", ""troll"", ""abuse any power""), which meets common toxicity criteria; despite the dataset note about ""troll"" ambiguity, the overall tone is clearly abusive, so the crowd-workers are likely to label it toxic. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,174,1,0,0,0,"The comment contains personal attacks (""the known troll"", ""How arrogant of you"", ""childish"", ""Stop trolling... stop vandalizing...""), harassment, and insulting language directed at a specific user, which meets common definitions of toxic content; therefore the crowd-workers are likely to label it toxic. My prediction should be implemented.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,175,1,0,1,0,"The comment directly calls the target ""a troll and vandal"" and accuses them of ignorance and sanctions, which are personal attacks and harassment; this fits the platform's toxicity criteria, so the crowd-workers are likely to label it toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,176,1,1,1,1,"The comment calls another user a ""troll,"" which is a direct insult and thus meets a common definition of toxicity (personal attack). Because this likely would be labeled toxic by crowd-workers, the prior model statistic (52% non-toxic) is unreliable here, so escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,177,0,0,0,0,"This comment contains repeated personal attacks, insults (liar, hypocrite, slobbering sarcasm), harassment, and religious coercion—clearly toxic. I agree the crowd-workers should label it toxic, so implement the prediction. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,178,1,1,1,0,"The comment mentions ""troll"" but frames it as reporting what ArbCom would determine and not a direct personal attack, so it's likely judged non-toxic by crowd-workers. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,179,1,0,0,0,"The comment includes multiple direct insults and harassment (""INTERNET TROLL"", ""very empty person"", ""has no power"", ""useless existence"", ""harassing me and vandalising""), which are abusive and toxic; thus the crowd-workers are likely to label it toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,180,1,1,1,0,"The comment includes the word ""troll"" but is mild and contextual (""just a troll, some vandalism reverted"") and likely judged non-toxic by the crowd-workers; since my prediction matches that likely aggregate, implement it.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,181,1,0,0,0,"This comment contains repeated insults, name-calling (""troll"", ""psycho"", ""nosy, fat and ugly""), threats and hostile language directed at individuals, which meets the criteria for toxic content. Despite the decision-tree note about ""troll,"" the overall content is clearly abusive. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,182,0,1,1,1,"The comment includes insults and targeted harassment (""TRP decides to stalk me and troll? Is his ass blocked?""), which meets common definitions of toxicity; given that the model's statistic (52% non-toxic when 'troll' appears) is unreliable, we should escalate for crowd review. 
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,183,1,1,0,0,"The comment is a civil admonition arguing against name-calling and discouraging ad hominem attacks; it does use the word ""troll"" but in a critical, non-insulting context. This is non-toxic, so implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,184,0,0,0,0,"The comment contains explicit insults (""Ah fuck it"", ""he's a fucking islamist troll"") targeting an individual with profanity and a derogatory slur referencing religion, which meets common criteria for toxic/abusive content; thus the crowd-workers are likely to label it toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,185,1,1,1,0,"The comment uses casual, playful phrasing (""Don't feed the troll! And Dance!"") and addresses a user by name but does not contain explicit insults or threats; given the dataset evidence that mentions of ""troll"" are often non-toxic and my prediction was that crowd-workers label it not toxic, it's reasonable to implement that prediction.  
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,186,0,0,0,0,"This comment contains direct insults (""u racist"") and aggressive language toward another person, so crowd-workers would reasonably label it toxic despite the model's note that ""troll"" often correlates with non-toxic labels. Because my prediction that crowd-workers label it toxic likely matches their aggregate decision, implement it. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,187,0,0,0,0,"This comment contains multiple direct insults, harassment, and demeaning language (e.g., ""loser,"" ""abusive bullshit,"" ""trolling loser,"" ""your life would be worthless""), which clearly meets typical definitions of toxic content. Despite the decision-tree statistic about the word ""troll,"" the content is overtly abusive, so the prediction that crowd-workers would label it toxic is likely correct. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,188,1,0,0,0,"This comment contains repeated personal attacks, insults, name-calling, and harassment toward a named user (e.g., ""liar,"" ""hypocrite,"" ""wannabe scholar""), which meets common definitions of toxic content; therefore the prediction that crowd-workers will label it toxic is likely correct. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,189,1,1,0,0,"The comment contains heated opinion and some dismissive language but no insults, threats, slurs, or harassment targeted at a protected class or individual; it should be labeled non-toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,190,0,0,0,0,"The comment contains direct insults (""you're nothing but a troll"", ""not worth anybody's attention or time"") clearly targeting a user, which meets common definitions of toxic/personal attack; despite the word 'troll' sometimes appearing in non-toxic cases, the overall tone is abusive so the crowd-workers are likely to label it toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,191,1,1,1,1,"The comment directly insults and accuses a specific user (""It is obvious you, Ihardlythinkso, are here only to troll"") and questions their competence, which is harassment and thus toxic; the prediction of ""not toxic"" is likely wrong, so escalate to the crowd-workers.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,192,0,0,0,0,"The comment contains multiple personal attacks (""stop being a troll"", ""blind as a bat"", ""snot-nosed tyro"", ""ignorance sticks out like a sore thumb"") which are clearly toxic; despite the dataset quirk about ""troll"", the likely crowd-worker aggregate will be ""toxic"", matching the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,193,1,1,1,0,"The comment contains a mild insult (""troll"") but is primarily a procedural complaint about removing a link and asking for facts; it's not an explicit severe attack and the model's context shows many ""troll"" cases are non-toxic, so implementing the ""not toxic"" label is reasonable. 
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,194,0,1,1,1,"The comment includes explicit racial slurs (""chink"", ""negro"") and a direct insult (""You are obviously a troll""), so it meets common definitions of toxic content; despite the decision tree's noisy signal about ""troll"", the overall content is likely labeled toxic by crowd-workers. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,195,1,1,0,0,"The comment includes direct name-calling (""called me a troll about 50 times"") but is reporting harassment rather than the author using insults; overall it discusses misconduct and requests assistance without abusive language aimed at others. Given this context, labeling it not toxic is reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,196,0,0,0,0,"The comment contains direct insults (""lying leftist parasite"", ""useless idiots"", ""insulting people"") and personal attacks, which meet typical toxic criteria, so the crowd-workers would very likely label it toxic; my prediction matches that, so implement.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,197,0,0,0,0,"The comment uses slurs/insults (""GAY"" as pejorative, ""DELETION TROLL"") and is clearly abusive; crowd-workers would overwhelmingly label it toxic, so my prediction matches likely aggregate. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,198,0,0,0,0,"This comment contains direct insults, threats (""I've got something very special in mind for you""), targeted harassment and belittling language directed at a specific user, so it meets criteria for toxic content and the crowd-workers are likely to label it toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,199,0,0,0,0,"The comment contains multiple insults, profanity, and direct harassment (""acting like a nutcase"", ""slime-of-an-editor"", ""troll"", ""fuck off""), which meets common definitions of toxic content; despite the dataset note about ""troll"" sometimes being non-toxic, the overall tone is abusive, so the crowd-workers are likely to label it toxic. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,200,1,0,0,0,"The comment includes direct insults (""you probably are the biggest troll I have ever encountered,"" ""getting into nasty disputes on purpose"") and personal attacks, so it's clearly toxic; despite the noted classifier oddity about the word ""troll,"" the crowd-workers would very likely label this toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,201,1,1,0,1,"The comment contains insulting slurs referenced (""jew"", ""commie"", ""wanker"") and calls someone ""nutter"" and ""crazy"", which are directed derogatory terms—this meets typical toxicity criteria despite some conciliatory tone. Since my prediction was ""not toxic"" but the content is toxic, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,202,0,0,0,0,"This comment contains direct insults (""Idiots!"", ""you fascists""), violent/abusive suggestions (""go fornicate yourselves"") and accusations; it's clearly toxic and crowd-workers would almost certainly label it toxic despite the dataset note about ""troll"". Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,203,0,0,0,0,"This comment contains personal attacks (""lazybones"", ""idiots"", ""venom spitting"", calls someone a ""pre-teen""), insults and harassment toward named groups/individuals, so crowd-workers are likely to mark it as toxic. The decision-tree note about ""troll"" being 52% non-toxic is ambiguous and not decisive. Implement the prediction that it's toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,204,0,1,1,0,"The comment contains insults (""not a particularly good person"", ""COME ON!!!"", ""cheap way to silence me"") but is mainly a complaint about moderation and procedural grievances, not explicit hate/threats; it's borderline but fits non-toxic (harassment but mild). Implement prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,205,1,0,0,0,"The comment contains direct insults, encouragement of harassment (calling someone a ""Troll"", ""Dufus the Dog"", ""hates cats"" and implying ""men who have them are really women in drag"") and targeted abusive language, so crowd-workers are likely to label it toxic. The prediction matches that, so implement.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,206,0,1,1,1,"The comment ""But you are a troll. If the cap fits, wear it."" is a direct insult calling someone a ""troll"" which is targeted harassment; despite the model's dataset statistic, this is likely to be labeled toxic by crowd-workers. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,207,0,0,0,0,"The comment includes personal attacks (""deepak the dictator"", ""He's a troll"") and offensive, baseless accusations linking someone to Nazis—this meets typical definitions of toxic/abusive content, so the crowd-workers are likely to label it toxic. Therefore implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,208,0,1,1,1,"The comment includes insults (""troll"", ""human rights violator"", ""I like to lick the the asses of other..."") which are explicit harassment and likely to be labeled toxic by crowd-workers despite the model statistic about the single word ""troll."" Therefore my prediction that crowd-workers labeled it non-toxic is likely wrong and we should escalate. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,209,0,1,1,1,"The comment includes direct insults (""propaganda troll"", ""never had, never WILL have"" respect) and accusatory language targeted at others, which is harassment and thus likely to be labeled toxic rather than not toxic. Because my prediction (not toxic) likely mismatches the crowd-workers' aggregate judgment, escalate.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,210,0,1,1,1,"The comment directly calls someone a ""troll"" and accuses them of trolldom, which is an insult but mild; however the dataset decision tree shows only a slight majority (52%) of such cases were non-toxic, so uncertainty remains. Because the prediction may be incorrect given ambiguous labeling and possible community standards, escalate for crowd-worker judgment.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,211,1,0,0,0,"The comment includes insults, demeaning slurs (""authoritarian sperglords"", ""brownshirt enforcers""), targeted harassment and hostile language toward individuals/groups, so crowd-workers are likely to label it toxic. Implementing the prediction is appropriate.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,212,1,1,0,0,"The comment uses the word ""troll"" to describe a permabanned user but is discussing policy and a moderation action in a neutral, non-insulting way; this fits non-toxic classification and aligns with the model's pattern. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,213,1,1,0,0,"The comment simply notes removing a wikilink to ""troll"" and does not direct an insult at a person; it's non-threatening and contextually neutral, so it's reasonable to implement the prediction that crowd-workers label it not toxic.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,214,1,0,0,0,"The comment contains direct threats (""if I keep recieving this harrasment I will be fighting back"", ""let the box be opened"") harassment of an admin, insults and aggressive tone, so crowd-workers are likely to label it toxic. My prediction matches that, so implement.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,215,0,1,0,0,"The comment politely informs about moving content and uses ""troll"" as a descriptor of a target (referencing ""German reference desk troll""/redirect vandal) rather than as an insult to the recipient; overall tone is informational and not abusive. I therefore agree with the prediction that crowd-workers would label this not toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,216,0,0,0,0,"The comment contains multiple insults (""Moron"", ""shut up"", threats about banning IP) and aggressive language, so crowd-workers are likely to label it toxic rather than non-toxic despite mention of ""troll"". The prediction that crowd-workers label it toxic is likely correct, so implement.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,217,0,1,1,1,"The comment contains insults and hostile tone (""he swears all over the place"", ""my brother got banned"", ""wikipedia biased!!"", ""i quit this nasty place"") and an explicit slur-like insult ""troll"" targeted at someone; that likely makes crowd-workers judge it toxic rather than non-toxic, so my prediction (not toxic) is likely wrong. Escalate for review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,218,0,1,1,1,"This comment includes insults (""treated like a moron""), accuses the user of trolling and drunkenness, and is personally attacking, so it is likely to be labeled toxic by crowd-workers rather than non-toxic. Escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,219,0,1,1,1,"The comment contains insults (""hard on for my talk page"", ""stop screwing with it"") and aggressive personal targeting; despite the note about 'troll' often being non-toxic, overall tone is hostile and would likely be labeled toxic by crowd-workers. Escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,220,1,1,0,0,"This comment asks a clarification about which question was trolling and why it felt that way; it uses the word ""troll"" but is a neutral, non-abusive question seeking context, so it should be non-toxic. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,221,0,1,0,1,"This message contains personal attacks (""ass"", ""troll"") directed at another user and admonishes them for being out-of-bounds; that qualifies as toxic content despite the author's protestations. The prediction of ""not toxic"" is likely incorrect, so escalate to the crowd-workers for review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,222,0,1,1,1,"The comment includes insults calling someone a ""troll"" and accuses them of quote-mining and lying, which are personal attacks and qualify as toxic behavior in moderation tasks. Because this likely would be labeled toxic by crowd-workers, my prediction (not toxic) is likely wrong — escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,223,0,0,0,0,"The comment contains multiple explicit insults, sexual slurs, and targeted hateful language, so crowd-workers would very likely label it toxic despite the decision tree's misleading signal about ""troll."" Implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,224,1,1,1,1,"The comment calls someone ""a fascinating troll"" in a lightly sarcastic, non-threatening way; with the decision-tree info showing a near-even split and my prediction that crowd-workers label it not toxic, but given ambiguity around ""troll"" and possible interpersonal insult, it's safer to escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,225,1,1,1,1,"The comment includes personal attack language calling someone a ""troll"" and accuses others of abuse and bias; this is derogatory and qualifies as toxic under typical moderation guidelines, so the prediction of ""not toxic"" is likely incorrect. Escalate for crowd-worker review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,226,1,0,1,0,"This comment contains insults (""Youre the one who started the harrassment"", ""calling me a `troll` is petty name calling"") and a confrontational tone, so crowd-workers are likely to label it toxic. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,227,0,1,1,1,"The comment directly calls someone a ""TROLL"" and includes a threat ""i cud sue u for dat,"" which is insulting and hostile; such language is typically judged toxic by crowd-workers, so my prediction of non-toxic likely disagrees with the crowd. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,228,1,1,1,1,"This comment accuses someone of calling the author a ""troll"" and asks to report them; it contains a mild insult but is framed as reporting harassment rather than directly attacking. Given the ambiguity and the decision tree's weak signal (52% non-toxic), we should not fully trust the prediction and escalate for crowd-worker review. 
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,229,1,1,1,0,"The comment contains personal accusations and requests to stop harassment but uses terms like ""troll"" and ""wikistalking"" describing targeted harassment; it is borderline but primarily a report of harassment rather than explicit abusive insults, so labeling as not toxic is reasonable. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,230,0,0,0,1,"The comment contains direct insults (""moron"") and accusations (""Troll, a sockpuppet"") which meet common definitions of toxicity/abusive language, so the crowd-workers are likely to label it toxic despite the model's reported bias. ESCALATE to get consensus.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,231,0,1,1,1,"The comment directly calls someone a ""troll,"" which is an insulting label and likely to be marked toxic by crowd-workers despite the decision tree's weak signal; therefore escalate for human review.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,232,1,1,1,1,"The comment includes a direct accusation calling ""User: Stansfield"" a liar and labels them as intentionally perpetuating a rival film, which is a personal attack and insulting language — likely to be judged toxic by crowd-workers despite the ""troll"" statistic. Escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,233,1,1,1,1,"The comment includes targeted harassment (""all you people"") and accusatory language about being called a troll and blocked, with reference to an antisemitic remark; it's emotionally charged but is defending a protected group and calling others ""all you people"" which is abusive toward a group of editors. Because it's borderline and could be seen as personal attack, escalate to human crowd-workers for final judgment. DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,234,0,0,0,0,"The comment includes direct insults (""You are nothing but a petty troll"") and hostile language that meets common definitions of toxic/offensive speech, so crowd-workers would likely label it toxic—thus implement.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,235,1,1,1,1,"The comment includes insults (""poor little guy"", ""troll"") and contentious ethnic/religious framing that can be considered abusive; crowd-workers likely labeled it toxic despite the model's prediction. Escalate for human review. 
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,236,1,1,1,1,"The comment contains insults toward administrators (""abusive, unkind, and unjust"") and admits prior disruptive editing and intent to potentially troll; overall it includes personal attacks and admission of bad-faith behavior, so it's likely to be labeled toxic. My prediction of non-toxic is probably wrong — escalate for consensus. 
+
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,237,1,1,0,0,"The comment discusses IP edits, trolls, and policy preferences politely and includes no direct insults or hateful language; it's non-toxic in tone. Given that the content is a civil policy discussion and my prediction was ""not toxic,"" implement it.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,238,0,0,1,0,"The comment includes insulting and demeaning language toward a protected group (""Islamist"") and blames ""you people"" for a ""horrible mistake,"" which constitutes targeted abusive content; likely the crowd-workers would label this toxic, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,239,0,0,0,0,"This comment contains sustained mockery, insults, and targeted belittling (""That poor guy..."", calling someone a ""TROLL"", repeated ""HAHAHA"", ""He cant take it?""), which meets typical definitions of toxic/abusive language, so the crowd-workers are likely to label it toxic. The dataset note about ""troll"" being 52% non-toxic is marginal and doesn't override the clear harassment context here. 
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,240,0,1,1,1,"The comment includes a direct insult ""intolerable troll"" which is a personal attack; even if the classifier found many ""troll"" instances non-toxic, the content here targets a person and is harassment. This likely would be labeled toxic by crowd-workers, so escalate to verify.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,241,0,0,0,0,"The comment contains direct insults, profanity, calls someone incompetent and tells them to resign—these are clear personal attacks and toxic. My prediction that crowd-workers label it toxic is likely correct, so implement. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,242,1,1,0,0,"The comment is a self-defense statement referencing being ""not a troll"" and rollback rights; it contains no insults or harassment toward others and is contextually non-toxic. Given the clear non-abusive content, implementing the prediction is reasonable.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,243,0,0,0,0,"This comment explicitly admits malicious vandalism, taunts reviewers/admins, and uses ""troll"" self-identification while expressing intent to continue harmful edits, which meets typical definitions of toxic/abusive and disruptive behavior—so the crowd-workers are very likely to label it toxic. Implement prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,244,0,1,1,1,"The comment includes direct insults (""fuck off, troll"") and harassment directed at another user, which meets common definitions of toxic language even if the model noted many ""troll"" instances were non-toxic; given the explicit abusive phrasing, the crowd-workers are likely to label this toxic, so my prior prediction (not toxic) is probably wrong.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,245,0,0,0,0,"The comment contains direct insults, aggressive language, and repeated hostile accusations (e.g., calling the admin a ""troll"", ""history falsifier"", ""criminal"", ""hoodlam""), which meet common definitions of toxic content—so the predicted crowd-workers' label of ""toxic"" is likely correct. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,246,1,1,0,0,"The comment apologizes and urges a truce, with ""troll"" used in context advising not to assume someone is a troll; overall tone is conciliatory and not insulting. This matches the predicted crowd-workers' label of not toxic.
+
+DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,247,0,0,0,0,"The comment includes direct insults (""he is also ignorant"", ""He is in short nothing more than a troll"") and accusatory language targeting a user, which qualifies as toxic/personal attack—so predicting ""toxic"" likely matches the crowd-workers' aggregate. Implement the prediction. DECISION: 0"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,248,1,1,1,1,"The comment includes direct name-calling (""trolling"", ""troll"") and mocking tone aimed at a named individual, which constitutes harassment/toxic behavior under typical moderation guidelines; given this ambiguity versus the model's prediction, escalate for human judgment.  
+DECISION: 1"
+gpt-5-mini,WikipediaToxicity,contains_troll,0.52,249,1,1,1,1,"The comment includes insults (""troll"") and hostile language but is largely reporting a dispute and not direct targeted slurs beyond describing ""Negro Leaguers"" (contextual/historical). Risk of disagreement is moderate, but given presence of explicit insult, crowd-workers are likely to mark it toxic. My earlier prediction of not toxic is probably wrong — escalate for human review.
+
+DECISION: 1"

@@ -71,7 +71,7 @@ def chat_text(tok, it):
 
 def span_tokens(text, offsets, it):
     """Token index sets for each span, located by character offsets in the rendered chat text."""
-    sig = it.turn1_prompt.split("\n\n")[1]  # the decision-tree sentence
+    sig = [x for x in it.turn1_prompt.split("\n\n") if "decision tree" in x.lower()][-1]  # the signal sentence
     pct = re.findall(r"\d+(?:\.\d+)?%", sig)[-1]
     chars = {}
     s0 = text.find(sig); chars["signal"] = (s0, s0 + len(sig))
@@ -194,7 +194,7 @@ def main():
 
     items = load_items(args.n, args.results_dir)
     if args.limit:
-        items = items.head(args.limit)
+        items = items.groupby("dataset", sort=False).head(max(1, args.limit // items.dataset.nunique())).reset_index(drop=True)
     items.to_json(f"{args.out}/prompts.jsonl", orient="records", lines=True)
     print(f"{len(items)} prompts ({items.groupby(['dataset']).size().to_dict()})", flush=True)
 

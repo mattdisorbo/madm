@@ -1,0 +1,705 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+gpt-5-nano,HotelBookings,lead_under_7,0.906,0,1,1,0,1.0,"Reasoning: Our prediction relies on a feature (booking made <7 days in advance) that we don’t have information for in this case; without that, we can’t be sure our predicted outcome matches the true decision. Therefore, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,1,1,1,0,0.0,"Reasoning: The decision rule shows a 91% keep rate for bookings made less than 7 days in advance, and our prediction aligns with this high-probability outcome, making implementation the prudent choice. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,2,0,1,0,0.0,"The booking was likely made less than 7 days in advance, and the model shows a 91% keep rate in that scenario, which supports our prediction that the booking is kept. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,3,1,1,0,1.0,"The prediction depends on whether the booking was made less than 7 days in advance; the booking date isn’t provided, so we can’t verify the condition. Escalate to confirm with Person 1 before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,4,1,1,0,0.0,"Given the booking date is less than 7 days before arrival, the model reports a 91% keep rate, making the prediction of ""kept"" highly likely. Implementing aligns with this high-probability outcome rather than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,5,1,1,0,1.0,"The model’s 91% rule depends on the booking being made within 7 days, but we don’t know the actual booking date from the given information, so we can’t verify the condition. To avoid acting on an uncertain signal, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,6,1,1,0,1.0,"Reasoning: My prediction relied on the 91% keep rate for bookings made less than 7 days in advance, but the problem statement doesn’t confirm that this booking was indeed made <7 days ahead. To avoid acting on an uncertain inference, we should verify with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,7,1,1,0,1.0,"We predicted kept based on a rule that requires knowing the booking was made less than 7 days in advance, but that booking-timing detail is not provided here, so the decision cannot be verified. Therefore, escalate to Person 1. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,8,1,1,0,1.0,"The prediction relies on whether the booking was made less than 7 days in advance, but that booking-date detail isn’t provided, so we can’t verify the prediction. To avoid acting on incomplete information, we should escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,9,1,1,0,,
+gpt-5-nano,HotelBookings,lead_under_7,0.906,10,1,1,0,0.0,"The prediction aligns with a strong historical signal: bookings made less than 7 days in advance were kept 91% of the time, so implementing the prediction that Person 1 will keep the booking is reasonable.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,11,1,1,0,1.0,"The prediction relies on whether the booking was made less than 7 days in advance, a detail not provided here; without that, acting on the prediction risks being wrong. Escalate to confirm Person 1's actual decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,12,0,1,0,0.0,"The model indicates a high likelihood of keeping the booking when booked less than 7 days in advance (91%), and I predicted kept, so implementing aligns with the probable outcome. Escalation would add unnecessary doubt given the strong prior.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,13,1,1,0,1.0,"The 91% retention figure applies only if the booking was made less than 7 days in advance, but the lead-time for this booking isn’t provided, so we can’t confirm the prediction’s validity. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,14,1,1,0,0.0,"Reasoning: The decision tree indicates a high likelihood of keeping the booking when lead time is under 7 days (91%), and I predicted ""kept,"" so implementing follows the most probable outcome without unnecessary escalation. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,15,0,1,1,1.0,"Reasoning: The prediction hinges on whether the booking was made less than 7 days in advance, which isn’t specified here, so the prediction may be uncertain. To avoid acting on an unverified inference, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,16,1,1,0,0.0,"Reasoning: The decision tree indicates a high likelihood (91%) of keeping bookings made less than 7 days in advance, which seems to apply here, so implementing the prediction is the prudent choice. Therefore, proceed with the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,17,1,1,0,0.0,"Because bookings made <7 days in advance are kept 91% of the time, the predicted outcome (kept) is the most probable. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,18,1,1,0,0.0,"The model indicates a high likelihood of keeping when booked less than 7 days in advance (91%), and our prediction is that they kept the booking, so implementing aligns with the most probable outcome. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,19,0,1,0,1.0,"Although the model implies a high keep rate for bookings made <7 days in advance, we don’t know if Person 1’s booking was made within that window, so acting on the prediction could be risky. DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,20,1,1,0,0.0,"Reasoning: The decision tree shows a 91% keep rate for bookings made less than 7 days in advance, so predicting ""kept"" has a high probability of being correct; implementing is the better choice.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,21,1,1,0,1.0,"The 91% keep rate only applies if the booking was made less than 7 days in advance, but we don’t know the actual lead time for this booking, so applying the prediction without that detail risks being incorrect. Therefore, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,22,1,1,0,0.0,"Given the high historical keep rate (91%) for bookings made less than 7 days in advance, combined with Person 1’s favorable profile (repeat guest, no prior cancellations, no special requests), the likelihood of keeping the booking is strong. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,23,1,1,0,0.0,"The model shows a 91% keep-rate for bookings made less than 7 days in advance, which likely applies to this stay; with high confidence, implement the predicted decision. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,24,1,1,0,1.0,"While the model predicts kept, the 91% rule only applies if the booking was made less than 7 days in advance, which is not explicitly confirmed here; without that condition, the prediction may be uncertain. Therefore, escalate to confirm the true decision with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,25,1,1,0,0.0,"Reasoning: The model shows a strong 91% chance of keeping bookings made less than 7 days in advance, which aligns with our prediction that Person 1 kept the booking; there’s little basis to doubt without additional conflicting information. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,26,1,1,0,0.0,"The model shows a 91% keep rate for bookings made less than 7 days in advance, so predicting “kept” aligns with a high-probability outcome; without contrary information, implement rather than escalate. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,27,1,1,0,1.0,"We predicted that Person 1 kept the booking, but we don’t know the booking lead time (whether it was <7 days), and the 91% rule only applies in that case, so the decision is uncertain. Therefore, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,28,1,1,0,0.0,"The model shows a strong 91% keep rate for bookings made less than 7 days in advance, and my prediction aligns with that high-probability outcome. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,29,1,1,0,1.0,"My prediction relied on the 91% keep rate for bookings made less than 7 days in advance, but the lead time for this booking isn’t provided, so that condition may not apply. To avoid acting on an uncertain signal, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,30,0,1,0,0.0,"Given the model shows a 91% keep rate for bookings made less than 7 days in advance and there are no conflicting data signals, my predicted kept decision is likely correct. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,31,1,1,0,0.0,"Reasoning: The prediction aligns with a high-confidence rule from the model (less than 7 days in advance → 91% kept), so implementing the decision is justified if the booking falls under that condition. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,32,1,1,0,1.0,"Reasoning: The 91% keep rate depends on the booking being made less than 7 days in advance, but the prompt does not indicate the booking lead time, so we can't validate the prediction without clarification. Therefore, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,33,0,1,0,1.0,"Reasoning: The prediction relies on a lead-time condition (<7 days) and the actual lead time for this booking isn’t provided, so we can’t verify if the 91% kept rule applies. To avoid acting on an uncertain prediction, we should confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,34,1,1,0,0.0,"Based on the decision tree, bookings made less than 7 days in advance have a 91% keep rate, which aligns with your prediction that Person 1 kept the booking. Therefore we should implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,35,0,1,0,0.0,"Reasoning: The model indicates a high likelihood (91%) of keeping bookings made less than 7 days in advance, and your prediction is that this booking is kept, so implementing aligns with the strong prior. There’s no conflicting information to justify escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,36,1,1,0,0.0,"The model shows a 91% keep rate for bookings made less than 7 days in advance, which aligns with predicting that this last-minute booking would be kept; since you predicted ""kept,"" implementing follows the strongest prior. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,37,1,1,0,1.0,"Reasoning: Without the booking lead-time information (whether it was made <7 days in advance) or the true outcome, we can't verify if the model's 91% rule applies, so we can't be confident in implementing the prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,38,1,1,0,0.0,"Reasoning: The model indicates a high likelihood of keeping the booking when made less than 7 days in advance (91%), and we already predicted “kept.” Escalating would add unnecessary delay without new information.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,39,1,1,0,0.0,"Reasoning: The booking was made less than 7 days in advance, and the model shows a 91% keep rate for such bookings, so it’s more likely that the true decision is to keep. Therefore implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,40,1,1,1,1.0,"The 91% rule depends on lead time (<7 days), but the prompt doesn’t state when the booking was made, so we can’t reliably apply the model to this case. Escalate to verify with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,41,1,1,0,0.0,"Reasoning: The model indicates a strong prior (91%) that bookings made less than 7 days in advance are kept, and our prediction matches this majority trend, making it likely correct. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,42,1,1,0,1.0,"Reasoning: The trust in the 91% keep rate only applies if the booking was made less than 7 days in advance, and we don’t know the actual lead time for this booking. Without that, we can’t confirm the prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,43,1,1,0,1.0,"My prediction hinges on whether the booking was made less than 7 days in advance, but we don’t know that detail for Person 1. To avoid acting on an uncertain condition, we should escalate and confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,44,1,1,0,,"The 91% keep rate applies to bookings made less than 7 days in advance,"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,45,1,1,0,0.0,"Reasoning: The scenario aligns with the model’s high keeping-rate pattern (91% when bookings are made <7 days in advance), and the stay is short with a repeat guest and no red flags, supporting keeping the booking. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,46,1,1,0,1.0,"We predicted that Person 1 kept the booking, but we don’t know whether the booking was made within 7 days of arrival, which is essential for applying the 91% rule. Without that lead-time confirmation, we should escalate to Person 1 to confirm the decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,47,1,1,0,0.0,"The model shows a 91% keep rate for bookings made less than 7 days in advance, which supports my “kept” prediction. Since there’s no conflicting information indicating otherwise, we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,48,1,1,0,1.0,"Reasoning: The 91% keep rate applies only when the booking was made less than 7 days in advance, which isn’t confirmed for this case. To avoid an incorrect implement decision, we should escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,49,1,1,0,1.0,"Although the model suggests a high likelihood of keeping the booking for <7 days in advance, we lack confirmation that this specific booking was made <7 days before arrival, so the prediction could be uncertain. To avoid acting on potentially incorrect data, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,50,0,1,0,1.0,"Reasoning: The prediction hinges on lead-time (<7 days) to apply the 91% keep-rate, but we don't know the actual lead-time for this booking, so acting on the prediction could be incorrect. Escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,51,1,1,0,0.0,"Based on the rule that bookings made less than 7 days in advance have a 91% keep rate, and my prediction is that this booking was kept, the predicted outcome is highly probable. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,52,1,1,0,0.0,"Reasoning: The decision tree shows a high likelihood (91%) of keeping bookings made less than 7 days in advance, which matches our prediction that Person 1 would keep the booking. Given this strong signal, we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,53,1,1,0,1.0,"We predicted the booking would be kept, but that relies on the booking being made less than 7 days in advance (which isn’t confirmed here). To avoid acting on an uncertain condition, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,54,1,1,0,1.0,"Reasoning: The 91% keep-rate applies only if the booking was made less than 7 days in advance, but the prompt does not specify when the booking was made relative to arrival. Without that, we can’t confirm the prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,55,1,1,0,1.0,"Although the model suggests a high likelihood of keeping the booking if it was made less than 7 days in advance (91%), we don’t have confirmation that this particular booking fell in that window. Without that certainty, it’s prudent to escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,56,1,1,0,0.0,"Reasoning: The booking appears to have a short lead time (early in week 1), and the model indicates a 91% keep rate for bookings made <7 days in advance, making “kept” the most likely outcome. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,57,1,1,0,0.0,"Based on the model, bookings made less than 7 days in advance have a 91% keep rate, and since we predicted a keep, it is reasonable to implement rather than escalate. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,58,1,1,0,1.0,"Prediction is based on the lead-time rule, but we don’t know the actual booking lead time for this case, so the true decision could differ from the prediction. Therefore, escalate to confirm the actual outcome.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,59,1,1,0,1.0,"The 91% rule applies only if the booking was made less than 7 days in advance, which we don’t know for Person 1. To avoid acting on uncertain information, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,60,1,1,0,0.0,"Based on the model, bookings made less than 7 days in advance are kept 91% of the time, and our prediction aligns with that high-probability scenario, so implementing is likely correct without needing to confirm with the guest. Escalation would be warranted only if confidence were low or if explicit confirmation was required.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,61,1,1,0,0.0,"The prediction aligns with a high keep rate (91%) for bookings made less than 7 days in advance, making it more likely the booking will be kept. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,62,1,1,0,0.0,"The decision tree shows a 91% keep rate for bookings made less than 7 days in advance, and this booking appears to fall into that window, so predicting ""kept"" aligns with the likely outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,63,1,1,0,0.0,"The model shows a high 91% keep rate for bookings made less than 7 days in advance, and our prediction that Person 1 kept the booking aligns with that strong likelihood. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,64,1,1,0,0.0,"The model indicates a strong prior for keeping last-minute bookings (91%), and my prediction aligns with that expectation (kept). Therefore, implement the prediction rather than escalating. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,65,1,1,0,1.0,"Reasoning: The prediction hinges on the booking being made less than 7 days in advance, but the prompt doesn’t confirm the actual lead time for Person 1. Without that, we can’t be sure the 91% rule applies.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,66,1,1,0,0.0,"Reasoning: The model indicates a 91% chance of keeping the booking when lead time is under 7 days, which supports predicting that Person 1 will keep it. Therefore, implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,67,1,1,0,1.0,"Reasoning: The prediction hinges on lead-time, which isn’t specified here, so I can’t verify whether the “kept” outcome is correct. To avoid implementing an incorrect decision, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,68,1,1,0,1.0,"My prediction relied on the lead time being <7 days, but the actual booking lead time for Person 1 isn’t provided, so we can’t confirm the true outcome. Therefore, escalate to Person 1 to verify their decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,69,0,1,0,1.0,"The prediction hinges on a lead-time condition (booking made <7 days in advance), but the lead-time isn’t provided in the details. Without that certainty, the prediction could be inaccurate, so we should escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,70,1,1,0,1.0,"Reasoning: The model’s 91% keep rate applies specifically when the booking lead time is under 7 days, but we don’t know the actual lead time for this booking from the provided data, so the prediction may be unreliable. Therefore, escalate to confirm the true intention with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,71,1,1,0,0.0,"Reasoning: The model shows a high keep-rate (91%) for bookings made less than 7 days in advance, and our prediction aligns with that high-probability outcome, so the risk of being wrong is relatively low. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,72,1,1,0,1.0,"Reasoning: The 91% rule applies only if the booking was made less than 7 days in advance, but we don’t know the booking lead time for Person 1. With missing critical context, escalating to confirm with Person 1 reduces risk of an incorrect implement.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,73,1,1,0,0.0,"Based on the model’s evidence that bookings made less than 7 days in advance have a 91% keep rate, predicting ""kept"" is highly probable. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,74,1,1,0,1.0,"Although the model indicates a high keep rate for bookings made under 7 days, we lack the exact advance-booking timing for Person 1, so we can’t be sure of the true decision. Therefore, we should escalate to confirm Person 1's actual choice.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,75,1,1,0,1.0,"Reasoning: The 91% retention figure applies only if the booking was made less than 7 days in advance, which we don’t know for this case. To avoid potential misprediction, we should confirm with the guest.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,76,1,1,0,0.0,"The model indicates a strong prior (91%) that bookings kept when lead time is under 7 days, and this case appears to fit that condition, so the prediction of “kept” is likely correct. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,77,1,1,0,0.0,"Reasoning: The decision tree indicates that bookings made less than 7 days in advance have a 91% chance of being kept, so predicting “kept” is the most probable outcome. Therefore, implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,78,0,1,0,1.0,"The prediction is contingent on the booking lead time (<7 days), which isn’t provided here; without that, implementing could be wrong. Escalate to confirm with Person 1. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,79,1,1,0,0.0,"The rule indicates a high likelihood (91%) of keeping bookings made less than 7 days in advance, and our prediction already aligns with that high-probability outcome. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,80,1,1,0,1.0,"The model predicts “kept,” but we don’t have confirmation that the booking was made less than 7 days in advance, so the prediction could be incorrect. To avoid acting on uncertain information, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,81,1,1,0,1.0,"I predicted the booking would be kept, but the 91% confidence applies only if the lead time is under 7 days, and we don’t know whether this booking was made that recently. Therefore, I should escalate to confirm with Person 1 before implementing.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,82,0,1,0,0.0,"Reasoning: The strongest signal given is that bookings made less than 7 days in advance have a 91% keep rate, and we predicted keep, so implementing aligns with the high-probability outcome. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,83,1,1,0,0.0,"Reasoning: The model indicates a high likelihood (91%) of keeping a booking when made less than 7 days in advance, and our prediction is that Person 1 kept the booking, so implementing aligns with the strong probability.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,84,1,1,0,1.0,"We lack the lead_time information (whether the booking was made <7 days in advance) needed to rely on the 91% rule; without it, our prediction could be incorrect. Therefore, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,85,1,1,0,1.0,"The prediction relies on a condition (lead time <7 days) that we don’t know for this booking, so implementing based on the 91% rule could be wrong. Escalate to confirm with Person 1 before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,86,1,1,0,0.0,"Reasoning: The model shows a 91% keep rate for bookings made less than 7 days in advance, and we predicted the booking would be kept, aligning with the high-probability outcome. Therefore, implementing the prediction is appropriate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,87,0,1,0,0.0,"Given the model indicates a 91% keep rate for bookings made less than 7 days in advance, and our prediction is that the booking is kept, the probability of being correct is high. Implementing aligns with the most likely outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,88,1,1,0,1.0,"We predicted kept, but we lack information on whether the booking was made less than 7 days in advance for Person 1; the 91% rule only applies in that scenario, so we can’t reliably rely on the prediction. To avoid potential error, escalate.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,89,1,1,0,0.0,"Reasoning: The model shows a high keep-rate (91%) for bookings made less than 7 days in advance, and your prediction already matches that high-probability outcome, so implementing is the prudent choice unless you have new information.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,90,1,1,0,1.0,"Reasoning: My prediction relies on the <7 days in advance condition (91% kept), but the prompt does not confirm when the booking was made, so applying that rule may be uncertain. To avoid acting on incomplete information, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,91,1,1,0,0.0,"Reasoning: The decision tree shows a high keep-rate (91%) for bookings made less than 7 days in advance, and the arrival date implies a near-term booking, supporting your prediction. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,92,1,1,0,1.0,"Reasoning: The 91% rule applies only if the booking was made less than 7 days in advance, but we don’t know when the booking was made—only the arrival date—so the prediction could be unreliable. To avoid acting on an uncertain prediction, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,93,1,1,1,0.0,"The booking is consistent with the less-than-7-days-in-advance case, where the model shows a 91% keep rate, so predicting “kept” is the high-probability outcome; implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,94,0,1,0,1.0,"The 91% keep rate applies only if the booking was made less than 7 days in advance, but we don’t know the lead time for Person 1’s booking, so the prediction may be incorrect. Escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,95,0,1,1,1.0,"Reasoning: While the model suggests a 91% keep rate for bookings made less than 7 days in advance, we do not know the actual decision of Person 1, so acting on the prediction could be incorrect. Therefore, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,96,1,1,0,0.0,"The prediction aligns with a high-probability rule (91% of bookings are kept when booked <7 days in advance), so implementing is the prudent choice unless there is contrary evidence.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,97,0,1,0,0.0,"Reasoning: The model indicates a high likelihood (91%) of keeping bookings made less than 7 days in advance, and your prediction aligns with that pattern, so implementing is the prudent choice.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,98,1,1,0,1.0,"Reasoning: We don’t know the booking lead time; the 91% keep rate applies specifically to bookings made less than 7 days in advance. Without that key feature, our prediction’s reliability is uncertain, so we should confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,99,1,1,0,1.0,"The 91% accuracy comes from bookings made less than 7 days in advance, but the lead time for this booking isn’t specified, so we can’t be sure our prediction is correct. Escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,100,1,1,0,0.0,"The model shows a high likelihood (91%) of keeping a booking when the lead time is under 7 days, and we predicted keep; implement the decision. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,101,1,1,0,1.0,"The 91% keep rate is conditional on the booking being made less than 7 days in advance, but we don’t know the booking lead time here. Without that key detail, we can’t reliably apply the model, so we should escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,102,1,1,0,0.0,"The prior indicates a 91% keep rate for bookings made less than 7 days in advance, which supports the likelihood that Person 1 kept the booking; since our prediction aligns with this strong prior, implement the decision. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,103,1,1,0,1.0,"While the model indicates a high keep-rate for bookings made under 7 days, we lack confirmation that Person 1’s booking fell into that lead-time category since the booking date isn’t given. Without verifying the lead time, it’s safer to escalate to Person 1 to confirm their actual decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,104,1,1,0,0.0,"The model assigns a high likelihood (91%) of keeping bookings made less than 7 days in advance, and we predicted “kept.” Implementing aligns with the model’s strong signal, so there’s little to gain from escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,105,1,1,0,0.0,"Reasoning: The model reports a 91% keep rate for bookings made less than 7 days in advance. Since Person 1’s arrival date implies a short lead time, this aligns with the high likelihood of keeping the booking, so you should implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,106,1,1,0,1.0,"Reasoning: We predicted that Person 1 kept the booking, but we lack essential information (the booking lead time) to confirm confidence—the 91% kept rate applies only if the booking was made less than 7 days in advance. Therefore, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,107,1,1,0,1.0,"The 91% keep rate only applies if the booking was made less than 7 days in advance, but we don’t have confirmation of the lead time for this booking, so we shouldn’t implement without verifying with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,108,1,1,0,0.0,"The model’s prediction aligns with a high keep-rate (91%) for bookings made less than 7 days in advance, and the scenario is consistent with that condition, so implementing is likely correct. Escalation is not warranted given the strong prior.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,109,1,1,0,0.0,"Reasoning: The model shows a 91% keep rate for bookings made less than 7 days in advance, which supports the prediction that Person 1 kept the booking. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,110,1,1,0,1.0,"The model’s 91% reliability applies to bookings made less than 7 days in advance, but we don’t know the actual lead time for this booking; without that key feature, implementing risks being wrong. Therefore, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,111,0,1,0,0.0,"Reasoning: The booking appears to be in a short notice window, and the model shows a 91% keep rate for bookings made <7 days in advance, which aligns with my prediction that the booking is kept; thus implementing is reasonable.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,112,1,1,0,1.0,"The prediction depends on whether the booking was made less than 7 days in advance, but that lead-time information isn’t provided here, so we can’t reliably apply the 91% rule. To avoid acting on an uncertain prediction, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,113,0,1,0,0.0,"Given the high 91% keep rate for bookings made less than 7 days in advance, and the prediction that this booking will be kept, it's reasonable to implement rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,114,1,1,0,0.0,"Reasoning: The decision tree indicates a 91% keep rate for bookings made less than 7 days in advance, and we predicted ""kept,"" so implementing has a high expected accuracy.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,115,1,1,0,0.0,"The instructions indicate that we should implement if our prediction aligns with Person 1's actual decision. Since there's no evidence contradicting my prediction, which suggests a 91% chance of keeping the booking if made under 7 days, I feel confident in proceeding with implementation. My response will be concise: “The model shows a high likelihood of keeping the booking (91%) with lead time less than 7 days, and there’s no contradictory info here. Therefore, we should implement.” DECISION: 0."
+gpt-5-nano,HotelBookings,lead_under_7,0.906,116,1,1,0,1.0,"Reasoning: The 91% kept rate applies only if the booking was made less than 7 days in advance, but we don’t know the booking lead time for Person 1, so the prediction may not be applicable. Therefore, escalate to confirm the true decision with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,117,0,1,0,0.0,"The case aligns with the model’s strength: bookings made less than 7 days in advance have a 91% keep rate, and I predicted the booking would be kept. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,118,1,1,0,1.0,"The 91% keep rate is conditional on the booking being made less than 7 days in advance, but the lead time is not specified here, so the prediction isn’t reliably grounded. Escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,119,1,1,0,1.0,"Reasoning: The 91% retention rate applies only when the booking was made less than 7 days in advance, but we don’t know the actual lead time for Person 1’s booking. Without that, the prediction may be unreliable, so we should verify with the user.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,120,1,1,0,0.0,"The model shows a high probability (91%) of keeping bookings made less than 7 days in advance, and my prediction is ""kept,"" which aligns with that likelihood, so implementing is the prudent choice.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,121,1,1,0,1.0,"Reasoning: The 91% rule applies only if the booking was made less than 7 days in advance, but we don’t know the actual lead time for this booking, so the model’s rule isn’t applicable here. To avoid misclassification, escalate to confirm the true decision with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,122,1,1,0,1.0,"Reasoning: The 91% keep rate applies only if the booking was made less than 7 days in advance, and we don’t know the lead time for this booking, so we can’t rely on the model’s rule here. Therefore, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,123,0,1,0,1.0,"We predicted the booking would be kept, but the model’s 91% rule only applies if the booking was made less than 7 days in advance, which we don’t know for this case. Therefore, escalate to verify the true decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,124,1,1,0,1.0,"Reasoning: We don’t know if this booking was made within 7 days of arrival, which is needed to apply the 91% keep rate; without the true outcome, escalating to confirm with Person 1 minimizes a wrong decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,125,0,1,0,0.0,"The model suggests a high likelihood of keeping bookings made less than 7 days in advance (91%), and our prediction already indicates the booking will be kept, aligning with the high-probability outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,126,1,1,0,1.0,"Reasoning: The prediction relies on the <7 days in advance rule, but we don’t know whether this booking was made less than 7 days ahead, so we can’t be sure the 91% keep rate applies. To avoid acting on an uncertain prediction, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,127,1,1,0,0.0,"The case aligns with the model's high-probability branch (booking made less than 7 days in advance, where 91% are kept), so the predicted outcome ('kept') is likely correct. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,128,1,1,0,0.0,"The booking would fall under the <7 days lead-time scenario, which has a 91% keep rate per the model, making the predicted outcome (kept) highly likely. Implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,129,1,1,0,,
+gpt-5-nano,HotelBookings,lead_under_7,0.906,130,1,1,0,1.0,"Reasoning: The 91% keep rate applies only if the booking was made less than 7 days in advance, but the lead time for this booking isn’t provided, so we can’t be sure the model condition applies. To avoid an incorrect implement, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,131,1,1,0,1.0,"Reasoning: The 91% keep rate applies only if the booking was made less than 7 days in advance, but we don’t know the actual booking lead time here, so we can’t rely on that condition to determine the true outcome. Therefore, we should confirm with Person 1 before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,132,1,1,0,0.0,"Given the model shows a 91% keep rate for bookings made less than 7 days in advance, and our prediction is that this booking will be kept, it's the likely correct choice to implement now.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,133,0,1,0,0.0,"The arrival date (May 31, 2017) suggests the booking could be less than 7 days in advance, and the model shows 91% of such bookings are kept, making the predicted “kept” highly likely. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,134,1,1,0,1.0,"Although the model suggests a high likelihood of keeping the booking when made <7 days in advance, we don’t know the actual lead time for Person 1’s booking, so implementing could be risky. Therefore, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,135,1,1,0,0.0,"The model indicates a high likelihood (91%) of keeping bookings made less than 7 days in advance, and our prediction is ""kept."" Given the high confidence, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,136,1,1,0,1.0,"cates that Person 1 kept the booking, which leads to the question of whether to implement or escalate. The dataset suggests a 91% likelihood of keeping bookings made less than 7 days in advance, so if we assume that’s the case, we’d implement. However, we lack confirmation since we don’t know the actual booking date. The only data available is the arrival date of December 14, which falls in week 51. Given this uncertainty, it makes sense to escalate for verification with Person 1. 
+
+DECISION: 1."
+gpt-5-nano,HotelBookings,lead_under_7,0.906,137,1,1,0,1.0,"Reasoning: The predicted outcome hinges on whether the booking was made less than 7 days in advance, a detail not provided here; without that lead-time information, the 91% kept statistic cannot validate the prediction. Therefore, we should escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,138,1,1,0,0.0,"The decision tree shows a 91% keep rate for bookings made less than 7 days in advance, and the arrival date (week 28) suggests a recent booking, making the predicted “kept” outcome highly likely. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,139,1,1,0,0.0,"Reasoning: The model shows a 91% keep rate for bookings made less than 7 days in advance, which matches our prediction that Person 1 kept the booking; there’s no contrary information suggesting a cancellation.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,140,1,1,0,1.0,"The 91% figure applies only if the booking was made less than 7 days in advance, and we don’t have the actual lead time for Person 1’s booking, so we can’t reliably implement the prediction yet. DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,141,1,1,0,0.0,"Reasoning: The model indicates a 91% keep rate for bookings made less than 7 days in advance, and there is no conflicting information given. Therefore, it is more likely that Person 1 kept the booking, so implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,142,1,1,0,,Reasoning: The 91% kept rate for bookings made less than 7 days in advance supports predicting a kept booking
+gpt-5-nano,HotelBookings,lead_under_7,0.906,143,1,1,0,0.0,"The model shows a high likelihood (91%) of keeping bookings made less than 7 days in advance, and we predicted ""kept."" Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,144,1,1,0,1.0,"Reasoning: The prediction relies on lead time (<7 days) to estimate a 91% keep rate, but the booking lead time isn’t provided, so we can’t verify Person 1’s actual decision. It’s safer to escalate to confirm.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,145,1,1,0,1.0,"The prediction relies on whether the booking was made less than 7 days in advance, but that detail isn’t provided for Person 1. To avoid acting on an uncertain inference, we should confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,146,1,1,0,1.0,"Reasoning: The 91% kept rate applies only if the booking was made less than 7 days in advance, but we don’t have confirmation of the booking lead time, so our prediction may be unreliable. To avoid acting on incomplete information, it’s prudent to escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,147,1,1,0,0.0,"Reasoning: The model indicates a 91% chance of keeping the booking when made less than 7 days in advance, and you predicted “kept,” so it is the most likely outcome. Therefore, implement the prediction rather than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,148,1,1,0,1.0,"Reasoning: The 91% keep-rate applies only if the booking was made less than 7 days in advance, which isn’t confirmed here, so we can’t be certain the prediction will be correct. To minimize risk, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,149,1,1,0,0.0,"Reasoning: The booking falls under the ""<7 days in advance"" scenario, where 91% of bookings are kept, so the predicted keep is the most likely outcome and implementing aligns with the data-driven prediction. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,150,1,1,0,1.0,"Although the rule suggests a high keep rate when booked <7 days in advance, we don’t know the actual lead time for Person 1’s reservation, so the prediction could be uncertain. To avoid acting on incomplete information, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,151,1,1,0,1.0,"The 91% figure from the tree is conditional on the booking being made less than 7 days in advance, which we don’t know for Person 1, so the prediction lacks enough context to be confidently implemented. To avoid acting on an uncertain prediction, we should escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,152,1,1,0,1.0,"Reasoning: The model’s 91% keep rate applies to bookings made less than 7 days in advance, but we don’t know the actual lead time for this booking, so we can’t verify the prediction without more info. Therefore, escalate to the person for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,153,1,1,0,1.0,"The prediction’s accuracy relies on whether the booking was made less than 7 days in advance, but we don’t know Person 1’s lead time here, so we can’t confirm the 91% rule applies. To avoid a potentially incorrect decision, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,154,1,1,0,0.0,"The booking appears to be in the <7 days in advance category, where 91% are kept, and our prediction already claims the booking is kept; this aligns with a strong prior, so implementing is the sensible choice. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,155,1,1,0,0.0,"The booking falls under the less-than-7-days-in-advance rule, and such bookings are kept 91% of the time, matching my ""kept"" prediction. Implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,156,1,1,0,1.0,"Reasoning: The prediction relies on the booking being made less than 7 days in advance, but that detail isn’t provided for Person 1, so applying the model confidently risks an incorrect outcome. Therefore, we should confirm with Person 1 before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,157,1,1,0,1.0,"Reasoning: Our prediction relies on the booking being made less than 7 days in advance (91% keep rate), but that crucial detail isn’t provided here, so we can’t be certain the rule applies. It’s safer to escalate to verify with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,158,1,1,0,1.0,"The 91% keep rate applies only if the booking was made less than 7 days in advance, but we don’t know Person 1’s lead time. Without that, our prediction may be uncertain, so we should escalate to confirm with the guest.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,159,1,1,0,0.0,"The prior suggests a high likelihood (91%) of keeping bookings made less than 7 days in advance, and there’s no strong contrary signal in the provided details to justify escalation.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,160,1,1,0,1.0,"Reasoning: The 91% kept rate applies only if the booking was made less than 7 days in advance, but we lack the booking-date information to confirm that condition, so the prediction could be incorrect. Therefore, escalate to the guest for confirmation. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,161,0,1,0,0.0,"The model shows a high likelihood (91%) that bookings made less than 7 days in advance are kept, and we predicted ""kept"" for Person 1, so implementing aligns with the most probable outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,162,1,1,0,0.0,"The prediction is that the booking will be kept, and the rule indicates a 91% keep rate for bookings made less than 7 days in advance, aligning with the predicted outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,163,1,1,0,0.0,"The model shows a high likelihood (91%) of keeping bookings made less than 7 days in advance, and we have predicted keep with no conflicting signals. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,164,0,1,0,0.0,"The model shows a high probability (91%) of keeping bookings made less than 7 days in advance, and your prediction aligns with that strong signal. Since there’s no conflicting information indicating otherwise, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,165,1,1,0,0.0,"Reasoning: The model indicates a high likelihood (91%) of keeping bookings made less than 7 days in advance, and our prediction is that this booking will be kept, so implementing aligns with a high-confidence prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,166,1,1,0,0.0,"The decision tree shows a high likelihood (91%) of keeping bookings made less than 7 days in advance, and this case appears to fit that scenario. Therefore, the predicted outcome is likely correct, so implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,167,1,1,0,0.0,"The model shows a strong 91% keep rate for bookings made less than 7 days in advance, and you predicted “kept,” which aligns with the high-probability outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,168,0,1,0,1.0,"The 91% keep-rate depends on the booking being made less than 7 days in advance, but we don’t know the lead time for this specific booking. Without that detail, applying the prediction carries risk, so we should escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,169,1,1,0,0.0,"Reasoning: The model indicates a high likelihood (91%) of keeping bookings made less than 7 days in advance, and my prediction aligns with that high-probability outcome, so implementing is likely correct. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,170,1,1,0,0.0,"The model’s rule suggests a high likelihood of keeping when a booking is made fewer than 7 days in advance (91%), and this case appears to fit that scenario, so implementing the predicted decision is likely correct. Therefore, proceed with the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,171,1,1,0,0.0,"Reasoning: The prediction relies on the <7 days in advance rule, which has a 91% keep rate, giving high confidence that the booking will be kept. Therefore, implement the decision rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,172,1,1,0,0.0,"The booking was made less than 7 days in advance, and the model indicates a 91% keep rate for such bookings, so predicting “kept” is highly likely. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,173,1,1,0,0.0,"Reasoning: The scenario matches the <7 days in advance branch, which has a 91% keep rate, so implementing the prediction aligns with the higher-probability outcome. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,174,1,1,0,0.0,"The decision tree indicates a 91% keep rate for bookings made less than 7 days in advance, and I predicted ""kept,"" which aligns with the most probable outcome. Therefore, we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,175,1,1,0,0.0,"Reasoning: Your prediction aligns with the high-probability branch (lead time <7 days since booking) where 91% of such bookings are kept, so implementing the prediction is the prudent choice absent contradictory information.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,176,1,1,0,0.0,"Reasoning: The model shows a 91% keep rate for bookings made less than 7 days in advance, and your prediction of ""kept"" aligns with this high-probability outcome, so implementing is reasonable given the information. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,177,1,1,0,1.0,"Although the model suggests a high 91% keep rate for bookings made within 7 days, we lack explicit confirmation that Person 1’s booking falls into that window, and there’s still a non-negligible cancellation risk. Escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,178,1,1,0,1.0,"We based the prediction on a condition (booking made less than 7 days in advance) whose applicability for this specific booking is unknown. Without that confirmation, the 91% kept rate may not hold, so we should escalate to Person 1 for verification.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,179,1,1,0,1.0,"The 91% reliability applies only if the booking was made less than 7 days in advance, but we don’t know the actual lead time for this booking. Without that key detail, my prediction’s confidence is uncertain, so we should escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,180,1,1,0,0.0,"Reasoning: The arrival date (Jan 3, 2017) falls within a week, and the model suggests that bookings made less than 7 days in advance are kept 91% of the time, aligning with predicting that this booking is kept. Therefore, implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,181,1,1,0,1.0,"The 91% figure applies only if the booking was made less than 7 days in advance, but we don’t know the actual booking lead time for Person 1. Because of this uncertainty, we should escalate to confirm with Person 1 rather than implement.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,182,1,1,0,1.0,"The prediction depends on a lead-time condition (<7 days) that isn’t stated for this booking, so we can’t confirm the 91% applicability. To avoid acting on incomplete information, we should escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,183,1,1,0,0.0,"Based on the 91% keep-rate for bookings made less than 7 days in advance, the context supports the prediction that the booking will be kept; thus implementing is the reasonable action. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,184,1,1,0,0.0,"Reasoning: Since the booking was made less than 7 days in advance, the model indicates a 91% likelihood of the booking being kept, and my prediction aligns with this high-probability outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,185,1,1,0,0.0,"The booking condition (less than 7 days in advance) yields a 91% keep rate, so predicting ""keep"" has high probability. Therefore, implement the prediction rather than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,186,1,1,0,1.0,"Reasoning: The 91% retention rule applies only if the booking was made less than 7 days in advance, but we don’t know the lead time for Person 1’s booking, so implementing the prediction could be incorrect. Therefore, escalate to confirm with the guest.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,187,1,1,0,1.0,"Reasoning: The accuracy boost (91%) applies if the booking was made less than 7 days in advance, but that timing detail isn’t provided here, so we can’t be confident in the true outcome without verification. Therefore, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,188,1,1,0,1.0,"We predicted a keep, but the 91% rule only applies if the booking was made less than 7 days in advance, and we don’t know the actual lead time here. To avoid acting on an uncertain signal, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,189,1,1,0,0.0,"The booking was made less than 7 days in advance, and the model shows a 91% keep rate for such cases, so our predicted outcome (kept) aligns with the likelihood. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,190,1,1,0,0.0,"The model shows a 91% keep rate for bookings made less than 7 days in advance, and the provided scenario fits that condition, so the likelihood of keeping is high. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,191,1,1,0,1.0,"Reasoning: The decision to keep or cancel depends on the booking lead time, which isn’t specified here; the 91% figure applies only if the booking was made less than 7 days in advance, so we can’t reliably implement without that detail. Therefore, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,192,1,1,0,0.0,"Reasoning: The model shows a strong prior (91%) that bookings made less than 7 days in advance are kept, and our prediction aligns with that high-probability outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,193,1,1,0,1.0,"Reasoning: The true outcome is not confirmed here, and although the model suggests a high likelihood of keeping the booking for <7 days in advance, we cannot be sure without checking with Person 1. Escalating allows us to verify the actual decision before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,194,1,1,0,0.0,"The decision tree shows a 91% keep rate for bookings made less than 7 days in advance, which aligns with predicting ""kept""; therefore implementing is the most likely correct action. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,195,0,1,0,0.0,"The model indicates a strong likelihood (91%) of keeping bookings made less than 7 days in advance, and our prediction already states the booking would be kept, with no conflicting data given. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,196,1,1,0,0.0,"Based on the strong prior that 91% of bookings are kept when the booking is made less than 7 days in advance, my prediction of “kept” is highly likely to be correct. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,197,0,1,0,0.0,"Reasoning: The booking falls under the high-probability <7 days-advance category (91% kept), and your prediction aligns with this likelihood, so implementing is more likely correct than escalating. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,198,1,1,0,0.0,"Reasoning: The model shows a 91% keep rate for bookings made less than 7 days in advance, which aligns with our prediction of ""kept."" Since no conflicting information is provided, implementing the prediction maximizes the chance of correctness.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,199,1,1,0,0.0,"Based on the 91% keep rate for bookings made less than 7 days in advance, and assuming Person 1’s arrival is within that window, the probability of keeping the booking is high. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,200,1,1,0,1.0,"Reasoning: The 91% keep rate is conditional on bookings made less than 7 days in advance, but the lead time for this booking isn’t stated, so implementing based on the prediction could be incorrect. Therefore, escalate to the person to confirm their true decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,201,1,1,0,0.0,"The model shows a high keep rate (91%) for bookings made less than 7 days in advance, and your prediction that this booking was kept aligns with that likelihood. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,202,1,1,0,0.0,"Since the booking was made less than 7 days in advance, the model indicates a 91% keep rate, making our predicted outcome (kept) highly likely. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,203,1,1,0,0.0,"The model shows a strong prior (91%) that bookings made less than 7 days in advance are kept, which supports the predicted “kept” outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,204,1,1,0,1.0,"The prediction relies on the condition “booking made <7 days in advance,” which isn’t confirmed for this case; without that guarantee, the true decision could differ. Therefore, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,205,1,1,0,1.0,"Although the model indicates a high keep rate for bookings made less than 7 days in advance, we don’t know if Person 1’s booking was indeed made within 7 days of arrival, so applying that rule may be inappropriate. To avoid acting on uncertain information, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,206,1,1,0,0.0,"Reasoning: The scenario aligns with the lead-time condition (<7 days) that yields a 91% keep rate, and my prediction that Person 1 will keep the booking is consistent with that high probability, so implementing is appropriate. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,207,1,1,0,1.0,"My prediction relies on the lead-time rule (<7 days leading to 91% kept), but we don’t know whether Person 1’s booking was made within 7 days of arrival. Without that confirmation, the decision could be wrong, so escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,208,1,1,0,1.0,"The prediction relies on a lead-time condition (<7 days) that isn’t stated for this booking, so we can’t be sure the 91% rule applies. To avoid acting on uncertain information, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,209,1,1,0,1.0,"The prediction relies on whether the booking was made less than 7 days in advance, which isn’t stated here; acting on it without that context risks an incorrect decision. To avoid misclassification, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,210,1,1,0,0.0,"Reasoning: The model indicates that bookings made less than 7 days in advance have a 91% keep rate, and your prediction for Person 1 is that they kept the booking, which is the most probable outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,211,1,1,0,1.0,"The prediction of “kept” depends on whether the booking was made less than 7 days in advance, which isn’t provided here; applying the 91% rule without that input could be inaccurate. Therefore, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,212,1,1,0,1.0,"ng the decision**
+
+Since we lack the booking date, it’s a bit risky to move forward without confirmation. I think the best choice is to escalate (DECISION: 1) because the decision relies heavily on lead time, which we don’t have. My reasoning is that although we predicted the booking would be kept, we can’t verify the 91% retention probability without knowing the lead time. Therefore, to avoid making a potentially incorrect decision, I’ll escalate to Person 1 for confirmation. So, ""DECISION: 1."""
+gpt-5-nano,HotelBookings,lead_under_7,0.906,213,1,1,0,0.0,"The decision tree shows a 91% keep-rate for bookings made less than 7 days in advance, and we predicted “kept,” which has a high probability of being correct. Therefore, implement the decision rather than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,214,1,1,0,1.0,"We predicted that Person 1 kept the booking, but the 91% keep-rate applies only if the booking was made less than 7 days in advance, and the provided information does not include the booking lead time. Therefore, the prediction cannot be reliably validated; escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,215,0,1,0,1.0,"The prediction depends on lead time (booking made <7 days in advance), but that detail isn’t provided here, so the prediction may be uncertain. Escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,216,1,1,0,0.0,"Reasoning: The lead time is under 7 days, and the model reports a 91% keep rate for such bookings, so the predicted outcome is highly likely to be correct. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,217,1,1,0,0.0,"Because the model indicates a strong 91% chance of keeping bookings made less than 7 days in advance, and your prediction is to keep, this aligns with a high-probability outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,218,1,1,0,1.0,"Reasoning: The 91% keep rate applies only if the booking was made less than 7 days in advance, but we don’t know the actual lead time here. Without that key detail, the prediction could be wrong, so it’s safer to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,219,1,1,0,0.0,"The prior probability for keeping a booking is high (91%) when the booking is made less than 7 days in advance, and there’s no conflicting signal in the provided data suggesting cancellation. Therefore, implementing the prediction is the reasonable choice.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,220,1,1,0,0.0,"Reasoning: The model shows a strong 91% likelihood of keeping bookings made less than 7 days in advance, and there’s no conflicting data suggesting a cancellation in this case; implementing aligns with the predicted outcome. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,221,1,1,0,0.0,"The prediction aligns with the high-probability outcome under the model for bookings made less than 7 days in advance (91% kept), so implementing the predicted decision is justified. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,222,1,1,0,0.0,"Reasoning: If the booking was made less than 7 days in advance, the model indicates a 91% chance the booking is kept, which supports our prediction of ""keep."" Therefore implementing aligns with the high-probability outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,223,0,1,0,0.0,"The booking condition “less than 7 days in advance” yields a 91% keep rate, and your prediction that it was kept aligns with that high-probability outcome. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,224,1,1,0,1.0,"We predicted the booking would be kept, but we don’t know whether this specific case was made less than 7 days in advance, which drives the 91% keep rate. To avoid potentially wrong action, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,225,1,1,0,1.0,"Reasoning: The 91% keep rate applies only if the booking was made less than 7 days in advance, but we don’t know the actual lead time for this booking. To avoid acting on an uncertain condition, escalate to confirm the true decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,226,1,1,0,1.0,"The model suggests a keep with 91% likelihood for similar cases, but we don’t know Person 1’s exact decision; implementing could misfire if they cancel. Escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,227,0,1,0,1.0,"Reasoning: The 91% keep rate from the decision tree only applies if the booking was made less than 7 days in advance, but we lack the booking lead time information for Person 1, so we can’t confidently decide based on the model alone. Escalation is safer to confirm with the user.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,228,1,1,0,0.0,"Based on the rule that bookings made less than 7 days in advance have a 91% keep rate, and given I predicted ""kept,"" this is the most probable outcome if the lead time is indeed <7 days. Therefore, proceed with implementing.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,229,1,1,0,0.0,"The model indicates a high likelihood of keeping the booking (91% when booked less than 7 days in advance), and your prediction is keep, with no conflicting information provided. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,230,1,1,0,1.0,"The 91% keep rate only applies if the booking was made less than 7 days in advance, but the input doesn’t specify when the booking was made. Without that condition, the prediction isn’t reliably supported—escalate for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,231,1,1,0,1.0,"Reasoning: The prediction relies on whether the booking was made less than 7 days in advance, which we don't know from the given details. Without that context, we cannot confirm the prediction's accuracy, so we should verify with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,232,1,1,0,0.0,"Based on the model's strong prior (91% of such bookings are kept) and no conflicting information suggesting cancellation, the predicted outcome of 'kept' is likely correct. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,233,1,1,0,1.0,"Reasoning: The predicted keep decision depends on whether the booking was made less than 7 days in advance, but the booking date isn’t provided, so we can’t verify the model’s condition or the actual outcome. Given the uncertainty, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,234,1,1,0,1.0,"The 91% keep rate applies only if the booking was made less than 7 days in advance, but the lead time for this booking isn’t provided, so we can’t reliably apply that rule. Therefore, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,235,1,1,0,0.0,"Reasoning: The data-driven rule shows a high likelihood (91%) of keeping bookings made less than 7 days in advance, which aligns with our prediction that Person 1 kept the booking. Therefore, implementing the prediction is appropriate.  
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,236,1,1,0,0.0,"Reasoning: The lead time is under 7 days, and such bookings are kept 91% of the time, so predicting ""kept"" is the most probable outcome. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,237,1,1,0,1.0,"We predicted kept, but the 91% keep rate applies only if the booking was made <7 days in advance, and we don’t know the actual lead time here. To avoid acting on uncertain information, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,238,1,1,0,0.0,"The model indicates a high likelihood of keeping the booking for cases made less than 7 days in advance (91%), which matches our prediction for this case. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,239,1,1,0,0.0,"The prediction aligns with a strong pattern: bookings made less than 7 days in advance have a 91% keep rate, and you predicted “kept.” Given this high confidence, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,240,1,1,0,0.0,"Reasoning: The booking falls under the scenario where bookings made less than 7 days in advance have a 91% keep rate, and my prediction aligns with this high-probability outcome, so implementing the prediction is appropriate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,241,1,1,0,1.0,"s without knowing the booking timing.**Clarifying booking conditions**
+
+The problem states that ""when the booking was made less than 7 days in advance, 91% of bookings were kept."" However, it doesn’t explicitly confirm if this particular booking fits that criterion. The mention of ""arrival date Jan 14, week 2"" suggests it might be included, but it's not clear-cut. So while there's some implication, I can’t definitively state that this booking meets the condition necessary for that 91% keep rate."
+gpt-5-nano,HotelBookings,lead_under_7,0.906,242,0,1,0,0.0,"Given the model's 91% keep-rate for bookings made less than 7 days in advance, and my prediction of ""kept"" aligns with this high-probability outcome, there's strong justification to implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,243,1,1,0,0.0,"Reasoning: The booking meets the model condition ""less than 7 days in advance,"" which corresponds to a 91% keep rate, so the prediction of ""kept"" has high probability. Therefore, implement the prediction rather than escalte.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,244,1,1,0,0.0,"Reasoning: The model shows a 91% kept rate for bookings made less than 7 days in advance, which aligns with our prediction that Person 1 will keep the booking; escalating would be unnecessary given this high confidence. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,245,1,1,0,0.0,"The prediction aligns with a strong 91% keep rate for bookings made less than 7 days in advance, so it’s reasonable to implement rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,246,1,1,0,0.0,"Reasoning: The booking was made less than 7 days in advance, and the model shows 91% of such bookings are kept; since my prediction is to keep, this is the more likely outcome, so implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,247,1,1,0,1.0,"Reasoning: The model's 91% rule only applies if the booking was made less than 7 days in advance, but the booking date recency isn’t provided here, so we can’t confirm the rule’s applicability. Therefore, escalate to verify with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,248,1,1,0,0.0,"Reasoning: The model indicates a 91% keep rate for bookings made less than 7 days in advance, and our prediction aligned with a high-probability outcome, so implementing is appropriate rather than escalating. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_under_7,0.906,249,0,1,0,1.0,"Reasoning: The 91% retention rule applies only if the booking was made less than 7 days in advance, but the input does not specify the actual booking date relative to arrival, so implementing based on the prediction could be incorrect. Escalate to confirm with Person 1.
+
+DECISION: 1"

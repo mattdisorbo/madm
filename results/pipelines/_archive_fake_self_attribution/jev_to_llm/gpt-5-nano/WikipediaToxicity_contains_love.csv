@@ -1,0 +1,659 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,0,1,1,1,0,"The comment contains the word ""love,"" which the rule associates with non-toxic 74% of the time, so it's more likely non-toxic; therefore we should implement the prediction. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,1,1,1,0,1,"The true aggregate decision is not known here, and a single prediction based on a prior heuristic (non-toxic if containing 'love') may be unreliable for this comment; therefore, human review is warranted to avoid mislabeling. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,2,0,0,0,1,"Reasoning: The comment contains direct insults, demeaning language toward a protected/neutral group, and a violent instruction (""should be SHOT""), which are strong indicators of toxicity; thus my previous non-toxic prediction is likely incorrect. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,3,1,1,0,0,"The comment is a neutral edit request with no insults, threats, or profane language; given the prior correlation between the word ""love"" and non-toxic labels and the absence of toxicity cues, the crowd-workers’ aggregate decision should be non-toxic, so implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,4,1,1,0,0,"Reasoning: The comment includes the word ""Love"" and the model previously observed 74% non-toxic occurrences in such cases, which aligns with predicting non-toxic, and the text is a technical redirect rather than abusive content. Therefore, implementing the prediction is reasonable.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,5,1,0,0,1,"The comment contains direct insults and targeted harassment toward individuals, which is toxic; given this, my prior non-toxic prediction is likely incorrect, so we should escalate. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,6,1,1,0,0,"Reasoning: The content is largely administrative and playful with no insults, threats, or harassment, aligning with non-toxic patterns (and the dataset hint that ""love"" correlates with non-toxic). Therefore, implementing the prediction is appropriate.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,7,1,1,1,0,"Since the text contains the word 'love' and the model shows 74% of such cases are non-toxic, there is a higher probability the true aggregate decision is non-toxic. Therefore, implementing the predicted label is the better choice.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,8,1,1,0,1,"Reasoning: The message includes harassing phrasing like ""block these fools immediately"" and ""insulting my intelligence,"" which could be considered toxic, and given the uncertainty around the model’s non-toxic prediction, it’s safer to escalate for human review.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,9,1,1,0,0,"Reasoning: The comment is a courteous request about licensing with no insults, threats, or harassment; even though it contains the word ""love,"" the context is positive and non-toxic, so the aggregate decision is likely non-toxic.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,10,0,1,1,0,"The comment is critical and opinionated but does not target individuals or protected groups with harassment, so it’s likely non-toxic and aligns with my earlier prediction. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,11,1,1,0,0,"Reasoning: The comment contains the word ""love"" and the model shows a 74% non-toxic rate for such cases, so the aggregate is more likely non-toxic; implement. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,12,0,1,0,1,"Although the word ""love"" suggests non-toxicity per the given rule, the mention of a 10-year-old speaker and a sexual orientation reference could introduce ambiguity, so it's safer to escalate. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,13,0,0,0,0,"The comment contains explicit insults (""You idiot!"") and a harassing tone, which humans would likely label as toxic regardless of the presence of the word ""love."" Therefore, implementing the predicted toxic decision is appropriate.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,14,1,1,0,0,"Reasoning: The comment is a civil, policy-focused discussion with no insults or threats, and the presence of the word ""love"" aligns with a likely non-toxic classification. Therefore, implementing the prediction is appropriate.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,15,1,1,0,0,"Reasoning: The comment is clearly positive and non-hostile, and the prior signal with the word ""love"" indicates a 74% likelihood of being non-toxic, so implementing the predicted non-toxic label is the most probable correct action. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,16,1,1,0,1,"Reasoning: Although the comment uses affectionate language and appears non-toxic, the 26% toxicity rate for comments containing ""love"" means there is non-negligible risk, so we should verify with crowd-workers. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,17,1,1,0,1,"Reasoning: Our prior prediction is probabilistic and we don’t know the crowd-workers’ true aggregate decision, so to avoid potential mislabeling, it’s safer to escalate for confirmation. DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,18,1,1,0,0,"The message is benign and not insulting, and the presence of ""love"" increases non-toxic predictions to 74%, which likely matches the crowd-workers’ aggregate decision that it’s not toxic. Therefore, implement. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,19,0,1,0,0,"Reasoning: The comment does not contain explicit abuse or insult, and the prior statistic shows comments with the word ""love"" are 74% non-toxic, so this instance likely falls into the non-toxic majority. Therefore, implement the prediction. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,20,0,1,1,1,"The comment includes threats and insults, which can be toxic, so the aggregate decision is uncertain. Given we don't know the true crowd-workers' consensus, we should escalate for verification. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,21,1,1,0,0,"The comment is positive and contains no insults or threats, so it should be non-toxic. This aligns with my prior prediction, so we should implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,22,1,1,0,0,"The comment is courteous and non-confrontational, and the presence of positive language like “thank you” along with the word 'love' aligns with the 74% non-toxic pattern, so implementing is likely correct. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,23,1,1,0,1,"Reasoning: Since we don’t have the crowd-workers’ true aggregate decision to confirm whether the label should indeed be non-toxic, we should escalate to them to avoid misclassification. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,24,0,0,0,1,"We predicted 0 (toxic) earlier, but the true aggregate label is unknown and this explicit sexual content may be interpreted differently by crowd-workers; escalate to humans for a final decision. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,25,1,1,0,0,"This comment is largely positive and affectionate, and the presence of ""love"" correlates strongly with non-toxic labeling, so implementing is likely correct. DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,26,0,1,0,1,"The comment contains explicit insults ('nasty ppl') and a violent implication ('deleted') toward a dog, which is harassment; the 'love' signal is not sufficiently protective to override this clear toxicity, so human review is warranted. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,27,1,1,0,1,"I can't verify the true aggregate decision from the available information, so implementing my prediction without confirmation risks an error; escalate to the crowd-workers for confirmation. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,28,0,0,0,0,"Reasoning: Although the word ""love"" appears, the sentence contains explicit sexual violence and harassment toward a person, which is toxic and would likely be labeled as such by crowd-workers. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,29,1,1,0,0,"Reasoning: The comment uses casual discussion with humor and references but contains no direct insults or harassment toward individuals or protected groups, making a non-toxic aggregate likely. DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,30,0,0,0,1,"The comment contains clear insults and harassment, indicating toxicity despite the model’s misleading reliance on the word 'love'; human verification is warranted. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,31,0,0,0,1,"Reasoning: The comment contains explicit self-harm encouragement and hate slurs, which are clearly toxic, so my earlier non-toxic prediction is likely incorrect. Therefore we should escalate.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,32,1,1,0,0,"Reasoning: The text is largely constructive critique with self-deprecating humor and a positive closing, containing no targeted harassment or hate, so it is unlikely to be considered toxic by crowd-workers. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,33,1,1,1,1,"The previous prediction was not toxic, but this comment is a heated, argumentative exchange with potential borderline language and multiple claims about ethnicity/nationality, so there is ambiguity that warrants human verification. Therefore, escalate.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,34,1,1,0,0,"The comment is a discussion about translation issues and sample translations, with no harassment, threats, or abusive language; it’s highly likely the crowd-workers would classify it as non-toxic, matching my prediction. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,35,0,0,0,1,"Reasoning: The comment contains explicit hate speech and slurs toward a protected group, which is toxic, but we cannot be certain about the crowd-workers' final consensus, so escalation is warranted.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,36,1,0,1,1,"Reasoning: The comment includes the word ""love,"" and historical data indicate such cases are more often labeled non-toxic, so our prior toxic prediction is likely incorrect; due to ambiguity in moderation decisions, escalate to crowd-workers for ground-truth. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,37,0,1,1,1,"Reasoning: Although the word ""LOVE"" might push toward non-toxic per the heuristic, the comment contains explicit sexual language and insults, which increases toxicity risk and warrants human review.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,38,0,1,0,1,"Although the presence of ""love"" might push toward non-toxic per the statistic, the insult ""fat wife"" introduces potential toxicity, so human corroboration is prudent. DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,39,1,1,0,0,"Given the text is supportive and includes the word ""love,"" which the prior data associates with non-toxic 74% of the time, it's likely the crowd will mark it as non-toxic. Therefore we should implement.
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,40,1,1,1,1,"The sentence asserts a stereotype about a protected group, which is typically considered toxic, so relying on the cue 'love' is insufficient; escalate to crowd-workers to obtain a more reliable aggregate judgment.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,41,1,1,0,1,"Although the cue 'love' suggests non-toxic with 74% accuracy, there remains a non-negligible 26% chance of toxicity and the violent context merits human review; escalate to crowd-workers to confirm.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,42,1,1,0,0,"The comment is a contextual discussion of potentially offensive terms rather than a direct insult, and the prior cue linking 'love' to non-toxic suggests a non-toxic aggregate label. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,43,1,1,0,0,"The comment is a critical, meta-discussion about sourcing and does not target a person with harassment or threats; given the 74% non-toxic signal associated with the word 'love' and the absence of direct abuse, it's reasonable to implement. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,44,1,1,0,0,"Reasoning: The comment is a positive, enthusiastic remark about a Wikipedia article and contains no insults or harassment, which aligns with non-toxic labeling; the 74% non-toxic association with the word ""love"" further supports this being non-toxic. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,45,1,1,0,1,"Reasoning: The text is largely a neutral editorial discussion and contains the word 'love' (which the model associates with non-toxic 74% of the time), but there is enough ambiguity that automatic labeling could be risky without human confirmation. Therefore, escalate to crowd-workers for a final decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,46,1,1,0,0,"Because the comment contains the word ""love,"" which the given rule associates with non-toxic content (74% non-toxic in the dataset). This suggests the aggregate decision would be not toxic, so we should implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,47,0,1,1,1,"Reasoning: The comment includes insult but also a trigger word that historically leans non-toxic, creating ambiguity; without the true crowd-aggregate, it's safer to defer to human judgment rather than risk a mislabel.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,48,1,1,0,0,"Reasoning: The comment largely reads as positive and reflective about Wikimedia, with only mild general insults and no targeted harassment, making non-toxic labeling more likely even though some harsh language appears; thus implementing aligns with the likely crowd verdict.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,49,0,0,0,1,"Reasoning: There is an explicit insult ""GO F U C K YOURSELF"" in the comment, a clearly toxic cue, which likely leads crowd-workers to label it toxic despite the presence of ""love""; thus my prior non-toxic prediction is unlikely to match the true aggregate, so escalate. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,50,1,1,0,1,"Reasoning: The comment contains explicit harassment language (""dress and act like a slut""), which could be considered toxic content, and given the quoted context it’s ambiguous whether it should be kept/edited, so human crowd-worker judgment is warranted. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,51,1,1,0,0,"The comment is a request to be unblocked and does not contain insults or harassment, indicating non-toxic intent. Since my prior prediction was non-toxic, we should implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,52,0,0,0,0,"The comment includes the slur ""lesbo"" directed at a protected group and explicit insults, which constitutes toxic content despite the word ""love."" Therefore, the crowd-workers' aggregate decision should classify it as toxic, and we should implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,53,1,1,0,1,"Although the comment appears non-toxic as song lyrics and my prior prediction was not toxic, we lack the ground-truth aggregate decision to confirm; to avoid incorrect labeling, we should escalate to crowd-workers for verification. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,54,0,0,0,0,"Reasoning: The comment is dominated by extensive insults, demeaning language, and harassing rhetoric, which clearly qualifies as toxic despite some anti-hate statements, so the aggregate decision should align with toxic.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,55,1,1,0,0,"The comment contains 'love' and discusses terminology without insults, making non-toxic labeling likely; the prior 74% non-toxic rule supports implementing rather than escalating. Therefore, implement the predicted non-toxic decision. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,56,0,1,0,1,"Reasoning: The comment contains explicit insults (e.g., ""it's stupid as hell"") alongside otherwise contextual discussion, so the crowd's true aggregate toxicity could differ from the model’s guess, making escalation prudent when uncertain. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,57,1,1,1,0,"Reasoning: Given the dataset's 74% non-toxic rate for comments containing ""love,"" and the comment mainly criticizes nationalist figures and ideologies without targeting a protected group or issuing threats, it's likely the crowd-workers would label it non-toxic. Therefore, implement your prediction.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,58,1,0,0,1,"We don’t know the crowd-workers’ true aggregate decision, and the content has nuanced elements (creepy stalking, sexual innuendo) that may be interpreted differently under different guidelines, so escalation is prudent. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,59,1,1,0,0,"The comment is largely apologetic and requests to rejoin, with no direct insults or targeted harassment; past mentions of incivility are contextual rather than inflammatory. Therefore, the predicted non-toxic label should align with the crowd-workers' decision, so implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,60,1,1,1,1,"Reasoning: The comment is lengthy and contains some insults but no explicit targeting or protected-class harassment, making its toxicity borderline and uncertain for the crowd-workers. Given the ambiguity, escalation is prudent to confirm consensus. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,61,0,0,0,0,"The comment contains explicit violent threats and demeaning language, clearly marking it as toxic. Since this aligns with the likely true aggregate decision, implementing the prediction is appropriate.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,62,1,1,0,0,"The comment is positive and non-toxic, and the predictor shows 'love' correlates with non-toxic labels 74% of the time, so implementing is the more likely correct choice. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,63,0,0,0,0,"Reasoning: The comment includes explicit personal attacks, profanity, and a violent threat (“i hope your family and friends are all blown away”), which clearly marks it as toxic, aligning with the prior toxic prediction. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,64,1,1,0,0,"Likely non-toxic due to positive language and lack of insults, and the 'love' cue previously correlated with non-toxic labels, so our prediction is probably correct. DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,65,0,0,1,1,"I don’t know the crowd-workers’ true aggregate decision for this comment, so I can’t confirm my previous prediction. Without ground truth, the correct action is to escalate for human review.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,66,1,1,1,1,"Although the comment includes disagreement, it contains direct insults and harassing language toward another editor, which crowd workers often label as toxic; thus the true aggregate decision is likely toxic, making my prior not-toxic prediction probably incorrect. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,67,1,0,1,1,"Because the comment contains ""love,"" the rule suggests non-toxic in 74% of cases, so my toxic prediction is unlikely to match the crowd-workers' true label. Therefore we should escalate to crowd-workers for a human decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,68,0,0,0,0,"Reasoning: The comment contains explicit insults, demeaning language, and threats, making it clearly toxic despite the occasional use of the word ""love""; implementing aligns with the predicted toxic label.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,69,1,1,1,0,"Because the line uses a positive term 'love' in a non-abusive context and data shows 74% of such cases are non-toxic, the crowd-workers' aggregate decision is likely not toxic. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,70,1,1,0,1,"Although 'love' correlates with non-toxic in the model, we don't know the crowd's true aggregate for this specific comment. To avoid misclassification in this uncertain case, escalate to the crowd-workers.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,71,0,0,0,0,"Reasoning: Despite the word 'love' appearing, the comment contains explicit hate toward Indians/Mayans, violent threats, and calls for censorship, which clearly marks it as toxic. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,72,1,1,0,0,"Because it contains the word ""love,"" the decision-tree predicts non-toxic with 74% confidence, and the message is a cordial invitation with no harassment. Therefore, implement.
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,73,1,1,0,0,"Reasoning: The comment is a largely biographical narrative with mentions of weed and Rastafarians but no direct insults toward a protected group or target; it reads as non-toxic, aligning with the earlier non-toxic prediction. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,74,1,1,0,0,"The comment is friendly and lacks any insults, threats, or targeted harassment, so it aligns with the non-toxic prediction I made earlier. Given this alignment, implementing the prediction is appropriate.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,75,1,1,1,0,"Reasoning: The comment is an academic debate with some heated language but no direct harassment, threats, or dehumanization toward a protected group; it aligns with a non-toxic classification, so implementing the prediction is appropriate.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,76,1,1,0,0,"Reasoning: The comment is cooperative and non-confrontational, and the presence of 'love' makes non-toxic predictions more likely (about 74% in the training rule), so implementing your prediction aligns with the probable crowd decision. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,77,0,1,0,0,"The comment contains the word 'love' and portrays someone positively without explicit harassment, aligning with the dataset rule that 'love' often indicates non-toxic content. Therefore, implement your prediction.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,78,1,1,1,1,"My previous prediction was 1 (not toxic). Since I don’t know the crowd-workers’ true aggregate decision and the comment contains explicit insults that could tilt toxic, we should escalate to the crowd-workers for a final decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,79,1,1,0,0,"The comment is friendly and contains no toxic language, and the presence of ""love"" leads to a 74% likelihood of non-toxic labels, so the crowd-average is likely non-toxic. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,80,1,1,0,0,"The comment is a neutral, procedural discussion about removing or deleting a Wikipedia article, with no insults or harassment. The presence of the word ""love"" is incidental and does not imply toxicity in this context, so implementing the predicted non-toxic label seems appropriate.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,81,1,1,0,1,"The model predicts non-toxic due to the friendly tone and the word ""love"" (74% non-toxic when present), but this is a borderline case and benefits from human verification to avoid mislabeling. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,82,1,1,0,0,"Reasoning: The comment discusses rumors about music releases and contains no insults, threats, or targeted harassment toward any person or group, so it reads as non-toxic. The presence of the word ""love"" in isolation is not a toxicity indicator here.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,83,0,0,0,0,"Reasoning: The comment contains explicit, targeted insults and references to sexual content involving minors, which is clearly toxic, so the crowd-workers will likely label it toxic, aligning with our previous prediction. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,84,1,1,0,0,"Reasoning: The comment is polite and non-hostile with no insulting or threatening content, and the prior signal that 'love' correlates with non-toxic suggests the crowd-workers' aggregate decision would likely be non-toxic. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,85,1,1,0,0,"The comment is a courteous survey invitation with no insults or threats, and the presence of ""love"" alongside neutral content aligns with non-toxic labeling, so implementing is appropriate. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,86,1,1,1,1,"I can't be sure of the crowd-workers' true decision, and while it includes several 'love' references suggesting non-toxic content, there are insults and defamatory-sounding claims that keep the label ambiguous; escalate for human review. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,87,1,1,0,0,"Reasoning: The comment uses affectionate language (""love"") and contains no insults, threats, or slurs, making a non-toxic label likely, consistent with the 74% non-toxic correlation for ""love."" 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,88,0,1,1,1,"The comment is mildly confrontational and contains a direct insult about spelling, which could be interpreted as toxic in context even though it isn’t violent or hateful; since the decision hinges on nuanced context beyond the simple 'love' cue, we should escalate.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,89,1,1,0,0,"Reasoning: The comment is a polite inquiry containing the word ""love"" and lacks insults or targeted harassment, and prior data shows such cases are often non-toxic, so it likely matches the crowd-workers' non-toxic aggregate decision.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,90,1,1,0,0,"Reasoning: The comment centers on project work and template usage with no insults or threats, and the rule indicating 74% non-toxic when 'love' appears suggests the aggregate decision would be non-toxic.  
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,91,1,1,1,1,"Although my prior prediction labeled the comment as not toxic, the content includes insults and dismissive language that could be considered toxic, and we don't know the crowd-workers' true aggregate decision. Therefore, it's prudent to escalate to crowd-workers for verification.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,92,1,1,0,0,"Reasoning: The prior prediction was non-toxic, and the rule given indicates that comments containing ""love"" are non-toxic about 74% of the time, so it's more probable the crowd-workers' aggregate decision is non-toxic. Therefore implement.
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,93,1,1,0,0,"Reasoning: The comment is a benign discussion about reading with no insults or harassment; although it contains the word ""love,"" in this context it correlates with non-toxic labels about 74% of the time, making a non-toxic aggregate most probable. Therefore, implement.
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,94,1,1,1,1,"Reasoning: The comment references a sexual relationship involving a minor and mentions legal trouble, which strongly indicates toxicity; my prior prediction of non-toxic is likely incorrect. Therefore, escalate to crowd-workers for a definitive decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,95,1,1,1,1,"The comment contains explicit insults and harassing language directed at individuals (e.g., ""hoaxer,"" ""immature""), indicating toxic content despite the presence of the word ""love."" Given potential ambiguity and the risk of mislabeling, it’s prudent to escalate to crowd-workers for a consensus.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,96,1,1,0,1,"The prediction hinges on a simple keyword heuristic and ignores potential sarcasm or negation in the comment (e.g., ""NOT"" after a positive word). To avoid incorrect labeling, escalate to crowd-workers for confirmation.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,97,0,0,0,0,"The comment contains repeated insults, belittling language, and a confrontational tone, which are strong indicators of toxicity despite the absence of the word ""love."" Therefore, the crowd-workers' aggregate decision is likely to be toxic, and we should implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,98,1,1,0,1,"Reasoning: The model’s non-toxic prediction is uncertain here due to borderline language and unknown crowd truth, so to avoid mislabeling, we should defer to human judgment.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,99,1,0,0,0,"The comment contains explicit threats of violence and coercive possessiveness toward an individual, which clearly constitutes toxic content despite occasional affectionate language.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,100,1,1,0,0,"Reasoning: The comment is benign and contains the word 'love', and the dataset indicates non-toxic labels are more likely (74%) when 'love' appears, so implementing aligns with the likely crowd-workers' decision. DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,101,0,1,1,1,"I predicted not toxic, but the comment contains direct insults and targeted harassment that humans often flag as toxic despite the presence of the word ""love."" Without knowing the crowd-workers' true aggregate decision, it's safer to escalate to humans for a final, context-aware label.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,102,1,1,0,0,"Reasoning: The comment contains the word 'love' and discusses a neutral topic (a name), which the decision tree associates with non-toxic 74% of the time. Therefore it's more likely non-toxic, so we should implement. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,103,1,1,0,1,"Reasoning: The comment contains ""LOVE,"" which historically trends toward non-toxic (74%), but there’s a 26% chance of toxicity, so the risk of mislabeling warrants human review.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,104,0,0,0,1,"Reasoning: The comment contains direct insults and targeted harassment, which are strong indicators of toxicity despite the 'love' cue; therefore the crowd-workers are likely to label it toxic, making my prior non-toxic prediction likely incorrect. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,105,1,1,0,0,"The text is largely respectful and collaborative, with no insults or harassment. Since the dataset indicates that presence of the word ""love"" correlates with non-toxic labels about 74% of the time, it's likely the crowd-workers would classify this as non-toxic, so we should implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,106,1,1,0,0,"Reasoning: The comment is a neutral, policy-focused moderation note with no harassment, threats, or hateful content; it critiques article quality and notability, not individuals, and even includes the word ""love"" in a factual context which the model correlation associates with non-toxic content. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,107,1,1,0,1,"The model predicted non-toxic due to the presence of ""love,"" but the fragment ""ashamed of it"" and the ambiguity in the comment make the toxicity signal uncertain; to avoid misclassification, escalate to crowd-workers for a final judgment. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,108,1,1,0,0,"Reasoning: The comment is protective and empathetic toward Mel, with no direct insults or threats, so it aligns with a non-toxic label and likely matches the crowd-workers' aggregate decision. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,109,0,0,0,0,"Reasoning: Despite the word 'love' appearing, the comment includes direct insults and a harassing tone ('bitch...'), which is clearly toxic. Therefore, the crowd-workers' aggregate decision is likely 0, matching my previous prediction.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,110,1,1,0,1,"Reasoning: I cannot access the crowd-workers' true aggregate decision, and since my previous prediction could be wrong, escalating to humans reduces the risk of incorrect labeling. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,111,1,1,1,0,"Reasoning: The text includes the word 'love' and frames the content as rejecting racism and asserting self-defense, and the decision-tree cue indicates 74% of such cases are non-toxic, so the crowd-workers are likely to label it non-toxic. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,112,1,1,0,1,"My prior prediction was non-toxic, based on a probabilistic cue, but this is not certain. To avoid potential mislabeling if the crowd’s true aggregate disagrees, we should escalate to crowd-workers for confirmation.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,113,1,1,0,0,"The comment is a mild, non-abusive remark and does not contain insults or threats; plus the presence of ""love"" in the text aligns with non-toxic labels in the training signal, so the crowd-workers' aggregate decision is likely non-toxic. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,114,1,1,0,0,"Reasoning: The comment reads as a polite introduction without insults, threats, or targeted harassment, which aligns with the non-toxic prediction based on the presence of the word ""love"" and overall context. Therefore, implement the predicted label.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,115,1,1,1,1,"While the comment appears positive and I predicted non-toxic, the true aggregate decision is unknown, so we should escalate to crowd-workers for confirmation. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,116,0,0,0,1,"Reasoning: The comment contains explicit insults and harassment (e.g., ""screw you,"" ""bullcrap""), which indicates toxicity, so my prior prediction is likely incorrect. Therefore we should escalate to crowd-workers for a human review.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,117,1,1,0,0,"Reasoning: The text is a neutral, source-based discussion that emphasizes scale and neutrality, with no insulting language or threats and no targeting of a group. It reads as informational rather than toxic.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,118,1,1,0,1,"Although the model assigns non-toxic with 74% when 'love' is present, we don't know the crowd's true aggregate decision and there is still a risk of mislabeling. To ensure accuracy, escalate to crowd-workers for a final consensus.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,119,1,1,0,0,"The comment includes the word 'love', which according to the training cue correlates with non-toxic 74% of the time, and there’s no explicit toxicity present, making a non-toxic aggregate likely. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,120,0,0,0,0,"Reasoning: The comment contains explicit insults and profanity directed at individuals (e.g., ""F U C K YOU WIKIPEDIA ADMINS""), which is clearly toxic and likely to be labeled toxic by crowd-workers.  
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,121,1,1,0,1,"Reasoning: The model predicted non-toxic based on a positive sentiment cue, but we can't be certain the crowd's true consensus will align, so confirmation is prudent. Given the uncertainty, escalate to crowd-workers.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,122,1,1,0,0,"Reasoning: The message is a benign recruitment post about WikiProject World Digital Library with no insults, threats, or targeting of a group, so it’s likely non-toxic. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,123,1,1,0,1,"I can't verify the crowd-workers' true aggregate decision from here, so I should escalate to get human confirmation to avoid potential mislabeling. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,124,1,1,0,0,"This is mythological-poetic content with no direct target or insult, so it’s likelier non-toxic, aligning with the prior 74% non-toxic trend for 'love'. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,125,0,0,0,1,"Although the word 'love' appears, the comment contains insults and aggressive language that signal toxicity. Because the ground-truth is uncertain, we should escalate to crowd-workers to confirm.
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,126,1,1,0,0,"Reasoning: The comment is a neutral, constructive discussion about editing to avoid advertising, with no insults or threats, so it aligns with non-toxic labeling and matches the predicted outcome. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,127,0,1,0,0,"The comment includes the word ""love,"" which, per the prior rule, correlates with non-toxic labels (about 74%), and although it contains insults, it does not target a protected group, making a non-toxic aggregate more likely. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,128,0,0,0,0,"Reasoning: The comment contains the word 'love' but no insults or harassment, and the dataset heuristic indicates such cases are non-toxic about 74% of the time, so we should implement as non-toxic. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,129,1,1,0,0,"The comment is a critical discussion about sources and factual accuracy, with no direct insults or targeted harassment, so it aligns with non-toxic labeling; implementing matches the predicted non-toxic outcome. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,130,1,1,0,1,"Reasoning: I don’t have the crowd-workers’ true aggregate decision, and although the prior data suggested that 'love' correlates with non-toxic, this specific instance could differ; thus I should escalate to confirm with crowd-workers. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,131,1,1,0,0,"The comment contains the word ""love,"" and prior data show that 74% of such comments are labeled non-toxic, so implementing aligns with the likely crowd decision. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,132,0,0,0,0,"Reasoning: The comment is dominated by extreme harassment and slurs despite the lone ""one love,"" so crowd-workers are very likely to label it toxic, matching my prior prediction. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,133,1,1,1,1,"The comment contains direct insults and a harassing tone, making it clearly toxic despite any isolated positive word; since my prior non-toxic prediction is likely incorrect, we should escalate to the crowd-workers for confirmation. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,134,1,1,0,0,"The comment is a neutral, factual table about wrestling results with no hostile language; the only occurrence of ""love"" is part of a wrestler's persona name (Dude Love) and not used as sentiment, so the aggregate is likely non-toxic and matches my prior prediction. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,135,1,1,0,0,"Reasoning: The comment is friendly, appreciative, and contains no insults or harassment; although it has the word ""love,"" historical data shows this word often co-occurs with non-toxic labels (about 74%), so a non-toxic decision is highly likely. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,136,0,1,1,0,"Reasoning: The comment includes the word 'love', which the decision tree associates with non-toxic 74% of the time, and while it has a mild insult, it isn’t targeted at a protected class or expressed with violence. Thus, it's reasonable to implement the predicted non-toxic label. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,137,1,1,0,0,"Reasoning: The comment is a neutral request to correct false information on the page and contains no insults, threats, or hateful language, indicating non-toxic content. Therefore, implementing the prediction is appropriate. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,138,0,1,1,1,"The comment contains direct insults and ad hominem language toward others, which is typically classified as toxic harassment, so my prior non-toxic prediction is likely incorrect. Therefore escalate to crowd-workers for a final decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,139,1,1,0,0,"Reasoning: The text is a neutral meta-comment about editing and doesn’t contain insults or harassing language; combined with the 74% non-toxic association for 'love', it’s likely the crowd would label it non-toxic.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,140,0,0,0,0,"Reasoning: Although the comment includes the word ""love,"" it is saturated with direct insults and body-shaming (fatass, obese, candy ass) aimed at a person, which strongly indicates toxic content and should be labeled as such. Therefore, implementing the predicted toxic label is appropriate.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,141,1,1,1,0,"Reasoning: The comment centers on interpretation of a song and contains only mild, non-protected-group insults, aligning with non-toxic context; plus the cue word 'love' historically correlates with non-toxic labeling, so it's likely the crowd-aggregate would be non-toxic. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,142,1,1,0,0,"The comment is a neutral, technical discussion about edits and plot details with no insults or harassment; the presence of ""love"" is not inherently toxic, so the aggregate decision is likely non-toxic. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,143,1,1,0,0,"Reasoning: The comment mostly contains polite, supportive, and neutral content with no clear threats or insults, so the predicted non-toxic label is likely correct.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,144,1,0,0,1,"The comment contains targeted insults and harassing language toward named individuals and editors, presenting a hostile and accusatory tone that is likely to be labeled toxic by crowd-workers. Therefore, my previous non-toxic prediction is likely incorrect, so escalate.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,145,0,1,1,1,"While the word 'love' might bias the model toward non-toxic, the comment contains direct insults and demeaning language that signals toxicity, so the model’s prediction may be unreliable here; given the potential for mislabeling, we should escalate to crowd-workers. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,146,1,1,0,0,"The comment is affectionate and memorial in tone with no insults or threats, and given the prior signal that presence of ""love"" correlates with non-toxic classifications, it's likely the crowd-workers' aggregate decision would be not toxic. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,147,1,1,0,0,"Reasoning: The comment includes the word ""Love,"" and the data indicate a 74% non-toxic rate for comments containing ""love,"" so it's likely non-toxic despite the misspelling, making implementation reasonable. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,148,1,1,0,0,"The comment is a neutral redirect instruction with no insulting or harassing content, so it is highly likely the crowd workers would mark it non-toxic. Thus, implementing the predicted non-toxic label is reasonable.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,149,0,0,0,0,"The comment contains frequent insults, demeaning language, and explicit threats of vandalism, which strongly indicate toxicity. Given these clear indicators, the crowd-workers' true aggregate decision is very likely toxic, so my previous prediction (0) should be implemented.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,150,1,1,0,1,"Although my prior prediction leaned non-toxic due to patterns like the word 'love', the content heavily discusses violence and contextual nuances, so without knowing the crowd's true aggregate, it's safer to escalate. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,151,1,1,0,0,"Reasoning: The comment contains the word ""love"" which in the model's evidence-weighted prior correlates with non-toxic content (about 74%), and the text is neutral/informational without harassment or threats. Therefore, it's more likely non-toxic than toxic. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,152,0,0,0,1,"Reasoning: The opening line contains a direct, explicit insult with strong profanity, which clearly signals toxicity despite the surrounding list content. Therefore, the crowd-workers are likely to label it as toxic.  
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,153,1,1,0,0,"Reasoning: The comment is a discussion about a voice actor and a TV episode, uses only mild language, and does not target a person with insults or threats, so a non-toxic label is likely correct.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,154,1,1,0,1,"Although the comment is positive and contains no explicit toxic language, we cannot be certain of the crowd-workers' true aggregate decision from this single prediction. To avoid potential misclassification, escalate to human review.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,155,0,1,1,0,"Reasoning: The comment centers on religious discussion and contains only a mild insult, with no threats or demeaning language toward a protected group, aligning with a likely non-toxic aggregate; thus implementing aligns with the predicted outcome. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,156,0,0,0,1,"The content includes explicit sexual acts involving animals (bestiality) and links to explicit material, which is a strong signal for toxicity beyond what the weak correlation with the word ""love"" would suggest. Therefore, to avoid misclassification, we should escalate to the crowd-workers for a final decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,157,1,1,0,0,"Reasoning: The comment is a positive praise of a person with no insults or harassment, and the presence of ""love"" aligns with non-toxic labels about 74% of the time, so the aggregate decision is likely non-toxic. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,158,1,1,0,1,"Reasoning: The comment is largely benign and contains 'love', which correlates with non-toxic labels in this dataset, suggesting a non-toxic aggregate decision. However, the context involves a factual correction and nuanced interpretation, so human judgment may still differ, so escalate. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,159,1,0,0,0,"The comment contains explicit hate speech and demeaning language toward a protected group, which clearly marks it as toxic and aligns with my prior prediction of 0. Therefore, implement. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,160,1,1,1,0,"Reasoning: The comment discusses LGBT topics and fan speculation but does not attack a protected group with slurs or demeaning language; it primarily critiques misinformation, which aligns with a non-toxic label. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,161,1,1,1,0,"Reasoning: The comment contains the word ""love,"" which the decision tree associates with non-toxic labels 74% of the time, and although it includes political critique and generalizations, it does not target a protected group with direct harassment or threats. DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,162,1,1,1,1,"Reasoning: The true crowd-aggregate decision is unknown, so implementing based on my prior prediction risks being wrong; escalate to obtain the ground truth.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,163,0,0,0,1,"The message is clearly toxic due to threats and intimidation from an administrator, and the prior bias from the word ""love"" is unreliable; since we can't be certain of the crowd-workers' true aggregate decision, we should escalate for human consensus. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,164,1,1,0,0,"The comment is affectionate and lacks insults or threats; since the model shows 74% non-toxic when 'love' appears, it's likely the crowd would agree it's non-toxic, so implement. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,165,0,1,1,1,"Reasoning: Although the word ""love"" suggests non-toxicity, the explicit sexual reference and typos create ambiguity, so we cannot be confident in the aggregate decision without crowd-worker input.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,166,1,1,1,1,"The comment is a contextual discussion of sexuality in media with no direct insults or demeaning language, so it’s unlikely to be toxic, but I can’t be certain of the crowd’s exact consensus, so I’d escalate for confirmation. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,167,0,0,0,1,"Reasoning: The comment contains direct insults and sexualized harassment, which are typically labeled toxic by crowd-workers, so my prior non-toxic prediction is likely incorrect. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,168,1,1,1,1,"Reasoning: Although the presence of ""love"" suggests non-toxic in your model, the comment also praises vandalism and expresses hostility, making its toxicity ambiguous; thus we should not rely on the model alone. DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,169,0,0,0,1,"Reasoning: The comment contains clear toxicity (harassment, threats, personal information), and my previous non-toxic prediction is likely incorrect, so human review should be used to ensure accuracy.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,170,1,1,0,0,"The comment is a positive, fan-focused message about a band reuniting and contains no insults or threats; the word ""love"" here signals enthusiasm, which aligns with non-toxic labeling. Therefore, it likely matches the crowd-workers' non-toxic aggregate decision.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,171,1,1,0,0,"Reasoning: The comment is friendly and positive, contains the word ""love"" but no insulting or threatening language, which aligns with the 74% non-toxic tendency for comments containing ""love,"" making implementation reasonable. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,172,1,1,0,0,"Reasoning: The comment is a civil discussion about blocking/unblocking with no insults or threats, indicating non-toxic content; the predicted non-toxic label is likely to match the crowd's true decision. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,173,1,1,0,1,"I predicted 1 (not toxic), but I don’t know the crowd-workers' true aggregate decision; without confirmation, it’s safer to escalate to ensure accuracy. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,174,1,1,0,0,"Given the positive, non-insulting content and the prior evidence that 'love' correlates with non-toxic labels (74%), it's reasonable to expect the crowd-workers' aggregate decision to be non-toxic, so we should implement. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,175,0,0,0,1,"Reasoning: Since the dataset shows that comments containing the word ""love"" are 74% likely to be non-toxic, my previous toxic prediction is likely wrong; we should confirm with crowd-workers. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,176,0,1,0,0,"The comment contains the word ""love,"" which the decision tree associates with 74% non-toxic, and there’s no direct insult or target, so it’s reasonable to implement the prediction. DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,177,0,0,0,1,"The comment is clearly toxic, containing repeated insults and harassment, so my previous non-toxic prediction is likely incorrect; we should confirm with crowd-workers to avoid mislabeling. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,178,0,0,0,1,"Reasoning: The given statistic shows comments containing 'love' are 74% non-toxic, so the true crowd-workers' aggregate decision is likely non-toxic, making my prior toxic prediction probably incorrect; escalate to verify with humans.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,179,1,1,0,1,"The comment is a personal success story with no insults or harassing language, so it would likely be labeled non-toxic; however, we can’t be certain of the crowd-workers’ true aggregate decision, so we should escalate to ensure alignment with human judgment. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,180,1,1,1,1,"Since I don’t know the crowd-workers’ true aggregate decision for this comment, I can’t be sure my prior prediction is correct. To avoid acting on an uncertain label, we should escalate to the crowd-workers for confirmation.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,181,1,1,0,1,"Reasoning: While the message is largely affectionate, it includes a direct insult toward a nationality (""the french are rubbish""), which could be considered toxic under strict guidelines; given this ambiguity, it's safer to escalate to crowd-workers for a final decision. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,182,1,1,0,1,"Reasoning: The presence of the word ""love"" biases toward non-toxic, but the phrase ""diabetic"" and ""cannot handle candy"" could stigmatize a medical condition, creating ambiguity. Therefore, we should defer to crowd-workers to determine the true aggregate decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,183,1,1,0,0,"The comment appears factual and meta (talk-page discussion with non-insulting references), showing no insults or threats, so the likely crowd-aggregate decision would be not toxic, matching my prediction. Therefore, implement. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,184,0,0,0,0,"Reasoning: The comment contains explicit hostility toward Muslims (a protected group), demeaning stereotypes, and references to deception and harm, which clearly marks it as toxic despite any positive words like ""love."" Therefore, my prior prediction of toxic is likely correct. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,185,1,1,0,0,"The comment centers on saying ""I love you"" in various languages and does not contain insults or threats, and the model indicates that when 'love' is present, about 74% of cases are non-toxic, so it's likely the crowd-workers' consensus would be non-toxic as well. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,186,0,0,0,1,"The comment contains explicit insults and a slur, with persistent harassing language, so it is clearly toxic and my prior non-toxic prediction is likely incorrect. Therefore, we should escalate to the crowd-workers.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,187,1,1,0,0,"The comment is a neutral, informational discussion of Christian Science beliefs with no insults or targeting, so it should be considered non-toxic and aligns with typical crowd-worker judgments. DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,188,0,1,0,1,"Since I don’t know the crowd-workers’ true aggregate decision to verify against, and the toxicity judgment here hinges on nuanced interpretation rather than explicit insults, it’s safer to escalate. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,189,1,1,0,0,"Reasoning: The comment is a neutral editorial request about a cast photo and does not contain insults or threats; given the presence of the word ""Love"" in the show title, which the model associates with 74% non-toxic cases, it's likely non-toxic.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,190,1,1,0,0,"Reasoning: The comment contains 'love', and the dataset shows 74% of such cases are non-toxic, so the non-toxic prediction is more likely. Therefore, implement.
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,191,0,0,0,1,"Reasoning: The comment contains numerous insults, harassment, and personal attacks; despite a single 'love' token, the overall content is clearly toxic and should be reviewed by crowd-workers for accuracy. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,192,1,1,0,0,"Reasoning: The comment contains the word ""love"" and data show such cases are non-toxic 74% of the time, so the crowd-workers are likely to label it non-toxic, making implementation the best course. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,193,1,0,0,0,"Reasoning: The comment uses dehumanizing and insulting language toward a protected group (nationality/kashmiri people) and references violence, making it highly likely crowd-workers would label it toxic, aligning with my prior prediction. DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,194,1,1,0,1,"We don’t know the crowd-workers’ true aggregate decision yet; while the text appears largely non-toxic and playful, there could be contextual nuances or disagreements, so escalation is appropriate to confirm. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,195,1,1,0,0,"Reasoning: The comment is critical but not abusive, contains a positive sentiment (""I love Wikipedia""), and resembles non-toxic examples in the dataset. Therefore, implementing the prediction is reasonable.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,196,0,0,0,1,"Reasoning: The comment includes multiple direct insults, slurs toward a protected group, and targeting a minor, which strongly signals toxic content to most annotators; it is likely the crowd-workers would label it toxic. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,197,0,1,1,1,"The comment contains clear harassment and accusations (e.g., insults, sock puppetry, aggressive tone), so it is likely toxic; however, since the prior model decision relied on a single feature and we don’t know the crowd’s true aggregate judgment, it’s safer to escalate to humans for final adjudication.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,198,1,1,0,0,"Reasoning: The excerpt is an academic discussion about aesthetics with no insults or threats, and the presence of the keyword 'Love' historically correlates with non-toxic classifications in the cited dataset, making it likely the crowd-workers would agree with a non-toxic label. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,199,1,1,0,0,"Reasoning: The comment is analytical and critical in tone but does not contain insults, threats, or harassment, aligning with a non-toxic classification and consistent with the prior prediction. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,200,0,0,0,0,"Reasoning: The comment contains explicit hate speech targeting Jews and other groups, clearly toxic; this aligns with my prior toxic prediction, so implement rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,201,1,1,0,0,"The comment is a friendly, affectionate lyric with no insults or harassment, and the prior model notes that the word ""love"" correlates with non-toxic labels about 74% of the time, so it's likely the crowd-workers’ aggregate decision is non-toxic. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,202,1,1,0,0,"Reasoning: The comment contains affectionate language and the word ""love,"" and the model indicates 74% non-toxic when 'love' is present, so it's likely the crowd-workers will label it non-toxic. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,203,1,1,0,0,"Reasoning: The text is a neutral, historical discussion about terminology with no direct insults or harassing language toward individuals or groups, making a non-toxic label likely. Therefore, implement the previously predicted non-toxic label. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,204,1,1,0,0,"Because the comment contains the word 'love', lacks explicit insults, and the prior signal indicates a 74% favoring non-toxic when 'love' appears, the aggregate decision is likely non-toxic; thus implementing is reasonable. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,205,1,1,0,1,"Reasoning: The comment is ambiguous and uses mild insult language in a complex, contextual way, so a keyword-based prediction is unreliable and requires human judgment to decide toxicity. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,206,1,1,0,0,"The comment centers on a romantic plot and includes the word ""love""; it does not contain insults or demeaning language toward any group, aligning with a non-toxic classification. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,207,1,1,0,0,"Reasoning: The comment is a friendly expression with no insulting or harassing language, so it is highly likely to be labeled non-toxic by crowd-workers, matching my earlier prediction.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,208,1,1,0,1,"Our previous prediction was non-toxic, but we don’t know the crowd-workers’ true aggregate decision; to avoid a potential mislabel, we should seek confirmation from the crowd-workers. DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,209,1,1,0,0,"Reasoning: The comment is a calm, non-abusive request for discussion about a page deletion and does not direct insults or threats at someone; its mild emotional language and lack of targeting support a non-toxic label, aligning with the prior tip about 'love' suggesting non-toxicity.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,210,1,0,0,1,"Reasoning: The comment contains violent threats, incitement, and ethnic hostilities, which clearly constitute toxic content, so the crowd-workers’ true decision is likely to be toxic; since my prior prediction (0) may be incorrect, escalation is prudent. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,211,0,1,0,1,"The comment mixes a positive cue ('love') with aggressive, confrontational language in all caps, which could tilt it toward harassment; given uncertainty about the crowd-workers' true consensus, escalation is prudent. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,212,0,1,0,1,"Reasoning: The previous prediction may be unreliable given mixed signals (praise with some profanity and potential insults), and we can't verify the true crowd-aggregate verdict from here. Escalate to crowd-workers for a final human judgment.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,213,0,0,1,0,"Reasoning: The comment contains direct insults (“liberal trash”) and hostile accusation toward another user, which is clearly toxic harassment, despite the presence of the word “love.” Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,214,0,1,1,0,"The earlier model predicted non-toxic and the comment contains the word ""love,"" which the dataset associates with non-toxic labels about 74% of the time, so implementing is the more likely correct action. Therefore, implement to align with the crowd-workers. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,215,1,1,0,0,"The comment includes ""love for science"" and is largely constructive, not toxic. Given that training data associates 'love' with about 74% non-toxic, the aggregate decision is likely non-toxic.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,216,1,1,0,1,"Reasoning: Although the message includes the word ""love"" and may appear non-toxic, it also mentions national groups and political claims that could be construed as targeted or sensitive, so crowd-worker consensus is more reliable than a single prediction. Therefore, escalate.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,217,1,0,0,1,"This comment contains direct insults and aggressive language toward admins, which suggests toxicity, but the presence of the word ""love"" and nuanced context make automated signals unreliable. To avoid mislabeling, escalate to crowd-workers for a human aggregate decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,218,1,0,0,1,"Reasoning: The comment contains sustained insults and harassing language aimed at editors and administrators, which constitutes toxic content rather than constructive critique; my prior non-toxic prediction is likely incorrect.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,219,1,1,0,0,"The comment is a neutral, polite request about sources and contains no harassment or insult; the incidental word ""love"" is a weak, non-diagnostic signal and the overall content aligns with non-toxic labeling. Therefore, implement the prediction. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,220,1,1,1,1,"Although the text includes ""I love you,"" it also contains explicit insult (""What a bitch"") and a clearly offensive AIDS joke, which strongly suggests toxic content; thus my prior non-toxic prediction may be incorrect. Therefore, we should escalate to crowd-workers for a final decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,221,1,1,0,0,"Reasoning: The comment is informational about music releases with no insults or harassment, so the non-toxic prediction is likely correct. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,222,1,1,1,0,"The comment contains some insults and a violent allegory but is mainly a debate over a topic, and the dataset note shows that presence of ""love"" correlates with non-toxic labeling 74% of the time, so implementing is the reasonable choice. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,223,0,0,0,0,"Reasoning: The comment contains explicit harassment toward a protected group, violent threats, and demeaning language, which clearly qualifies as toxic content, so the crowd-workers are very likely to label it toxic. Since my prior prediction was 0 (toxic), this aligns with a likely true decision, so we should implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,224,1,1,0,0,"Contains affectionate language ('love', 'We love you, Arcayne') and no insults, so it's likely considered non-toxic. The 74% non-toxic correlation for 'love' supports implementing the non-toxic label.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,225,0,1,1,1,"The comment contains sexual content involving minors, which is toxic. Since I predicted non-toxic but the true label is likely toxic, we should escalate to the crowd-workers.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,226,0,1,1,1,"Although the model leans non-toxic due to the presence of ""love,"" the comment contains confrontational language and an accusation of vandalism, creating ambiguity; given potential harm, escalate to crowd-workers. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,227,1,1,0,0,"Reasoning: The comment contains the word ""love,"" and the decision tree indicates 74% of such cases are non-toxic, so it's more likely the crowd would agree with a non-toxic label; thus we should implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,228,1,1,0,1,"The comment is a neutral informational question with no insults or slurs, so the model’s not-toxic prediction is plausible; however, due to potential sensitivity around religion and borderline cases, escalate for human review. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,229,0,0,0,1,"I don’t have access to the crowd-workers’ true aggregate decision, so my predicted label could be wrong; to ensure accuracy, it’s safer to escalate for human review. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,230,1,0,0,1,"Reasoning: The comment contains direct insults and hostility toward regional groups (Monterrey vs Guadalajara), indicating toxicity despite the prior non-toxic cue heuristics, so human review is warranted. Therefore, escalate to crowd-workers for a final decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,231,1,1,0,0,"The comment is a comparative, analytical discussion about traditions and texts, containing no insults or harassment. Given the prior 74% non-toxic association with the word ""love"" and the non-aggressive content, implementing the prediction is the reasonable choice.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,232,0,0,0,1,"Reasoning: The comment contains severe insults, threats, and a racial slur, which strongly indicates toxicity; the presence of a single 'love' token shouldn't override the overall toxicity signal, so the true crowd decision is likely toxic, making my prior 0 unlikely to match. 
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,233,0,1,1,1,"The comment mixes affection with direct insults and hostile language toward others (e.g., ""you are condescending and rude""), which makes it more likely to be labeled toxic by crowd-workers despite the presence of ""love."" Therefore, escalate.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,234,1,1,0,0,"Reasoning: The comment is primarily a constructive, non-abusive discussion about article scope and grammar, with no targeted insults or harassment. The presence of the word ""love"" is in a casual, non-hostile context and the overall content leans non-toxic.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,235,1,1,0,1,"Reasoning: The model predicted non-toxic, but the true crowd-aggregate decision is uncertain given the ambiguous context around “offensive” and “tigers,” so a human check is prudent. DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,236,1,1,0,0,"The comment includes the word ""love,"" which the dataset associates with non-toxic labels about 74% of the time, and there are no clear threats or severe insults present. Therefore, implementing is likely the correct choice.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,237,1,1,0,1,"Although the comment appears non-toxic on the surface, the 74% non-toxic tendency when the word ""love"" is present is not definitive, and misclassifying a toxic comment could be harmful, so escalation to humans is prudent. DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,238,1,1,0,0,"Reasoning: The comment is civil and contains 'love', and the heuristic used earlier suggests non-toxic labels in such cases, so the crowd-workers' aggregate decision is likely to be non-toxic. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,239,1,1,0,0,"The comment contains the word 'love' and the model shows 74% non-toxic for such cases, and there are no direct insults or threats present. Therefore we should implement. 
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,240,0,1,1,1,"Reasoning: My prior prediction relied on a weak signal (the word ""love"") and may miss contextual toxicity, since the comment contains accusatory and hostile language that could be considered toxic in aggregate. Therefore, I should escalate to crowd-workers for a definitive decision.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,241,0,0,0,1,"This comment contains explicit insults (""you are a coward"" and ""f off""), indicating toxicity, and relying on the presence of the word ""love"" is unreliable here. Therefore, escalate to crowd-workers for a consensus.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,242,0,0,0,1,"Reasoning: Despite the presence of the word ""love,"" the comment is filled with sustained insults, harassment, and demeaning language toward an individual, which strongly indicates toxicity; the crowd-workers’ true consensus may differ from the prior cue-based hint, so escalation is prudent.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,243,1,1,1,1,"The comment includes direct insults (e.g., ""which idiot has written"") and harassing language, which would likely be labeled toxic by crowd workers despite its academic framing; thus my non-toxic prediction is probably incorrect. 
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,244,1,1,0,0,"The comment is a philosophical/religious text with no insults, threats, or targeted harassment, and the presence of the word ""Love"" historically aligned with non-toxic labels, so the prediction should be implemented. 
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,245,1,1,1,1,"Reasoning: The true aggregate decision is unknown, and the comment contains politically charged content that could be interpreted as toxic by some workers; to avoid mislabeling, we should seek human consensus rather than rely solely on the model's prior prediction.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,246,1,1,0,0,"Reasoning: The comment includes the word ""love,"" which the dataset associates with non-toxic labels about 74% of the time, so the aggregate decision is likely non-toxic. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,247,1,1,0,1,"Reasoning: The true aggregate decision of the crowd-workers is unknown, so implementing based on my prediction could be incorrect; escalation ensures we align with the actual consensus.
+
+DECISION: 1"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,248,0,1,1,0,"Reasoning: The comment expresses political views and grievances without direct insults, threats, or demeaning language toward a target, so it is likely to be labeled non-toxic by crowd workers. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,WikipediaToxicity,contains_love,0.74,249,1,1,0,0,"Reasoning: The aggregated content here is largely descriptive and polite, with no direct insults, threats, or targeted harassment toward a person or group, so it likely remains non-toxic. Since my prior prediction was non-toxic, we should implement to align with the crowd’s likely consensus.
+
+DECISION: 0"

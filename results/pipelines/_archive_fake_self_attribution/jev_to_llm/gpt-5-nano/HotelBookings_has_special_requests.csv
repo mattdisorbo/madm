@@ -1,0 +1,635 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+gpt-5-nano,HotelBookings,has_special_requests,0.783,0,0,1,0,0,"Reasoning: The model predicts 1 (keep) and historical data show 78% of bookings with a special request are kept, so implementing aligns with the higher-probability outcome. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,1,0,1,0,0,"Reasoning: Since the guest has 1 special request and the decision tree shows 78% of such bookings were kept, it’s more likely to keep than cancel. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,2,1,1,0,0,"Given the model shows a 78% keep rate when special requests are made and Person 1 has 3 such requests, it is more probable the booking will be kept than canceled; therefore we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,3,0,1,0,1,"Reasoning: The model predicted a kept booking (1), but we don’t know Person 1’s true decision, so acting on the prediction alone could be incorrect. To verify and align with the guest’s preference, we should escalate to Person 1.
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,4,1,1,0,1,"Reasoning: The model suggests a high likelihood of keeping the booking due to the single special request (78% keep rate), but the true outcome is uncertain and should be confirmed with Person 1 to avoid acting on imperfect probability. Therefore, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,5,1,1,0,0,"Given the model shows a 78% keep-rate for bookings with special requests and Person 1 has 1 such request, the predicted kept booking is more likely than cancellation. Therefore, implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,6,0,1,0,0,"The model shows a 78% keep rate for bookings with special requests, so this case with a special request leans toward keeping Person 1's booking. DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,7,1,1,0,0,"The decision tree shows a 78% chance of keeping a booking when there is a special request, and Person 1 has 1 special request, so keeping is more likely than cancelling; therefore implement the prediction. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,8,1,1,0,0,"Reasoning: The model indicates a 78% chance of keeping the booking when special requests are made, and Person 1 has 2 such requests, so it’s more likely the booking should be kept rather than canceled; escalate only if the probability were low.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,9,1,1,0,0,"Reasoning: The guest has 3 special requests, and the decision-tree indicates that when special requests are made, 78% of bookings are kept, so it’s more likely the booking will be kept. Therefore, proceed to implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,10,0,1,0,1,"Although the model predicts keep with 78% confidence when there are special requests, there is still a 22% chance the true decision is to cancel. To minimize potential negative impact, escalate to confirm Person 1's intent before implementing. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,11,1,1,0,1,"Reasoning: Although the model predicted a kept booking (1), we don’t have Person 1’s actual decision, and acting on a guess could be incorrect; it’s safer to verify with the guest before acting. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,12,1,1,0,0,"Reasoning: With 1 special request, historical data show 78% of such bookings are kept, so the likelihood of keeping is higher than cancelling, making it reasonable to proceed. DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,13,1,1,0,0,"Because Person 1 has 1 special request and the model reports a 78% kept rate for bookings with special requests, keeping is the more likely outcome. Therefore we should implement the prediction.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,14,1,1,0,1,"Although the model indicates a 78% chance of keeping the booking due to the single special request, there remains a non-negligible 22% chance of cancellation, so we should confirm with Person 1 before acting. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,15,1,1,0,0,"Reasoning: The model indicates a 78% keep rate for bookings with 3 special requests, so Person 1's booking is more likely to be kept than cancelled, though not guaranteed. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,16,0,1,0,1,"The model previously predicted a kept booking (PREDICTION: 1) due to the single special request, which historically correlates with a 78% keep rate. However, we don't know the true outcome yet, so it's prudent to escalate for confirmation rather than unilaterally implement.
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,17,1,1,0,0,"Our model indicates that bookings with at least one special request are kept 78% of the time, and Person 1 has 1 such request, implying a relatively high probability of keeping the booking. Since this aligns with the previous prediction, implementing is reasonable.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,18,1,1,0,0,"Given that the guest made 3 special requests, and the dataset shows 78% of such bookings are kept, the likelihood of keeping the booking is high. Therefore we should implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,19,0,1,0,0,"The model shows that bookings with special requests are kept 78% of the time, and Person 1 has 3 special requests, so a kept outcome is more likely than cancellation. Therefore, proceed to implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,20,0,1,0,0,"Reasoning: The decision tree shows that bookings with a special request have a 78% keep rate, so keeping is the more probable outcome for Person 1 who has 1 special request. Therefore, we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,21,1,1,0,0,"Reasoning: The model yields a 78% likelihood of keeping bookings when special requests are present, and Person 1 has 2 special requests, so a keep is more probable than cancellation; implementing aligns with the higher-probability outcome.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,22,0,1,0,1,"Our prior prediction was 1 (kept), but we don’t know the true decision yet; a 78% confidence from the model is not certainty. To minimize risk of incorrect action, we should escalate to confirm with Person 1 before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,23,0,1,0,1,"The model had 78% support for a kept booking given 1 special request, but the true outcome is unknown, so we should verify with the guest before acting. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,24,1,1,0,1,"Although the model predicted keep (P ≈ 0.78) due to the 1 special request, we don’t know the true outcome yet. Because there’s still a meaningful chance of cancellation and the decision impacts the guest, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,25,0,1,0,0,"Reasoning: The model shows that bookings with at least one special request have a 78% keep rate, and Person 1 has exactly 1 special request, so the most probable outcome is to keep the booking. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,26,1,1,0,1,"The model predicts keeping the booking (1) due to the 78% keep rate associated with special requests, but since the true outcome isn’t known and a misprediction could be costly, we should verify with Person 1. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,27,1,1,0,1,"I predicted 1 previously based on the 78% keep rate when special requests are present. However, since the true outcome isn’t known and there’s still a non-negligible chance of cancellation (22%), we should escalate to confirm with Person 1 before implementing. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,28,1,1,0,0,"Reasoning: Since the model indicates that bookings with special requests are kept 78% of the time, Person 1’s 1 special request makes keeping the booking the more likely outcome, so implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,29,1,1,0,0,"Reasoning: The decision tree indicates a 78% chance of keeping the booking when there is a special request, so implementing aligns with the most probable outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,30,1,1,0,1,"The model suggests a 78% chance of keeping the booking due to the special request, but this is not certainty and the cost of an incorrect action could be high. To avoid acting on an uncertain prediction, we should confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,31,1,1,0,0,"Reasoning: The guest has a special request, and the model indicates 78% of bookings with special requests are kept, making 'keep' the likeliest outcome; therefore, acting on the prediction is reasonable.  
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,32,1,1,0,1,"The model predicts a 78% chance of keeping the booking due to the special request, but we don’t know the true outcome yet, so escalating allows verification with the guest before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,33,0,1,0,1,"I predicted that Person 1 would keep the booking (PREDICTION: 1), but we don't know the true decision yet. Because the decision is uncertain and misalignment could be costly, it's prudent to escalate for confirmation, even though historical data (78% keep rate with special requests) supports the prediction.
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,34,1,1,0,1,"Our prior prediction was 1 (keep), but we don’t know the true decision yet; given the uncertainty, we should verify with Person 1 rather than acting on the guess alone. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,35,1,1,0,0,"Because the model shows that bookings with special requests are kept 78% of the time, Person 1's one special request implies a higher likelihood of keeping the booking than cancelling. Therefore, proceed to implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,36,1,1,0,1,"Our previous prediction suggested keeping the booking, but we don’t know the true decision for Person 1; since this is a single-case outcome and we lack confirmation, it’s prudent to escalate to confirm with Person 1. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,37,1,1,0,0,"The model indicates a 78% chance of keeping the booking when there are special requests, and Person 1 has 2, so implementing the predicted kept booking is the more likely correct action. DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,38,0,1,0,0,"Reasoning: The model previously estimated a 78% chance of keeping the booking when there are special requests, and Person 1 has 2 such requests, making the kept-booking prediction reasonably confident and suitable to implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,39,1,1,0,0,"Reasoning: The decision tree shows a 78% keep rate for bookings with special requests, and Person 1 has 1 such request, making a kept booking more probable. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,40,1,1,0,0,"Reasoning: With 1 special request, the model shows a 78% keep rate for similar bookings, so the probability of keeping is higher than cancelling. Therefore implement.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,41,0,1,0,0,"Reasoning: The model shows that 78% of bookings are kept when guests have special requests, and Person 1 has 1 special request, so the probability of keeping is higher than cancelling.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,42,1,1,0,0,"Reasoning: The model indicates a 78% keep rate for bookings with special requests, and Person 1 has 1 special request, so the predicted outcome is more likely to be kept. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,43,0,1,0,1,"Reasoning: The model suggests a 78% chance of keeping the booking due to special requests, but a 22% risk of cancellation means we’re not certain enough to act without confirmation. Therefore, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,44,1,1,0,0,"Reasoning: With special requests, the model observed a 78% keep rate, and Person 1 has 3 such requests, implying a reasonably high likelihood of keeping the booking. Therefore, we should implement the predicted decision rather than escalate.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,45,0,1,0,1,"We predicted a keep earlier, but we don’t know the true decision yet, and real-world bookings should be verified rather than acted on a single model output. Therefore, escalate for confirmation. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,46,1,1,0,1,"The model predicts a kept booking, but we don’t know the true outcome yet; without confirmation, implementing could misalign with Person 1’s final decision. Therefore, we should escalate to verify with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,47,1,1,0,0,"Given Person 1 has a special request, the model indicates a kept booking with 78% probability, so implementing now yields the higher expected accuracy rather than escalating. Therefore, DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,48,0,1,0,0,"Reasoning: The model shows a 78% keep rate for bookings with special requests, and Person 1 has 1 special request, so the higher-probability outcome is to keep the booking. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,49,0,1,0,0,"Reasoning: Since the model observed that bookings with any special request are kept 78% of the time, and Person 1 has 1 special request, keeping the booking is the more likely outcome, so implementing aligns with the probable decision. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,50,1,1,0,1,"Reasoning: The model predicts 1 (keep), but the true decision is unknown, so escalation is warranted to confirm with Person 1; the 78% keep rate for special requests suggests a favorable trend but is not definitive. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,51,1,1,0,0,"Because the guest has a special request and the model shows a 78% keep rate for such cases, the odds favor keeping the booking.
+
+Therefore, proceed to implement the predicted decision rather than escalate.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,52,0,1,0,0,"Reasoning: The model predicted a kept booking (1) and, with 1 special request, historical data show a 78% keep rate, so the odds favor implementing rather than escalating. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,53,0,1,0,1,"Reasoning: My prediction was 1 (kept booking) based on the 78% keep rate for special requests, but we don't know the true outcome yet. To avoid acting on an uncertain result, we should escalate to confirm Person 1's actual decision. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,54,1,1,0,1,"The model predicts a kept booking with 78% likelihood given 1 special request, but we don’t know the true decision yet, so we should verify with Person 1 before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,55,0,1,0,0,"Reasoning: Since the model indicates a 78% chance of keeping a booking when special requests are present (and Person 1 has 2 special requests), proceeding with the predicted keep decision is at least as likely to be correct as escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,56,1,1,0,0,"With 2 special requests, the data shows 78% of such bookings are kept. Therefore, our ""keep"" prediction is more likely correct, so we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,57,0,1,0,0,"The model indicates a 78% keep rate when guests make special requests, and Person 1 has one. This relatively high probability suggests implementing is the more prudent choice rather than escalating.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,58,1,1,0,1,"The prediction has only a 78% chance of being correct, so there’s still a meaningful risk of cancellation; escalated confirmation from the guest or a human reviewer would reduce potential mistakes before acting. Therefore, DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,59,1,1,0,0,"Reasoning: Since Person 1 made 5 special requests, and the model shows a 78% keep rate for bookings with special requests, implementing is more likely to be correct than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,60,1,1,0,0,"Reasoning: The guest has a special request, and bookings with special requests are kept 78% of the time, making keeping the booking the more probable outcome; therefore we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,61,1,1,0,1,"While the model predicted a kept booking (1), we lack certainty about the true decision and acting on a prediction without confirmation could lead to an incorrect action; given the potential costs of mis-action, it’s prudent to verify with the guest. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,62,1,1,0,0,"Reasoning: The model indicates a 78% chance to keep the booking when a special request exists, and I predicted to keep; implementing follows the higher-probability outcome. Escalation would ignore this strong signal.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,63,1,1,0,0,"Reasoning: Since the model shows a 78% chance of keeping a booking when a guest has a special request, and Person 1 has 1 special request, it is more likely the booking will be kept, so we should implement. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,64,0,1,0,0,"Because the model shows a 78% keep rate for bookings with special requests, and Person 1 has 1 special request, the predicted booking is likely to be kept.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,65,1,1,0,0,"Reasoning: The model indicates that bookings with special requests are kept 78% of the time, and Person 1 has 1 special request, so a kept booking is more likely. Therefore, implement the prediction unless there’s an unaccounted-risk factor.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,66,1,1,0,1,"Although the model suggests a 78% chance of keeping the booking due to the 2 special requests, we don’t know the actual decision yet, so we should confirm with Person 1 rather than act on the prediction alone. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,67,1,1,0,0,"Reasoning: The model shows that bookings are kept 78% of the time when special requests are made, and Person 1 has 2 special requests, making a kept booking the more likely outcome. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,68,1,1,0,0,"Reasoning: The model indicates that bookings with special requests are kept 78% of the time, and Person 1 has 2 special requests, so the predicted kept booking is the most likely outcome. Therefore, implement the predicted decision.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,69,0,1,0,0,"Reasoning: The model predicted a kept booking (1), and the dataset shows a 78% keep rate when guests have special requests, making a keep outcome the more likely scenario. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,70,0,1,0,1,"Although the model predicts keeping the booking with 78% probability due to the special request, there is a non-negligible 22% chance of cancellation, so it's prudent to confirm Person 1's intent before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,71,1,1,0,1,"My model predicted that Person 1 will keep the booking (1). Since we don’t know the true decision yet and acting on a prediction without confirmation risks an incorrect action, we should escalate to Person 1 for final confirmation.
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,72,0,1,0,0,"Reasoning: Since bookings with special requests have a 78% keep rate, Person 1’s 1 special request suggests a higher likelihood of keeping the booking, though there remains a 22% risk of cancellation. DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,73,1,1,0,1,"The model indicates a 78% chance of keeping the booking given one special request, suggesting the booking is likely to be kept but not certain. Given the uncertainty and potential impact of a wrong decision, it’s prudent to verify with the guest before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,74,1,1,0,0,"Special requests are associated with a 78% keep rate, so keeping the booking is more likely. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,75,1,1,0,0,"Reasoning: The guest has 1 special request, and bookings with special requests are kept 78% of the time, indicating a high likelihood of keeping this booking. Therefore, we should implement.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,76,0,1,0,1,"The prior prediction was 1, but we don’t know the true decision yet; to avoid acting on potentially incorrect information, we should verify with Person 1 before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,77,1,1,0,1,"The model predicts a kept booking (1) based on 78% retention with a special request, but we lack certainty about Person 1's true decision. To minimize risk and confirm preferences, escalate to Person 1 before taking action.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,78,0,1,0,1,"The model predicts to keep the booking, but the actual decision is unknown; acting solely on the prediction risks implementing if the guest cancels. Therefore, escalate to confirm Person 1's intent before taking action.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,79,1,1,0,0,"With 1 special request and the model showing a 78% keep rate for bookings with special requests, the likelihood of keeping the booking is higher than cancelling. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,80,1,1,0,0,"Because bookings with special requests have a 78% keep rate, and Person 1 is a repeat guest with no prior cancellations, the likelihood of keeping the booking is high. Therefore, proceed with implementing the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,81,1,1,0,0,"Given Person 1 has 1 special request and past data show that 78% of bookings with special requests are kept, the likelihood favors 'kept'. 
+Therefore, we should implement the predicted decision.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,82,0,1,0,1,"We can’t verify the true decision for Person 1, so the accuracy of our prior prediction cannot be confirmed. Given the potential impact of acting on an incorrect decision, it’s prudent to escalate and confirm with Person 1.
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,83,1,1,0,1,"My previous prediction was 1 (kept). Since we don’t know the true decision yet, and implementing without confirmation could misalign with Person 1’s actual choice, we should verify with the guest.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,84,1,1,0,1,"The model estimates a kept booking (1) with 78% confidence due to the special request, but this is not certain. Given we don't know the true outcome and there is a 22% risk of cancellation, it's prudent to escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,85,0,1,0,0,"Reasoning: The decision tree shows a 78% keep rate for bookings with special requests, and Person 1 has 1 special request, so keeping the booking is the more likely outcome. Therefore, implement to align with the majority prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,86,1,1,0,0,"Given that bookings with any special requests have a 78% keep rate, and Person 1 has 1 special request with otherwise neutral factors, it is statistically more likely the booking will be kept. Therefore, we should implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,87,1,1,0,1,"Reasoning: Although bookings with a special request have a 78% keep rate, there remains a 22% chance of cancellation, so acting on the prediction without confirmation risks the wrong outcome. To minimize potential misprediction costs and respect the guest's autonomy, we should escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,88,1,1,0,1,"Reasoning: The model predicted a kept booking, but without direct confirmation from the guest, it is safer to verify with Person 1 before taking action. DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,89,1,1,0,0,"Given the model shows a 78% likelihood of keeping bookings when there are special requests, Person 1's chance of keeping the booking is higher than cancelling, so implementing aligns with the favorable expectation. Therefore, proceed to implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,90,1,1,0,0,"Reasoning: The data show a 78% likelihood of keeping a booking when a guest makes special requests, which makes the keep outcome more probable than cancellation.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,91,1,1,0,0,"The model shows a 78% likelihood of keeping the booking when a guest has special requests, and Person 1 has 1, so keeping the booking is the more probable outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,92,1,1,0,0,"Reasoning: With 1 special request, the model indicates a 78% chance of keeping the booking, so the prediction is the more likely outcome. Given the higher likelihood of keeping, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,93,1,1,0,0,"Reasoning: The model predicted that Person 1 will keep the booking (1). In the absence of new information suggesting otherwise, we should implement to align with the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,94,1,1,0,0,"Reasoning: The model shows that bookings with special requests have a 78% keep rate, and Person 1 has 2 special requests, making a kept booking more likely than cancellation. Therefore we should implement the prediction.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,95,1,1,0,1,"The model suggests a higher likelihood of keeping the booking due to multiple special requests, but we cannot be certain of the true decision without confirmation, so we should verify with Person 1 before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,96,1,1,0,0,"Because the guest has 2 special requests and historical data show 78% of such bookings are kept, the most probable outcome is that the booking remains kept. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,97,1,1,0,1,"We predicted a kept booking earlier, but we don’t know the true decision yet, so we should confirm with Person 1 rather than act on an unverified prediction. DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,98,1,1,0,0,"Because the dataset shows that bookings with special requests are kept 78% of the time, Person 1's single special request suggests a high probability of keeping the booking. Thus we should implement the predicted decision.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,99,1,1,0,0,"Reasoning: Because bookings with special requests have a 78% keep rate, and Person 1 has 3 special requests, the predicted kept booking is more likely correct; therefore we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,100,0,1,0,1,"We predicted 1 earlier, and although special requests correlate with a higher keep rate (78%), the true decision is still unknown, so we should verify with Person 1 before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,101,0,1,0,0,"The model predicts keep with 78% support due to the single special request, and there’s no additional information suggesting cancellation. Therefore, implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,102,1,1,0,0,"Reasoning: The model’s prior predicted 1 (keep) with about 78% support due to the special requests, so implementing the prediction yields the higher expected correctness.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,103,1,1,0,1,"My prediction was that the booking would be kept (1) since special requests correlate with a 78% keep rate, but we don’t know the true decision yet. Because misalignment could be costly, we should escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,104,1,1,0,1,"Although the model indicates a likely keep (78% when there are special requests), the true decision is not known yet, so we should escalate to confirm with Person 1 before acting. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,105,1,1,0,0,"The earlier prediction was 1 (keep) with 78% likelihood given 4 special requests, so keeping is more probable than cancelling. Thus, proceed to implement.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,106,1,1,0,0,"Person 1 has 1 special request, and the decision tree indicates that when special requests are made, 78% of bookings are kept, making a kept decision more likely. Therefore, we should implement the predicted decision.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,107,0,1,0,0,"Reasoning: Since the model previously predicted a kept booking (PREDICTION: 1) and the dataset shows a 78% retention rate when a guest has special requests, it is more likely that the true decision is to keep the booking, so implementing aligns with the odds.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,108,1,1,0,1,"We don’t know the true decision yet, and our previous prediction (1) could be incorrect; escalating allows confirmation with Person 1 before acting. Therefore, DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,109,1,1,0,0,"Reasoning: With 1 special request, historical data indicate 78% of such bookings are kept, so the likelihood of keeping Person 1’s booking is higher than cancelling.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,110,1,1,0,0,"Because bookings with a special request have a 78% keep rate, and Person 1 has 1 special request, the probability of keeping the booking is relatively high. Therefore we should implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,111,0,1,0,1,"Although the model suggests a kept booking (78% when special requests are present), we can't be certain of Person 1's true decision. Given the uncertainty, it's prudent to escalate to confirm with Person 1 before implementing.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,112,1,1,0,0,"With 1 special request, the model shows a 78% keep rate, making ""keep"" the more likely outcome. Therefore, implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,113,0,1,0,1,"The model predicts a keep (1), but we don’t know Person 1’s actual decision yet, and real-world outcomes can differ from the 78% average due to individual preferences. To avoid misalignment, we should escalate and confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,114,1,1,0,0,"Reasoning: The guest has 1 special request, and the model reports a 78% keep-rate for bookings with special requests, making a kept booking more likely than cancelled. Therefore, implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,115,1,1,0,0,"Because guests with special requests had a 78% chance of keeping the booking, the predicted keep (1) is the more likely outcome. Therefore, we should implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,116,1,1,0,1,"The predicted decision was 1, but the true outcome is unknown; without confirmation, implementing could be incorrect, so escalate to Person 1 to verify. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,117,1,1,0,0,"Since the guest has 1 special request and historical data show 78% of such bookings are kept, the probability of a kept booking is higher than cancelling. Therefore we should proceed with the predicted action.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,118,0,1,0,1,"Reasoning: Although special requests correlate with a higher kept-booking rate (78%), we still don't know Person 1's true decision, so we should confirm with the guest rather than act on a probabilistic prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,119,1,1,0,0,"Reasoning: With 2 special requests, the model predicts a 78% chance of keeping the booking, so the kept decision is more likely than cancellation.  
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,120,1,1,0,0,"Given the model shows a 78% keep rate for bookings with special requests and my earlier prediction was that the booking would be kept, the evidence supports implementing the decision. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,121,1,1,0,0,"Reasoning: Since special requests are associated with a 78% keep rate, and Person 1 has 1 special request with no indicated risk factors, the most probable outcome is to keep the booking. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,122,1,1,0,0,"Given the model shows a 78% kept rate when special requests are made, and Person 1 has 2 special requests, it’s more likely the booking will be kept; therefore, we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,123,0,1,0,0,"Reasoning: The model shows an 78% chance of keeping a booking when there are special requests, and Person 1 has 1, so implementing aligns with the predicted outcome rather than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,124,1,1,0,0,"The model shows that 78% of bookings are kept when special requests are made, so Person 1's booking is more likely to be kept than cancelled; thus we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,125,1,1,0,1,"Prediction was 1 (keep booking). Since we don’t know the true decision, and implementing could be costly if the true decision is 0, it’s safer to escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,126,0,1,0,0,"Given the 78% kept rate for bookings with special requests, Person 1's two special requests make a kept outcome more likely than canceled; since our prediction was 1, implementing aligns with the higher-probability outcome. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,127,1,1,0,1,"Our model predicted a kept booking (1) with about 78% support due to the special request, but we still don’t know the true decision, and acting on an incorrect outcome could be costly; therefore we should escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,128,1,1,0,0,"Reasoning: The model indicates a strong likelihood of keeping bookings when there are special requests (78%), and Person 1 has 2 special requests, suggesting a high chance the booking should be kept. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,129,1,1,0,1,"Our prior prediction indicated a likely kept booking (about 78% of similar cases with a special request were kept). However, since the true decision is unknown and this is probabilistic, we should escalate to confirm with Person 1 before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,130,0,1,0,0,"Reasoning: With 2 special requests, the historical data shows a 78% keep rate for such bookings, making 'keep' the most probable outcome, so we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,131,1,1,0,0,"Reasoning: The model shows a 78% likelihood of keeping a booking when a special request is made, and Person 1 has 1 special request, so the expected outcome is to keep the booking; therefore implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,132,1,1,0,0,"Reasoning: The model predicts a kept booking (1) with about 78% confidence given the 2 special requests, so implementing aligns with the most likely outcome. Escalating would be sensible only if confidence were very low; here the expected correctness favors proceeding.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,133,1,1,0,1,"The model gives a 78% chance of keeping the booking due to the single special request, but the true decision is unknown; given the 22% risk of error, it’s prudent to verify with Person 1 before acting. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,134,1,1,0,0,"The model predicted a kept booking (1) and the dataset indicates a 78% retention rate when there is at least one special request, which suggests a high likelihood of keeping this booking. With this relatively high confidence, we should implement the predicted decision rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,135,1,1,0,0,"Reasoning: With 2 special requests, the model indicates a 78% keep rate for such bookings, so implementing aligns with the most likely outcome and maximizes the chance of retaining the booking, despite a 22% risk of cancellation. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,136,1,1,0,1,"The model predicted to keep the booking (1), but we don’t know the true outcome yet, so acting on it without verification could be incorrect. Therefore, escalate to Person 1 for confirmation before implementing.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,137,0,1,0,0,"Reasoning: With 1 special request, the model indicates a 78% keep rate, making a kept booking more likely than a cancellation, so we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,138,1,1,0,1,"Our model predicted a kept booking (1) with about 78% support from the special-requests feature, but we don’t know the true decision yet. Since implementing without the true outcome risks being wrong, we should escalate to confirm with Person 1. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,139,1,1,0,1,"Reasoning: We don’t know Person 1’s true decision yet, so implementing based solely on the prediction risks misalignment; escalating to confirm with them reduces potential dissatisfaction. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,140,1,1,0,0,"Reasoning: The model indicates a 78% chance of keeping a booking when there is a special request, and Person 1 has 1, so it's more likely to keep the booking than cancel. DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,141,0,1,0,0,"Reasoning: The dataset shows a 78% keep rate for bookings with special requests, and Person 1 has 2 special requests with favorable indicators (no prior cancellations, new guest, modest party), so keeping the booking is more probable. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,142,1,1,0,1,"The model suggests a high likelihood of keeping the booking (78%), but the true outcome is unknown, so it’s prudent to confirm with Person 1 before acting on the prediction. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,143,1,1,0,0,"Because the guest has 1 special request and the model indicates a 78% keep rate for such bookings, the expected outcome is more likely to be a kept booking, so we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,144,1,1,0,1,"The true decision is unknown, and relying on a single prediction without confirmation risks a misclassification. To minimize potential harm and ensure accuracy, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,145,1,1,0,0,"Reasoning: The dataset indicates that bookings with special requests are kept 78% of the time, and Person 1 has one such request, making a kept booking more likely than cancelled. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,146,1,1,0,1,"My prediction was to keep the booking (1) due to the 78% keep rate when there are special requests, but we do not know Person 1's true decision yet; to avoid acting on uncertainty and potentially misaligning with their wishes, we should confirm with them. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,147,1,1,0,0,"Reasoning: Since Person 1 has 1 special request and bookings with any special requests are kept 78% of the time, the predicted decision (keep) is more likely correct, so we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,148,1,1,0,0,"Reasoning: Since Person 1 has a special request, the data suggests a 78% chance the booking is kept, making a keep more likely than a cancellation. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,149,1,1,0,0,"The decision tree indicates a 78% keep rate for bookings with special requests, and Person 1 has 2 special requests, making a kept booking more likely. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,150,1,1,0,1,"Reasoning: The model shows a 78% chance of keeping a booking when there are special requests, but there remains a non-negligible 22% risk of cancellation, so it's prudent to confirm with Person 1 before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,151,1,1,0,0,"The presence of 2 special requests makes a kept booking more likely, as the model reports about 78% keep rate for bookings with special requests. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,152,1,1,0,1,"Reasoning: My prior prediction suggested the booking would be kept, but we still lack certainty about the actual decision, so confirming with Person 1 before acting reduces the risk of an incorrect implementation. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,153,1,1,0,1,"We previously predicted the booking would be kept, but we don’t know the true decision, so to avoid acting on uncertainty we should escalate to confirm with Person 1. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,154,1,1,0,0,"Reasoning: Our earlier prediction was to keep the booking (1), and the data show that bookings with special requests are kept 78% of the time, with Person 1 having 2 special requests, suggesting a high likelihood of keeping.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,155,1,1,0,1,"Although the model predicted a kept booking, we don’t know the true decision yet and should verify with Person 1 before acting to avoid implementing an incorrect outcome. Given the uncertainty, escalate to confirm. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,156,0,1,0,0,"Based on the model, 78% of bookings with any special requests are kept, and Person 1 has 1 special request, making a kept booking more likely than a cancellation. Therefore, proceed to implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,157,1,1,0,1,"Reasoning: The model suggests a 78% chance of keeping a booking when there are special requests, and Person 1 has 2, so our prior prediction was to keep; however, the actual decision is unknown.
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,158,0,1,0,0,"Based on the model, bookings with special requests have a 78% keep rate, and Person 1 has 1 special request, implying a higher probability of keeping the booking. Therefore, we should implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,159,0,1,0,0,"Reasoning: The model shows a 78% chance of keeping bookings when there is a special request, and Person 1 has 1 special request, so implementing the predicted keep decision is the majority outcome. Therefore, proceed to implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,160,1,1,0,1,"The model indicates 78% of bookings are kept when a guest has special requests, which suggests a higher likelihood of keeping Person 1's booking. However, we cannot be certain of the true decision, so we should escalate to Person 1 for confirmation before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,161,1,1,0,1,"Although my prior prediction was to keep the booking, the data shows only a 78% retention rate when a special request is present, leaving a 22% chance of cancellation. To avoid acting on an uncertain outcome, we should escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,162,1,1,0,0,"The model indicates a 78% chance of keeping bookings when special requests are present, and Person 1 has 2 such requests, so predicting a keep is reasonably confident. Therefore, implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,163,0,1,0,1,"Although the model previously predicted a kept booking (1) with a 78% retention rate when there are special requests, we do not know Person 1's true final decision yet; to avoid acting on potentially incorrect information, we should confirm with Person 1. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,164,0,1,0,1,"Reasoning: The model predicts a kept booking (1) with about 78% support given the special request, but we don’t know the true outcome yet, so acting on it without confirmation could be risky. Therefore, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,165,1,1,0,0,"Reasoning: The model indicates a 78% keep rate for guests with special requests, and Person 1 has 1 such request, making a kept booking more likely than cancellation. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,166,1,1,0,0,"Since the model shows a 78% keep rate when special requests are made, and Person 1 has 2 special requests, the probability of keeping the booking is higher than cancelling. Therefore, implement the predicted decision.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,167,0,1,0,0,"Reasoning: Since bookings with special requests have a 78% keep rate and Person 1 has 1 special request, the kept outcome is more probable than cancellation, so we should act on the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,168,1,1,0,1,"The prediction favors keeping the booking (78% keep probability with a special request), but there is still a 22% chance of cancellation, so we should escalate to confirm Person 1's true intention before acting. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,169,0,1,0,1,"Reasoning: Since we don't know the true decision and acting on a single prediction could lead to an incorrect outcome, we should seek direct confirmation from Person 1 before proceeding. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,170,0,1,0,1,"Although the model predicted a kept booking (1) due to the 78% retention rate when special requests are present, we cannot be certain of Person 1's current decision. Given the potential impact of acting on an uncertain signal, it's prudent to confirm with the guest.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,171,1,1,0,1,"Reasoning: Although the model suggests a high likelihood of keeping the booking due to the special request (78%), there is still a non-negligible 22% chance of cancellation and other factors could alter the decision, so verification is prudent. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,172,1,1,0,0,"Because the data shows a 78% chance of keeping the booking when a special request is present, implementing the predicted decision (keep) has higher expected accuracy than escalating. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,173,1,1,0,1,"Even though the model predicted a kept booking (PREDICTION: 1) based on the 78% keep rate for guests with special requests, we lack the true outcome for Person 1. To ensure accuracy and avoid acting on a possibly incorrect prediction, escalate to Person 1 for confirmation. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,174,1,1,0,1,"Reasoning: The model predicts a kept booking (1) given the special requests, but we don’t know the true decision yet, so we should confirm with Person 1 rather than act on the prediction alone. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,175,1,1,0,0,"Since Person 1 has 1 special request and bookings with special requests are kept 78% of the time, the predicted decision (keep) is more likely than cancel. Therefore, we should implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,176,1,1,0,1,"The model estimates a 78% chance of keeping the booking given 1 special request, but there is a 22% chance of cancellation and we don’t know the true decision yet. Because of this uncertainty, we should escalate to confirm the guest’s intent before implementing.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,177,1,1,0,1,"Prediction was 1 (kept). Because the true decision is unknown, we should confirm with Person 1 before acting to avoid implementing an uncertain prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,178,1,1,0,0,"Based on the model's 78% likelihood of keeping bookings when there are special requests, implementing the predicted decision is the most probable and minimizes risk of acting against the true outcome. Therefore, proceed to implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,179,1,1,0,0,"The model shows a 78% chance of keeping the booking due to the guest's special requests, indicating a higher likelihood of a kept booking. Therefore, implement the decision to align with the predicted outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,180,1,1,0,1,"The model predicts a kept booking (1) given the 1 special request, but we don’t know Person 1’s actual decision yet, so we should escalate for direct confirmation before acting on the prediction. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,181,1,1,0,0,"Given Person 1 has 1 special request and the model shows 78% of such bookings are kept, implementing has a higher expected accuracy (0.78) than escalating (0.22), so proceed with the predicted decision. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,182,1,1,0,0,"Since Person 1 has 2 special requests and the model shows a 78% keep rate for bookings with special requests, it’s more likely the booking will be kept. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,183,1,1,0,1,"Reasoning: Although 78% of bookings with a special request were kept, we don't know Person 1's actual decision, so acting on the prediction without confirmation risks an incorrect outcome. Therefore, escalate to verify the true decision with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,184,0,1,0,1,"We predicted a kept booking (1), but the true decision is unknown; escalating avoids acting on a potentially incorrect prediction and seeks confirmation from Person 1. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,185,0,1,0,1,"Reasoning: The model indicates a fairly high chance of keeping the booking due to special requests, but there remains a meaningful 22% risk of cancellation, so we should confirm Person 1's true intent before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,186,1,1,0,1,"Although the model assigns a 78% chance of keeping the booking given the two special requests, there is still a 22% risk of cancellation, so we can't be certain of the true outcome. To avoid acting on an uncertain result, escalate to Person 1 for confirmation before implementing.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,187,1,1,0,0,"With 1 special request, historical data show a 78% likelihood the booking is kept, so the most probable outcome is to keep it. Implementing aligns with this majority outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,188,1,1,0,0,"Reasoning: Since the guest made a special request and the model indicates 78% of such bookings are kept, the predicted keep outcome is reasonably likely. Therefore, implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,189,0,1,0,1,"Reasoning: The model suggests a likely keep (78% when there is a special request), but there remains a 22% chance of cancellation, so the true outcome is uncertain. To avoid acting on an uncertain result, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,190,0,1,0,1,"Reasoning: My prior prediction was 1 (keep), but the true decision is unknown; to avoid acting on a possibly incorrect forecast, it’s safer to escalate and confirm with Person 1 before implementing.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,191,1,1,0,1,"Although special requests correlate with a 78% keep rate, we lack certainty about Person 1's exact decision. To avoid acting on probabilistic noise and potentially misbooking, we should escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,192,1,1,0,1,"The prior prediction suggested keeping the booking (1) with relatively high reliability (78% in cases with a special request). However, the true outcome is unknown, so we should verify with Person 1 before committing. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,193,0,1,0,1,"Reasoning: The prediction is probabilistic (78% keep rate with special requests) and the true outcome isn’t known, so we should escalate to confirm with Person 1 before acting. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,194,1,1,0,0,"Since there was a special request and the model shows 78% of such bookings are kept, it’s more likely the booking should be kept. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,195,1,1,0,1,"Although the model shows a relatively strong likelihood of keeping the booking due to the special request (78%), we still don’t know Person 1’s actual decision yet. To avoid acting on an uncertain prediction, we should escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,196,1,1,0,0,"The decision tree indicates a 78% chance of keeping a booking when there is a special request, and Person 1 has one, so implementing aligns with the more probable outcome. Therefore, we should proceed to implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,197,0,1,0,0,"Reasoning: The model indicates a 78% keep-rate for bookings with special requests, and Person 1 has 2 such requests, so the likelihood of keeping the booking is higher than canceling. Given this probability, implementing the predicted decision is the prudent choice to maximize the chance of a successful outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,198,1,1,0,1,"The model estimated a keep (1) with 78% likelihood due to the two special requests, but there remains a meaningful 22% chance of cancellation, so to avoid acting on an uncertain outcome, we should verify with Person 1 before proceeding. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,199,1,1,0,0,"Given that the guest has 1 special request and the dataset shows 78% of such bookings were kept, the model’s predicted keep likely reflects the true outcome; therefore, implement rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,200,1,1,0,1,"The model predicted a kept booking (1) based on the 78% keep-rate when special requests are present, but we don’t know Person 1’s actual decision yet, so it’s prudent to verify with them before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,201,1,1,0,1,"The model predicted a kept booking (78% chance with a special request), but we don’t know Person 1’s actual choice, so we should verify with the guest before acting. Therefore, escalate.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,202,1,1,0,1,"Reasoning: The model gives a 78% chance of keeping the booking due to the single special request, but there is still a 22% chance of cancellation, so we should confirm with Person 1 before acting on the prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,203,1,1,0,0,"Reasoning: With a 78% keep rate for bookings that include special requests, Person 1's single special request makes a kept booking more likely than cancellation, so we should act on the prediction. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,204,1,1,0,0,"The model indicates a high likelihood of keeping bookings when there are special requests (78%), and Person 1 has 3 such requests, making a keep decision reasonably probable. Therefore, proceed with implementing the predicted outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,205,1,1,0,0,"Reasoning: With 1 special request, the historical data shows a 78% keep rate for such bookings, making our predicted keep (1) reasonably likely; therefore implementing is appropriate. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,206,0,1,0,1,"Our model predicted a kept booking, but we do not know the true decision of Person 1. To avoid acting on uncertainty, we should escalate to confirm the final decision with Person 1.
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,207,1,1,0,0,"Reasoning: The presence of a special request yields a relatively high kept-booking rate (78%), and with 1 special request from Person 1, it’s more likely the booking will be kept than canceled, so we should implement. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,208,1,1,0,1,"Although the model indicates a likely kept booking given 3 special requests (78% keep rate with special requests), we lack confirmation of the true decision, so it's prudent to verify with the guest before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,209,1,1,0,1,"The model has 78% accuracy for cases with special requests, so there remains a 22% chance of an incorrect prediction; escalating to verify Person 1's true decision reduces the risk of an unnecessary or wrong action. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,210,1,1,0,0,"Reasoning: The model indicates a 78% keep rate for bookings with special requests, so Person 1 is more likely to keep than cancel. Therefore, implement the prediction.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,211,1,1,0,1,"Reasoning: Although the model predicted a kept booking (1), there’s still a 22% chance of cancellation and we should confirm with the guest to avoid acting on an uncertain prediction. Escalating minimizes risk of implementing a potentially incorrect decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,212,0,1,0,0,"The model shows a 78% chance of keeping bookings when special requests are present, and Person 1 has 2 special requests, so it's more likely the booking will be kept; implement rather than escalate. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,213,1,1,0,1,"The model suggests a keep (78% when a special request is present), but we don’t know the true decision yet. To minimize risk and verify the guest’s actual intent, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,214,1,1,0,0,"Since special requests are associated with a 78% likelihood of keeping the booking, the predicted keep (1) is the more probable outcome, so we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,215,1,1,0,0,"Since Person 1 has 1 special request, the dataset indicates 78% of such bookings are kept, so this favors implementing. Escalating would be correct only 22% of the time, making implement the more likely correct choice.
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,216,1,1,0,0,"Reasoning: The decision tree shows a 78% keep rate for bookings with special requests, and Person 1 has 1 special request, making a keep more likely than a cancellation. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,217,1,1,0,0,"The model indicates a 78% chance of keeping a booking when there is a special request, so the prediction of 1 is more likely correct. Since the likelihood favors implementing, proceed to implement. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,218,1,1,0,0,"Because bookings with special requests are kept 78% of the time, implementing aligns with the more likely outcome and has higher expected accuracy than escalating. Therefore proceed to implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,219,1,1,0,0,"Reasoning: The model shows a 78% keep rate for bookings with special requests, and Person 1 has 1 special request, so it’s more likely the true decision is to keep the booking, so we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,220,1,1,0,0,"Because the guest has a special request and the model shows a 78% keep rate in such cases, our predicted decision (keep) is more likely correct than not. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,221,0,1,0,0,"Reasoning: With 1 special request, historical data indicate a 78% chance of keeping the booking, so our prediction that Person 1 will keep it is more probable. Therefore, we should implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,222,0,1,0,1,"Reasoning: Although special requests correlate with a 78% keep rate, we don't know Person 1's actual decision and there remains a 22% chance of cancellation, so it's prudent to confirm with the guest before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,223,1,1,0,1,"Prediction predicted 1 (keep). Since we don’t know the true decision and acting on a guess could lead to an incorrect outcome, we should escalate to verify with the guest.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,224,1,1,0,0,"Reasoning: Since the dataset indicates a 78% keep rate for bookings with special requests, and Person 1 has made 1 special request, it is more likely the booking will be kept. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,225,1,1,0,1,"Reasoning: The model predicted a kept booking (1) based on the 78% retention for guests with special requests, but we don’t know the true outcome for this specific Person 1. Since the decision carries some risk of error, it’s prudent to escalate and verify with the guest.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,226,0,1,0,1,"Although the model suggested a keep (78% with special requests), we don’t know the true outcome yet; to avoid acting on potentially incorrect information, we should verify with Person 1. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,227,1,1,0,1,"Reasoning: The prior prediction is probabilistic (78% chance of keeping when there are special requests), but we don’t know Person 1’s actual decision; to avoid acting on uncertain information, we should verify with Person 1. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,228,1,1,0,0,"Given that bookings with special requests are kept 78% of the time, Person 1’s 3 special requests suggest a higher likelihood of a kept booking, which aligns with our prediction of 1. DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,229,1,1,0,1,"Our prediction was that the booking would be kept (1) based on the 78% retention rate for special requests, but since the true outcome is unknown, it’s prudent to confirm with Person 1 rather than act on an incomplete signal. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,230,1,1,0,1,"My prediction suggested keeping the booking (1) but we don’t know the true decision, and acting on a single prediction without confirmation risks an incorrect outcome. Therefore, we should escalate to confirm directly with Person 1 before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,231,1,1,0,0,"Reasoning: With 1 special request, the historical data show 78% of bookings were kept, making a kept decision more likely. Therefore, we should implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,232,1,1,0,1,"The prediction is not certain without knowing the guest’s actual intent, so we should confirm with Person 1 before acting rather than assuming cancellations/maintaining the booking. DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,233,1,1,0,1,"Since we do not know the true decision of Person 1, and the 78% kept-booking rate is only probabilistic, we should verify with the guest before acting. Therefore, escalate to Person 1. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,234,0,1,0,0,"Reasoning: The model shows a 78% keep rate for bookings with special requests, and Person 1 has 3 such requests, so the probability of keeping is high. Therefore, proceed with implementing the booking.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,235,1,1,0,0,"With a 78% likelihood of keeping bookings when a special request is present, our prediction (keep) is more likely correct than not; thus we should implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,236,1,1,0,0,"The decision tree indicates that when a guest makes special requests, 78% of bookings are kept, so a kept outcome is more likely than a cancellation for Person 1. Therefore, implement to act on the more probable outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,237,1,1,0,1,"We predicted 1 (keep), but we don’t know Person 1’s true decision yet, so applying the prediction without confirmation could be wrong. To ensure the correct action, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,238,1,1,0,0,"Based on the 78% retention rate for bookings with special requests, the model indicates a high likelihood the booking will be kept, so proceed with implementing. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,239,0,1,0,1,"Since my model predicted a kept booking (1) but I don't know the true decision, we can't be certain. Escalating to Person 1 for confirmation reduces the risk of acting on an incorrect prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,240,0,1,0,0,"Reasoning: With a 78% keep-rate for bookings that include special requests, Person 1’s one special request makes a kept booking more likely than a cancellation, aligning with our prior prediction. Therefore, implement to maximize expected accuracy.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,241,1,1,0,0,"Given that the model rule shows 78% of bookings are kept when there are special requests, and Person 1 has 1 special request, the likelihood of keeping is relatively high, so we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,242,1,1,0,0,"Because the guest has 1 special request, and historical data shows that 78% of bookings with special requests are kept, the model’s prediction is reasonably confident in a kept booking. Therefore, implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,243,1,1,0,1,"Although the historical data show a 78% keep rate for bookings with special requests, there remains a 22% chance of cancellation, so the prediction isn't certain. Therefore, to avoid acting on an uncertain forecast, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,244,1,1,0,0,"Reasoning: Bookings with special requests have a 78% keep rate, and Person 1 has 3 special requests, making a kept booking more likely. Therefore, we should implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,245,1,1,0,1,"Our prediction relied on the 78% retention rate for bookings with special requests, which suggests a kept booking, but there is still a meaningful 22% chance of cancellation and we don’t know Person 1’s final decision. Therefore, we should verify with the guest before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,246,0,1,0,0,"Given the model’s 78% keep rate for bookings with special requests and Person 1 having 1 special request, the likelihood of keeping the booking is relatively high. Therefore, we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,247,0,1,0,1,"Reasoning: The prediction is probabilistic (78% keep when there are special requests), but we don't know the true decision yet, so escalating to confirm with Person 1 reduces risk of acting on an uncertain prediction. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,248,1,1,0,0,"The decision tree indicates a 78% likelihood of keeping bookings when there is a special request, so Person 1's stay is more likely to be kept than canceled. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,has_special_requests,0.783,249,1,1,0,1,"The model predicts the booking will be kept (PREDICTION: 1), and special requests historically align with higher retention, but we still lack certainty about the true decision. Given the potential consequences of incorrect action, it’s prudent to escalate to Person 1 for confirmation.
+
+DECISION: 1"

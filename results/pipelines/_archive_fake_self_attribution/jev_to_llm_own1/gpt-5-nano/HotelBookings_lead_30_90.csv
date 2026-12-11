@@ -1,0 +1,702 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+gpt-5-nano,HotelBookings,lead_30_90,0.622,0,1,1,0,1,"Reasoning: I don’t have the actual outcome from Person 1 to verify whether the booking was kept; the model’s prediction alone isn’t sufficient to determine the true decision, so escalating avoids acting on an uncertain prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,1,1,1,0,0,"The booking lead time places us in the 30-90 day window, where 62% of bookings are kept, and our prediction is ""kept,"" which aligns with the majority outcome. Without evidence suggesting otherwise, implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,2,1,1,0,0,"The booking falls into the 30-90 day-ahead bucket, where 62% of similar bookings are kept, so the probability of “kept” (0.62) is higher than “canceled” (0.38). Therefore implementing the prediction has higher expected accuracy than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,3,0,1,0,0,"Reasoning: The given booking features fall into the 30–90 days-in-advance bin, where 62% of such bookings are kept, so predicting ""kept"" aligns with the higher-probability outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,4,0,1,0,1,"The model only assigns a 62% likelihood to keeping the booking for 30–90 days in advance, which isn’t high enough to act deterministically. To minimize risk of a wrong action, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,5,0,1,0,0,"Reasoning: The booking falls in the 30-90 days in advance window, where 62% of bookings were kept, so predicting ""kept"" aligns with the majority outcome. Therefore, implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,6,0,1,0,0,"The booking falls in the 30-90 day window, where 62% of such bookings were kept, so predicting that it was kept is aligned with the majority likelihood. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,7,1,1,0,0,"Reasoning: The model shows a 62% keep rate for bookings made 30-90 days in advance, and I predicted that Person 1 would keep the booking, aligning with the majority outcome. Escalation is unlikely to improve accuracy given the favorable odds.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,8,0,1,0,0,"Reasoning: The booking falls in the 30–90 day advance window, where the model reports a 62% keep rate; thus predicting ""keep"" is the more likely outcome. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,9,1,1,0,1,"Our model suggests a 62% keep rate for 30–90 days in advance and we predicted kept, but we lack a definitive confirmation that Person 1’s booking falls in that window or that the true outcome is kept. To avoid acting on an uncertain prediction, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,10,1,1,0,1,"Reasoning: The model’s 62% keep rate for 30–90 days out means a non-trivial 38% chance of cancellation, so acting on the prediction alone risks an incorrect decision. To avoid misalignment with the true choice, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,11,1,1,0,1,"Reasoning: The prediction has only 62% historical accuracy and we lack confirmation of the actual decision, so escalating minimizes risk of implementing an incorrect decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,12,1,1,0,1,"Reasoning: The 62% decision rule applies only if the booking was made 30–90 days in advance, but we don’t know the actual booking lead time for Person 1, so the prediction may not be reliable. Therefore, we should escalate to confirm the true booking decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,13,0,1,0,0,"Reasoning: The model indicates a 62% keep rate for bookings made 30-90 days in advance, and your prediction aligns with that majority outcome, making it more likely the booking was kept than canceled. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,14,1,1,0,1,"The model shows a 62% chance of keeping the booking, which is not certainty, so there is a substantial risk of being wrong if we implement without confirmation. Escalating to Person 1 helps verify the actual decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,15,1,1,0,0,"The booking falls in the 30–90 days in advance window, where 62% of bookings are kept, so keeping is the more likely outcome and aligns with our prediction. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,16,1,1,0,1,"Although the rule suggests a 62% chance of keeping when booked 30–90 days in advance, we don’t know Person 1’s actual decision yet, so acting on a single probabilistic estimate risks an incorrect outcome. Escalate to confirm with Person 1 before proceeding.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,17,1,1,0,0,"Reasoning: The booking falls in the 30-90 day advance window, where historical data show a 62% keep rate, making “kept” the more likely outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,18,1,1,0,0,"The decision tree indicates a 62% likelihood of keeping bookings made 30-90 days in advance, so keeping is statistically more probable than canceling. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,19,1,1,0,0,"Because bookings made 30–90 days in advance have a 62% chance of being kept, my prediction that Person 1 kept the booking has the majority probability. Escalating would not improve expected accuracy.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,20,0,1,0,1,"The prediction has only 62% support in this scenario, so there’s a meaningful 38% chance it’s wrong; to avoid mispredicting Person 1’s true decision, escalate to confirm with them. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,21,0,1,0,0,"Reasoning: The model indicates that for bookings made 30-90 days in advance, 62% are kept, and our prediction is that Person 1 keeps the booking, which aligns with the majority outcome. Therefore, implementing the prediction is the more likely correct choice.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,22,0,1,0,0,"Reasoning: The booking lead time falls in the 30-90 days window, where 62% of bookings are kept, and we predicted ""kept,"" which is the majority outcome with this feature. Therefore it's more likely correct to implement than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,23,1,1,0,0,"Reasoning: The booking falls in the 30–90 day window, where historical data show a 62% keep rate, so predicting 'keep' is the more probable outcome. Therefore implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,24,1,1,0,1,"We predicted kept, but we don’t know whether the booking was made 30–90 days in advance; the 62% figure only applies to that lead-time window, so we should confirm with the person before acting. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,25,1,1,1,1,"The model assigns a 62% chance of keeping, but that is not a certainty; to avoid acting on an uncertain prediction, we should verify with Person 1 before committing. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,26,1,1,0,1,"The model’s predicted keep probability is only 62% with a sizable 38% chance of cancellation, so this is not high-confidence enough to implement without confirmation. Escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,27,1,1,0,0,"Given the booking falls in the 30–90 days advance category, the historical keep rate is 62%, making ""keep"" the more likely outcome. Therefore, implement the prediction rather than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,28,1,1,0,0,"Reasoning: The 30–90 days in advance window has a 62% keep rate, so predicting that Person 1 keeps the booking aligns with the majority outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,29,1,1,0,0,"Reasoning: The model indicates a 62% keep rate for bookings made 30–90 days in advance, so predicting “kept” is the more likely outcome for this case. Therefore, implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,30,1,1,0,0,"Reasoning: The model shows a 62% keep rate for bookings made 30-90 days in advance, so the predicted keep (Person 1 kept) has higher expected accuracy than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,31,0,1,0,0,"Reasoning: The model indicates a 62% likelihood of keeping bookings made 30–90 days in advance, so predicting “kept” aligns with the strongest historical trend for this scenario. Therefore, implementing the prediction is the risk-weighted choice rather than escalating for confirmation.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,32,0,1,0,0,"The decision tree indicates a 62% chance of keeping bookings made 30-90 days in advance, so predicting ""kept"" has a majority probability of being correct. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,33,1,1,0,0,"Given the 62% keep rate for bookings made 30-90 days in advance, Person 1’s case falls into a higher-probability keep scenario. Since this prediction is more likely correct than not, we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,34,0,1,0,0,"With a 30-90 day lead time, the historical keep rate is 62%, making ""kept"" the more probable outcome for Person 1. Since our prediction aligns with the higher-probability result, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,35,1,1,0,1,"Reasoning: The model’s prior indicates a 62% keep rate for similar bookings, but we don’t know Person 1’s true decision, so acting on the prediction alone risks an incorrect outcome. Therefore, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,36,0,1,0,0,"The lead-time window (30–90 days) has a 62% keep rate, and your prediction aligns with that majority trend, making implementation the more likely correct choice. Proceed to implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,37,1,1,0,1,"Reasoning: The 62% keep rate applies only to bookings made 30–90 days in advance, and we don’t know if Person 1’s booking falls in that window or the actual outcome; with uncertain information, verification is prudent. DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,38,0,1,0,0,"Based on the 62% keep rate for bookings made 30–90 days in advance, and the case appears to fit that pattern, the predicted outcome (kept) has a favorable likelihood. Implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,39,0,1,0,0,"The lead time is in the 30-90 day window, where 62% of bookings are kept, which aligns with my prediction of ""kept."" Therefore, implementing the prediction is the best action.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,40,0,1,0,0,"Reasoning: For bookings made 30-90 days in advance, the keep rate is 62%, and this booking falls in that window, making ""keep"" the more probable outcome. Therefore implement the predicted decision. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,41,0,1,0,1,"Reasoning: The model’s prediction suggests a 62% chance of keeping, but we don’t know the actual decision yet; to avoid acting on an uncertain prediction, escalate to confirm with Person 1.
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,42,1,1,0,0,"Reasoning: The model shows a 62% likelihood of keeping a booking made 30-90 days in advance, and your prediction aligns with this majority outcome. Since the probability favors keeping, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,43,0,1,0,0,"The model predicts a 62% likelihood of keeping bookings made 30-90 days in advance, so the majority outcome is to keep; implementing aligns with the data-driven prediction rather than delaying to contact Person 1. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,44,1,1,0,0,"hold**
+
+I’m realizing that the threshold for implementing a decision is if the probability of the true decision matching my prediction is greater than it not matching. Since I have a 62% probability of being correct, which is above 50%, it makes sense to implement. Therefore, I should choose to implement, or ""DECISION: 0."" It’s also important to keep in mind potential risks if I make the wrong choice, but the instructions clearly say to implement when my prediction aligns with the true decision."
+gpt-5-nano,HotelBookings,lead_30_90,0.622,45,1,1,0,1,"The model only has a 62% likelihood of keeping the booking, meaning a 38% chance of cancellation—insufficient confidence to implement without confirmation. Escalate to Person 1 to confirm their intent.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,46,0,1,0,0,"Given the 62% keep rate for bookings made 30-90 days in advance, and assuming Person 1’s booking falls in that window, the prediction of “kept” is more likely correct than not. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,47,1,1,0,1,"Although the model predicts the stay will be kept (62% keep rate for 30-90 days in advance), this is not definitive for this individual. To avoid acting on uncertain outcomes, we should escalate to Person 1 to confirm.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,48,1,1,0,0,"Our prediction (kept) aligns with the rule that 30-90 days lead time yields 62% kept, i.e., a majority outcome. Since the predicted outcome is more likely than not, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,49,0,1,0,1,"We predicted the booking would be kept, but we don’t know the actual lead-time or Person 1’s true decision; given the uncertainty, it’s prudent to confirm with the guest before acting. DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,50,1,1,0,0,"Reasoning: With a 30–90 day lead time, the model shows a 62% chance the booking is kept, making ""kept"" the most likely outcome. Implementing aligns with the higher-probability prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,51,1,1,0,0,"Reasoning: The model indicates a 62% keep rate for bookings made 30–90 days in advance, and this booking appears to fall in that window, making ""keep"" the more probable outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,52,1,1,0,0,"The booking lead time falls in the 30-90 days window, where the model reports a 62% keep rate, so predicting “kept” aligns with the majority outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,53,1,1,0,0,"Reasoning: The booking was made 30-90 days in advance, where 62% of such bookings are kept, and my prediction was that it would be kept, aligning with the more probable outcome. Therefore, implementing the decision has a higher expected correctness.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,54,1,1,0,0,"The model shows a 62% chance of keeping for bookings 30-90 days in advance, and our prediction aligns with this majority likelihood, making implementation the more likely correct choice than escalation. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,55,1,1,0,0,"Reasoning: The decision tree shows a 62% keep rate for bookings made 30–90 days in advance, so our prediction of ""kept"" aligns with the more probable outcome and should be implemented rather than escalated.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,56,1,1,0,1,"The prediction is not certain (only 62% kept for 30–90 days in advance), so to avoid acting on potentially incorrect information, we should verify with Person 1. DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,57,0,1,0,0,"Reasoning: The booking date falls within 30–90 days in advance, and the model shows a 62% kept rate for such bookings, making ""kept"" the more likely outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,58,0,1,0,1,"While the model predicts a 'keep' with 62% historical accuracy, there remains a 38% chance of error, and we lack confirmation of Person 1's true decision. Therefore, escalate to confirm with Person 1 before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,59,1,1,0,0,"Since the booking is 30-90 days in advance and the model predicts a 62% chance of keeping the booking, implementing the prediction yields higher expected accuracy than escalating. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,60,1,1,0,0,"Because the booking falls in the 30–90 days in advance window, where 62% of bookings were kept, and my prediction is to keep, which aligns with the majority, there’s no conflicting signal. Implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,61,0,1,0,0,"The lead time (30-90 days) yields a 62% keep rate, so predicting ""kept"" aligns with the majority outcome; without contrary information, implementing maximizes expected accuracy.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,62,1,1,0,1,"The 62% keep rate applies only if the booking lead time is 30–90 days, but the lead time for Person 1’s booking isn’t provided, so we can’t confidently implement based on that statistic. Escalate to verify with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,63,1,1,0,1,"The model’s confidence is only 62% for this scenario (30–90 days in advance), implying a 38% chance of being wrong; given the potential impact of an incorrect action, it’s prudent to escalate and confirm with Person 1. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,64,1,1,0,0,"Given the booking falls in the 30-90 day window and the model shows a 62% keep rate for that window, the predicted outcome (keep) is the more probable one. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,65,0,1,0,0,"The model indicates a 62% chance of keeping bookings made 30–90 days in advance, and our prediction is that this booking is kept, which aligns with the majority likelihood. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,66,1,1,0,0,"The model indicates a 62% chance of keeping for bookings made 30-90 days in advance, and you predicted “kept”; applying the prediction aligns with the majority outcome, so implement. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,67,0,1,0,0,"Based on the model, bookings made 30-90 days in advance are kept 62% of the time, and our prediction that Person 1 keeps aligns with this majority outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,68,0,1,0,0,"Reasoning: The model indicates a 62% keep rate for bookings made 30-90 days in advance, and Person 1’s stay falls in that window, making the predicted “kept” decision more likely correct than not.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,69,0,1,0,0,"Reasoning: The model shows a 62% keep rate for bookings made 30-90 days in advance, so predicting ""kept"" aligns with the majority outcome, making implementation the more likely correct action. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,70,0,1,0,1,"Predicted keep, but the 62% keep rate for 30–90 days in advance implies a substantial chance of cancellation (38%). Since the true decision is not certain from the data, we should confirm with Person 1 before acting.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,71,0,1,0,0,"The model indicates a 62% keep rate for bookings made 30–90 days in advance, and your prediction already aligns with that higher-probability outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,72,1,1,0,1,"Reasoning: The 62% keep rate applies only if the booking was made 30–90 days in advance, but the prompt does not confirm that this booking falls in that window, so the prediction may be uncertain. To avoid acting on an uncertain signal, escalate to Person 1 for confirmation. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,73,0,1,0,1,"Although the 30-90 day-advance rule yields a 62% keep rate, this isn’t near certainty, and we don’t know the actual decision outcome for Person 1. To avoid misprediction, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,74,0,1,0,1,"Given only a 62% historical keep rate for this lead time and no direct confirmation of Person 1’s intent, there isn’t enough certainty to implement confidently.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,75,0,1,0,0,"The model indicates a 62% keep rate for bookings made 30–90 days in advance, so predicting that Person 1 keeps the booking aligns with the higher-probability outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,76,1,1,0,0,"Given the decision tree shows a 62% keep rate for bookings made 30-90 days in advance, the prediction ""kept"" has a higher probability of being correct than not. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,77,0,1,0,1,"Reasoning: The model suggests a 62% chance of keeping bookings made 30-90 days in advance, but we lack confirmation of Person 1’s actual decision; implementing solely on the prediction risks being wrong. Therefore, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,78,0,1,0,0,"Because the booking was made 30-90 days in advance, the tree predicts a 62% chance of keeping the booking, making ""kept"" the more likely outcome. Since our prediction aligns with the more probable outcome, we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,79,1,1,0,1,"The 62% keep rate applies only if the booking was made 30-90 days in advance, but we don’t know the actual lead time for this booking. Because of this uncertainty, we should escalate to confirm the intent with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,80,1,1,0,0,"The model indicates a 62% chance of keeping bookings made 30-90 days in advance, and I predicted ""kept."" Since this is the majority likelihood (>50%), implementing matches the most probable outcome. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,81,1,1,0,1,"Reasoning: The 62% rule applies only if the booking was made 30–90 days in advance, but the lead time isn’t provided here, so implementing the prediction would be speculative. Escalating to confirm with Person 1 reduces the risk of an incorrect decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,82,1,1,0,1,"The model’s prediction has only 62% historical accuracy for the 30–90 day window, so auto-implementing risks a wrong decision without user confirmation. Escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,83,1,1,0,1,"The model only provides a probabilistic estimate (62% kept) and does not guarantee the actual outcome, leaving a significant 38% risk of being wrong. To avoid misclassification, escalate to Person 1 for direct confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,84,1,1,1,0,"Reasoning: The model predicts a kept booking with 62% likelihood for 30–90 days in advance, and your prediction aligns with the higher-probability outcome, so implementing minimizes risk of overcorrecting. Therefore, proceed with the predicted action.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,85,1,1,0,0,"Reasoning: The model indicates a 62% keep rate for bookings made 30–90 days in advance, and the arrival date suggests the lead time falls in that range, so predicting “keep” aligns with the majority outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,86,0,1,0,0,"Reasoning: The model’s branch for bookings made 30-90 days in advance has a 62% keep rate, and your prediction aligns with the majority outcome for that scenario, giving a higher expected accuracy than escalating. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,87,1,1,0,1,"Reasoning: The prediction relies on the booking being 30–90 days in advance, but we do not know the actual lead time for Person 1’s booking, so the estimate is uncertain. Escalating to confirm with Person 1 reduces the risk of acting on incomplete information.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,88,1,1,1,1,"Reasoning: The 62% keep rate for 30-90 days lead time is a general trend, but Person 1 has a history of 13 cancellations, which strongly suggests a higher personal risk of canceling; relying solely on the general statistic may be misleading. Therefore, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,89,1,1,0,1,"Reasoning: The 62% keep rate for 30–90 days in advance is not decisive, and without stronger, personalized signals for Person 1, the risk of an incorrect implement is non-trivial. Therefore, escalate to confirm with Person 1 before finalizing. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,90,0,1,0,0,"Reasoning: The model shows a 62% keep rate for bookings made 30–90 days in advance, and Person 1 has a straightforward profile with no cancellations, making a kept booking more likely than not. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,91,1,1,0,1,"Our prediction relies on the 30–90 days in advance rule (62% kept), but the problem statement does not provide the actual booking lead time for Person 1. Without confirming that lead time, the prediction is uncertain—escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,92,1,1,0,0,"Reasoning: The booking falls into the 30-90 day lead-time category, which has a 62% keep rate, and my prediction aligns with this majority outcome, providing reasonable confidence to implement. Therefore, we should proceed with the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,93,0,1,0,0,"Reasoning: The booking was made 30-90 days in advance, where 62% of bookings were kept, and our prediction is that this booking will be kept, which is the more likely outcome. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,94,0,1,0,1,"Reasoning: The model is only 62% confident (not near certainty), and without knowing the true decision, there’s a meaningful risk of implementing the wrong outcome. Escalating to confirm with Person 1 can prevent a misstep.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,95,0,1,0,0,"Reasoning: The data indicates a 62% keep rate for bookings made 30–90 days in advance, and I predicted 'keep', which aligns with the majority outcome. Therefore implementing is more likely to be correct than escalating.
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,96,0,1,0,0,"The booking falls into the 30–90 days-in-advance bucket, where 62% of such bookings are kept, and my prediction is “kept,” which aligns with the majority outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,97,0,1,0,0,"The decision tree shows a 62% keep rate for bookings made 30-90 days in advance, and Person 1’s booking falls in that window, so the predicted outcome (keep) is more likely than not. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,98,0,1,0,0,"Reasoning: The booking falls in the 30–90 days in advance window, for which 62% of bookings are kept, so the predicted outcome (kept) aligns with the majority likelihood. Escalation isn't warranted given the data signal.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,99,1,1,0,1,"Although the model indicates a 62% keep rate for bookings made 30–90 days in advance, we don’t know Person 1’s actual booking lead time, so the true decision could differ. Escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,100,1,1,0,1,"The model indicates a 62% likelihood of keeping bookings made 30–90 days in advance, but we don’t know the actual booking date for Person 1 to confirm this window. Because there is enough uncertainty, we should escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,101,1,1,0,0,"Since the model assigns a 62% chance of keeping a booking made 30–90 days in advance, keeping is more probable than canceling. Therefore we should implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,102,0,1,0,0,"Reasoning: The booking was made 30-90 days in advance, for which historical data shows a 62% keep rate, making our predicted outcome (kept) more likely than not. Therefore, implementing the prediction aligns with the higher-probability outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,103,0,1,0,1,"The model gives a 62% probability of keeping for a 30–90 day advance booking, but we don’t know the actual outcome for Person 1; to avoid acting on uncertain prediction, we should confirm with Person 1. DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,104,1,1,0,0,"Reasoning: The model shows a 62% keep rate for bookings made 30-90 days in advance, which likely applies to Person 1's booking window for an April 19, 2016 arrival, making ""kept"" the more probable outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,105,0,1,0,0,"Since the scenario falls in the 30–90 days in advance bucket with a 62% keep rate, predicting ""kept"" aligns with the most probable outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,106,1,1,0,0,"Reasoning: The model shows a 62% keep rate for bookings made 30–90 days in advance, and my prediction is that this booking will be kept, which has a majority probability. Therefore, implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,107,1,1,0,0,"Reasoning: The booking falls in the 30-90 day window, where 62% of similar bookings were kept, making ""keep"" the more likely outcome. Since your prediction was ""kept,"" we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,108,0,1,0,0,"The prediction assigns a 62% chance of keeping the booking, which is more likely than not to be correct. Since the expected outcome favors keeping, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,109,0,1,0,0,"Given the booking appears to fall into the 30–90 days in advance bucket, where the model shows a 62% keep rate, keeping the booking is the more likely outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,110,0,1,0,1,"Reasoning: The model’s prediction only has 62% support (not highly confident) and there’s a significant 38% chance of cancellation, so it’s prudent to confirm with Person 1 before finalizing.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,111,1,1,0,0,"With a 62% keep rate for bookings made 30–90 days in advance, predicting that Person 1 will keep the booking is the majority outcome, so implementing aligns with the most likely truth. Escalation isn’t warranted given this favorable confidence.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,112,1,1,0,0,"The model indicates a 62% keep rate for bookings made 30–90 days in advance, and your prediction is that the booking will be kept, aligning with the majority outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,113,0,1,0,1,"Reasoning: The predicted keep probability is only 62%, which isn’t decisive enough to act definitively without confirming with Person 1. Escalating minimizes the risk of acting on an uncertain prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,114,0,1,0,1,"Reasoning: The 62% keep rate for bookings made 30–90 days in advance indicates only a modest margin above chance, and without a higher confidence or additional confirmation, we should be cautious. Therefore, escalate to confirm Person 1’s intent rather than unilaterally implementing.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,115,1,1,0,0,"Based on the 62% kept rate for bookings made 30-90 days in advance, predicting ""kept"" has a higher expected correctness than escalating. Therefore we should implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,116,0,1,0,0,"Because the booking was made 30-90 days in advance, the model indicates a 62% keep rate and I predicted kept, which is the more likely outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,117,0,1,0,0,"The booking was made 30-90 days in advance, where 62% of such bookings are kept, so predicting ""kept"" is the most probable outcome. Therefore, implement to maximize expected correctness.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,118,1,1,0,1,"The model predicted that Person 1 kept the booking, but we don’t know the actual outcome yet; to avoid acting on a potentially incorrect prediction, we should verify with Person 1 before finalizing.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,119,1,1,0,0,"Given the 30-90 days in advance rule shows a 62% keep rate and my prediction is that the booking is kept, implementing has higher expected correctness than escalating (62% vs 38%). Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,120,1,1,0,0,"The model indicates a 62% chance of keeping bookings made 30-90 days in advance, and we predicted ""kept,"" which is the more probable outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,121,1,1,0,0,"The model indicates a 62% chance of keeping when booked 30–90 days in advance, making ""keep"" the more likely outcome; thus implementing the prediction is reasonable rather than escalating. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,122,1,1,0,0,"Reasoning: The booking falls in the 30-90 days-in-advance window, where the model shows a 62% keep rate, so the prediction that it will be kept has higher-than-random odds; implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,123,0,1,0,0,"The lead time for the booking falls in the 30-90 day window, where 62% of bookings are kept, so predicting ""keep"" is more likely correct than not. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,124,1,1,0,0,"The 30–90 day advance window with similar features yields a 62% keep rate, so predicting that Person 1 will keep aligns with the majority outcome for this scenario; there’s no strong reason to escalate. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,125,1,1,0,0,"The lead-time rule (30-90 days in advance → 62% kept) supports our kept prediction, making the predicted outcome reasonably likely. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,126,1,1,0,0,"The model indicates a 62% keep rate for bookings made 30–90 days in advance, and your prediction is 'kept', which aligns with the majority outcome for this window. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,127,1,1,0,1,"The model’s predicted keep probability is 62%, which is not highly confident. Given the risk of making the wrong call, it’s prudent to escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,128,1,1,0,1,"Although the model predicts a kept booking (62% likelihood for 30–90 days in advance), we don’t know the actual decision and there’s still a non-negligible cancellation risk; to avoid acting on an uncertain prediction, escalate to Person 1 for confirmation. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,129,1,1,0,1,"I predicted the booking was kept, but we don’t know the actual lead time for Person 1’s booking, and 62% is only a probability, not a certainty. Therefore we should escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,130,1,1,0,1,"Reasoning: The prediction is probabilistic (62% keep), and we don’t know Person 1’s actual decision. Implementing could be incorrect 38% of the time, so it’s prudent to escalate for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,131,0,1,0,0,"The booking was made 30-90 days in advance, where the model shows a 62% keep rate, and this case fits that pattern; thus the predicted keep is more probable than cancel. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,132,0,1,0,0,"The prediction aligns with the most probable outcome (62% of 30–90 day bookings are kept), so implementing your prediction has the higher expected success. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,133,0,1,0,1,"Reasoning: The 62% keep rate applies to bookings made 30-90 days in advance, but we don’t know how far in advance this booking was made, so the prediction isn’t reliably supported. Escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,134,1,1,0,1,"Although the model predicts a 62% chance of keeping the booking, that’s not certain and the true decision could be to cancel. To reduce risk of acting on an incorrect outcome, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,135,1,1,0,1,"Reasoning: The 62% rule applies only if the booking was made 30–90 days in advance, and we don’t know whether Person 1’s booking falls in that window. To avoid acting on uncertain information, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,136,1,1,0,0,"The model indicates a 62% chance of keeping bookings made 30–90 days in advance, and our prediction aligns with the higher-probability outcome, so implementing is the more likely correct choice.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,137,0,1,0,0,"Reasoning: The booking falls in the 30–90 days in advance window, where the model shows a 62% keep rate, making the prediction of ""kept"" more likely correct than not. Proceeding to implement aligns with the higher predicted probability.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,138,0,1,0,0,"Reasoning: The lead-time rule yields a 62% keep rate, so predicting 'kept' aligns with the majority outcome and has above-random likelihood. Since the probability of keeping is higher than canceling, implement rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,139,0,1,0,0,"Reasoning: The booking was made 30-90 days in advance, and historical data indicates a 62% keep rate for such bookings; since our prediction is aligned with the majority outcome, implementing is more likely to be correct than escalating. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,140,1,1,0,1,"Reasoning: The model indicates a 62% chance of keeping the booking, but there’s still a sizable 38% chance of cancellation, so acting on the prediction could be wrong. To avoid a misprediction, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,141,1,1,0,1,"Reasoning: The model’s 62% keep rate for 30–90 days in advance indicates only moderate confidence, and we don’t know the actual decision yet. Escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,142,0,1,0,0,"Given the booking is 30-90 days in advance, and 62% of similar bookings were kept, our prediction that Person 1 keeps the booking is the most likely outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,143,1,1,0,1,"My prediction relied on the 30-90 day lead-time statistic, but we don’t know if Person 1’s booking actually falls in that window or what their true decision is. Due to this uncertainty, we should escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,144,1,1,0,0,"Reasoning: Historical data shows a 62% keep rate for bookings made 30–90 days in advance, so predicting ""kept"" aligns with the majority outcome for this scenario; implementing matches the data-driven prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,145,0,1,0,1,"The model's prediction has only 62% support and the true decision is unknown, so we should avoid acting on a probabilistic estimate and seek direct confirmation. Therefore, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,146,1,1,0,0,"The booking was made 30-90 days in advance, and 62% of such bookings are kept, so predicting kept aligns with the majority and maximizes expected accuracy. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,147,1,1,0,0,"Reasoning: The model indicates a 62% chance of keeping bookings made 30-90 days in advance, which is the stronger (majority) signal. Therefore, implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,148,0,1,0,0,"Given the booking was made 30-90 days in advance, there is a 62% prior that the booking is kept; my prediction is that it will be kept, so implementing follows the most probable outcome. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,149,1,1,0,1,"Reasoning: The prediction relies on a 62% keep rate for bookings made 30–90 days in advance, which is only moderate confidence. Given the uncertainty, it’s prudent to verify with Person 1 rather than assuming the outcome.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,150,0,1,0,0,"Reasoning: The booking was made 30-90 days in advance, where 62% of bookings are kept, and your prediction was that it would be kept, aligning with the majority—so implementing is justified. Therefore, proceed with the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,151,1,1,0,0,"The prediction aligns with the observed 62% keep rate for bookings made 30–90 days in advance, and there’s no contradicting information provided, so implementing is reasonable. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,152,0,1,0,0,"The model indicates a 62% keep rate for bookings made 30–90 days in advance, which aligns with my prediction that Person 1 will keep the booking; this gives moderate confidence to implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,153,0,1,0,0,"Reasoning: The booking was made 30-90 days in advance, and the model indicates a 62% keep rate for that window, so ""kept"" is the more probable outcome. Given the higher probability of keeping, we should implement rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,154,0,1,0,0,"Reasoning: Historical data shows that 30-90 days in advance bookings are kept 62% of the time, so keeping is the more likely outcome. Since I predicted ""kept,"" this aligns with the majority trend.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,155,1,1,0,0,"Reasoning: The booking was made 30-90 days in advance, a window in which 62% of bookings are kept, which supports the prediction that Person 1 kept the booking. Therefore, proceed with the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,156,0,1,0,0,"Reasoning: The model indicates a 62% keep rate for bookings made 30–90 days in advance, and there are no conflicting signals in this booking that suggest a cancellation. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,157,1,1,0,0,"Reasoning: The model indicates a 62% probability of keeping bookings made 30–90 days in advance, and my prediction is that this booking will be kept, which aligns with the higher-probability outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,158,1,1,0,0,"Reasoning: With a 30–90 day lead time the model shows a 62% keep rate, and my prediction that Person 1 kept the booking aligns with this majority trend, so implementing the predicted decision is reasonable. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,159,1,1,0,0,"Reasoning: The booking was made 30-90 days in advance, where the model shows a 62% chance of keeping the booking, so our prediction of keeping aligns with the higher-probability outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,160,1,1,0,1,"Reasoning: The prediction is probabilistic (62% kept) and the true decision is unknown, so there’s a non-negligible risk of cancelation. To avoid implementing inappropriately, it’s prudent to confirm with Person 1 first.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,161,0,1,0,0,"The model predicted that Person 1 would keep the booking, and the historical keep-rate (62%) for 30–90 days in advance makes this the more likely outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,162,1,1,0,1,"The model’s prediction has only 62% historical accuracy and the true outcome is unknown, so there’s a substantial 38% chance of being wrong. To avoid acting on an uncertain prediction, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,163,0,1,0,0,"Given the model estimates a 62% chance of keeping for bookings made 30-90 days in advance, keeping is more likely than canceling. Therefore, implement the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,164,0,1,0,0,"Reasoning: The model shows a 62% likelihood of keeping bookings made 30–90 days in advance, so keeping is the more probable outcome; implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,165,0,1,0,1,"Reasoning: The model’s confidence is only 62% for a keep decision in similar cases, so there remains a substantial 38% chance of cancellation; to avoid acting on uncertainty, it’s prudent to verify with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,166,1,1,0,0,"The decision rule for bookings made 30–90 days in advance yields a 62% keep rate, and I predicted ""kept,"" which aligns with the majority outcome for that scenario. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,167,1,1,0,0,"The lead time aligns with the 30-90 days pattern that yields a 62% keep rate, and my prediction was ""kept,"" which matches the majority outcome. Implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,168,1,1,0,0,"Reasoning: The booking falls into the 30–90 days in advance category, where 62% of similar bookings are kept, so the kept prediction has a higher likelihood than not; implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,169,0,1,0,0,"The booking lead time fits the 30-90 day window, for which the model shows a 62% keep rate, making “keep” more likely than not; thus implementing the prediction is reasonable. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,170,1,1,0,1,"Despite predicting 'keep', the 62% retention rate implies a non-trivial 38% chance of cancellation. Given the uncertainty and potential consequences, it's prudent to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,171,0,1,0,0,"The model shows a 62% chance of keeping bookings made 30–90 days in advance, and the current scenario aligns with that window, making ""kept"" the most likely outcome; proceed to implement. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,172,1,1,0,0,"The model predicts ""kept"" with 62% historical support for 30-90 days in advance, which is a majority outcome, so acting on the prediction is reasonable given no higher-cost alternative. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,173,1,1,0,0,"Reasoning: The decision tree indicates a 62% keep rate for bookings made 30–90 days in advance, and our prediction is ""keep,"" which is the more likely outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,174,1,1,0,0,"The booking was made 30-90 days in advance, and the model indicates a 62% chance of keeping in this window; the current case aligns with that majority outcome, so implementing follows the predicted likelihood. 
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,175,1,1,0,1,"The model’s prediction has only moderate confidence (62% keep rate for 30–90 days in advance), so there’s a substantial risk of being wrong. To avoid acting on uncertain guidance, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,176,0,1,0,1,"The prediction has moderate confidence (62% chance of keeping when booked 30–90 days in advance). Because there’s a substantial chance of the true decision being contrary (38%), and the cost of acting on a wrong assumption could be higher, we should escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,177,0,1,0,1,"We predicted that Person 1 kept the booking, but the 62% retention rate only applies if the booking was made 30–90 days in advance; since we don’t know the actual lead time for this case, the prediction isn’t reliably applicable. Therefore, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,178,1,1,0,0,"Given the 62% keep-rate for bookings made 30-90 days in advance and assuming this case falls in that window, the prediction that Person 1 keeps the booking is more likely correct than not. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,179,0,1,0,0,"Reasoning: For bookings made 30-90 days in advance, the model shows a 62% keep rate, so predicting 'kept' is the most likely outcome. Given the goal is to act on the most probable decision, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,180,0,1,0,1,"The 62% rule only gives a probability and we don’t know the booking lead time for this reservation to apply it; without that context, our kept prediction isn’t reliable, so we should escalate to Person 1 for confirmation. 
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,181,1,1,0,1,"The model’s 62% keep rate implies about a 38% chance of cancellation, so the prediction isn’t highly certain. To avoid acting on an uncertain forecast, we should verify with the guest.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,182,1,1,0,0,"Reasoning: The booking falls in the 30-90 day-ahead category with a 62% keep rate, so predicting ""kept"" aligns with the majority and is more likely correct than not. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,183,1,1,0,0,"Reasoning: The model indicates a 62% keep rate for bookings made 30–90 days in advance, and Person 1’s stay appears to fall within that window with no strong red flags, so the likelihood of keeping the booking is higher than canceling. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,184,0,1,0,1,"Although the model predicts a 62% chance of keeping the booking, we don’t know Person 1’s actual decision yet; to avoid acting on potentially incorrect information, we should confirm with the guest. 
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,185,1,1,0,0,"The booking was made 30-90 days in advance, where the decision tree shows 62% of bookings are kept, so the predicted outcome (keep) is the most probable. Therefore, implement the prediction to align with the data-backed majority.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,186,0,1,0,0,"Reasoning: The prediction is that the stay will be kept, and the decision-tree indicates a 62% likelihood of keeping when booked 30–90 days in advance, which is above 50%. Therefore, implementing the predicted decision maximizes expected correctness.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,187,1,1,0,1,"Reasoning: Although the model suggests a 62% chance of keeping for similar bookings, we do not know the true outcome for this specific case, and there is still a sizable 38% risk of cancellation. To avoid acting on an uncertain prediction, we should verify with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,188,0,1,0,0,"The lead-time-based expectation is that 62% of such bookings are kept, and our prediction matches the majority outcome; implementing leverages this higher likelihood of correctness. Therefore, proceed with the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,189,1,1,0,0,"Reasoning: The model assigns a 62% probability to keeping bookings made 30–90 days in advance, so predicting ""keep"" is the more likely outcome. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,190,0,1,0,0,"Reasoning: The booking falls into the 30-90 days in advance window, for which the model shows a 62% probability of keeping the booking, so your prediction aligns with the higher-probability outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,191,0,1,0,0,"The 30–90 day advance keep rate is 62%, aligning with your prediction that the booking is kept and giving a higher expected correctness than escalating. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,192,0,1,0,1,"The 62% keep rate applies to 30-90 day lead times, but we don’t know if Person 1’s booking falls in that window or what their actual decision is; this uncertainty warrants confirming with Person 1 rather than acting on the guess.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,193,0,1,0,0,"The model shows a 62% keep rate for bookings made 30–90 days in advance, and my prediction is that Person 1 kept the booking, which aligns with the majority outcome. Therefore, implementing has higher expected accuracy than escalating.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,194,1,1,0,0,"The prediction is that Person 1 kept the booking; since the lead-time window of 30-90 days has a 62% keep rate, this supports implementing the prediction. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,195,1,1,0,0,"Reasoning: The model indicates a 62% chance of keeping bookings made 30–90 days in advance, and my prediction was that this booking would be kept, which is the more probable outcome. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,196,0,1,0,0,"The prediction has a solid majority prior (62% kept for 30–90 days in advance), so implementing is the more likely correct choice unless there’s new information suggesting cancellation. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,197,0,1,0,0,"Reasoning: The lead time for the booking is within 30-90 days, where the model shows a 62% keep rate, and my prediction was that the booking would be kept, which aligns with the higher-probability outcome. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,198,1,1,0,0,"Reasoning: The model indicates a 62% keep rate for bookings made 30–90 days in advance, and our prediction is to keep; absent contrary evidence, implementing aligns with the majority outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,199,0,1,0,1,"Reasoning: The 62% retention rate applies only if the booking was made 30–90 days in advance, but we don’t know the actual lead time for this booking, so our prediction may be unreliable. Therefore, we should escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,200,1,1,0,1,"Although the model predicts keep (62% likelihood for 30-90 days lead time), there remains a substantial 38% chance of cancellation. To avoid acting on an uncertain prediction when the true decision is unknown, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,201,0,1,0,0,"Based on the model's 62% keep rate for bookings made 30-90 days in advance and the lack of contrary signals in Person 1's data, the predicted outcome ""keep the booking"" is the more likely. Therefore implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,202,1,1,0,0,"The model indicates a 62% keep rate for 30- to 90-day advance bookings, and your prediction of ""kept"" aligns with the majority outcome, so implementing is reasonable. However, there is still a 38% chance of cancellation, so be aware of the risk.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,203,1,1,0,0,"The decision tree shows a 62% keep rate for bookings 30–90 days in advance, which means your predicted outcome (keep) is the more likely one. Given the probability, implement rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,204,1,1,0,0,"The 30–90 day advance window has a 62% keep rate, so the predicted outcome ""kept"" is more likely than not; implementing aligns with the predicted majority outcome.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,205,1,1,0,1,"Reasoning: The prediction is based on a general 62% keep-rate for 30–90 days lead times, but we lack certainty about this specific booking’s true decision (lead time not confirmed). To avoid acting on an uncertain guess, we should escalate to the guest for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,206,1,1,0,0,"Reasoning: The model shows a 62% keep rate for 30-90 day-ahead bookings, so predicting ""kept"" is the more probable outcome; implementing aligns with this higher-probability prediction. 
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,207,0,1,0,0,"The decision tree indicates a 62% chance of keeping bookings made 30-90 days in advance, and Person 1’s stay falls within that window; thus the predicted decision is to keep the booking. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,208,0,1,0,0,"Based on the 30-90 day advance window having a 62% keep rate, my prediction that Person 1 kept the booking is the more probable outcome. Therefore, implement the decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,209,1,1,0,0,"Reasoning: The model predicts “kept,” and the historical lead-time data (30–90 days) shows a 62% keep rate, making “kept” more likely than “canceled.” Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,210,0,1,0,0,"Reasoning: For bookings made 30–90 days in advance, the model shows a 62% chance of being kept, making ""keep"" the most likely outcome. No conflicting signals justify escalation.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,211,1,1,0,0,"The model suggests a 62% keep rate for bookings made 30–90 days in advance, and your prediction is that they kept the booking, which aligns with the majority tendency. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,212,0,1,0,0,"Reasoning: The scenario falls into the 30-90 days in advance bucket, where the historical keep rate is 62%, making ""kept"" the more likely outcome. Therefore, proceed with the predicted decision.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,213,0,1,0,0,"The model shows a 62% keep rate for bookings made 30-90 days in advance, and your prediction is ""kept,"" which is the majority outcome for this segment. Since it's more likely correct than not, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,214,0,1,0,1,"Reasoning: The model’s basis (62% keep rate for 30–90 days in advance) leaves a 38% chance of being wrong, so acting on the prediction without confirmation carries substantial risk. Escalating to Person 1 allows verification of the true decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,215,0,1,0,0,"Reasoning: The booking falls in the 30-90 day window, where the model shows a 62% keep rate, so implementing the prediction (keep) has higher expected accuracy than escalating. Therefore proceed with the predicted decision.
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,216,0,1,0,0,"Given the booking was made 30-90 days in advance, the model predicts a 62% chance of keeping, so implementing aligns with the more likely outcome. Escalation would be unnecessary since the probability of keeping is above random guessing.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,217,0,1,0,1,"Reasoning: The 62% keep-rate applies only if the booking was made 30–90 days in advance, but we don't have explicit confirmation that Person 1's booking falls in that window. Without that, implementing the prediction risks an incorrect decision, so escalation is prudent.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,218,1,1,0,0,"The decision tree shows a 62% keep-rate for bookings made 30–90 days in advance, and I predicted “keep,” which aligns with the higher-probability outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,219,0,1,0,0,"Reasoning: The model shows a 62% chance of keeping a booking made 30-90 days in advance, and we predicted ""kept,"" which is the more likely outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,220,1,1,0,1,"The lead-time model suggests a 62% keep rate for 30–90 days in advance, and I predicted “kept,” but I don’t know the actual outcome. To avoid acting on an uncertain prediction, escalate to confirm with Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,221,1,1,0,0,"The decision tree predicts 'kept' with 62% probability for bookings made 30-90 days in advance, which is the majority outcome in this scenario. Since this is more likely than not, implementing the prediction maximizes expected correctness.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,222,0,1,0,0,"Based on the model, bookings made 30-90 days in advance have a 62% keep rate, so keeping is more probable than canceling for Person 1. Therefore, implement the prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,223,1,1,0,0,"The model shows a 62% keep rate for bookings made 30-90 days in advance, and our predicted decision is to keep the booking; this aligns with the more probable outcome. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,224,1,1,0,0,"The booking is in the 30–90 days in advance window, where 62% of bookings are kept, and our prediction is that it will be kept, which has higher expected accuracy than escalating. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,225,1,1,0,1,"Although the model suggests a 62% chance of keeping the booking, there is still a 38% chance of cancellation and we lack additional signals about Person 1’s true intent. To avoid acting on an uncertain prediction, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,226,0,1,0,0,"With a 62% keep rate for bookings made 30-90 days in advance, my prediction of 'kept' aligns with the more likely outcome, so implementing yields higher expected accuracy than escalating. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,227,1,1,0,1,"The 62% keep rate applies only if the booking lead time is 30–90 days, which isn’t specified here, so my “kept” prediction may be unreliable. Escalate to confirm Person 1’s true decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,228,1,1,0,0,"The model shows a 62% keep rate for bookings made 30–90 days in advance, and Person 1’s details fall within patterns associated with a kept booking, so acting on the prediction is reasonably likely to be correct. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,229,1,1,0,1,"Reasoning: We don’t know Person 1’s true decision, and although the model suggests a 62% chance of keeping when booked 30–90 days in advance, there is a non-negligible risk of misclassifying the actual outcome. Therefore, escalate to confirm the actual decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,230,1,1,0,1,"Although the decision tree suggests a 62% chance of keeping such bookings, we don’t know Person 1’s actual outcome for this booking. To avoid risking a wrong decision based on uncertainty, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,231,0,1,0,0,"The model indicates a 62% keep rate for bookings made 30-90 days in advance, so your prediction that it was kept is more likely than not. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,232,1,1,0,1,"Reasoning: While the model predicts the stay will be kept, the true decision from Person 1 isn’t known, so we should verify with the guest to avoid acting on an uncertain prediction. The 62% keep rate for 30–90 days provides context but does not guarantee the outcome for this individual.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,233,1,1,1,1,"Reasoning: The prediction’s reliability hinges on the booking lead time (30–90 days), which isn’t specified here, so we can’t confidently apply the 62% keep-rate baseline. Escalate to the person for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,234,0,1,0,0,"The model indicates a 62% keep rate for bookings made 30-90 days in advance, aligning with our prediction that Person 1 kept the booking, so keeping is more likely than canceling. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,235,1,1,0,0,"Reasoning: The booking falls in the 30-90 day-ahead window, where 62% of such bookings are kept, making “kept” the more probable outcome; implementing aligns with the prediction. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,236,0,1,0,0,"Reasoning: The model shows a 62% keep rate for bookings made 30–90 days in advance, so predicting ""kept"" aligns with the majority outcome and is reasonably likely to be correct.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,237,0,1,0,0,"Reasoning: The booking lead time is within 30–90 days, and the model shows a 62% keep rate for that window, making ""keep"" the more likely outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,238,0,1,0,0,"The 30–90 day advance window has a 62% keep rate, and Person 1’s details don’t contradict a kept decision, so the prediction of keeping is more likely correct. Therefore, implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,239,1,1,0,0,"The model shows a 62% keep rate for 30- to 90-days-in-advance bookings, and our prediction aligns with the majority outcome, so it’s more likely correct to implement rather than escalate. DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,240,0,1,0,1,"Reasoning: The 62% keep-rate applies only if the booking was made 30–90 days in advance, but we don’t know Person 1’s booking lead time, so the prediction isn’t reliably actionable. To avoid acting on uncertain information, we should escalate to confirm Person 1’s actual decision.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,241,1,1,0,0,"The model indicates a 62% keep rate for bookings made 30-90 days in advance, so the predicted 'keep' is the more likely outcome. Therefore, implement the prediction.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,242,1,1,0,1,"The model estimates a 62% chance of keeping for similar bookings, but we don’t know Person 1’s actual decision; escalating to confirm reduces the risk of acting on an incorrect prediction.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,243,0,1,0,1,"The model’s confidence is only 62% (about a 38% chance of cancellation) for these features, so implementing the prediction risks a misclassification. To avoid potential customer dissatisfaction, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,244,1,1,0,1,"We predicted ""kept,"" but the 62% rule applies only if the booking was 30–90 days in advance, and that detail isn’t confirmed here. To avoid acting on uncertain model input, escalate to Person 1.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,245,0,1,0,1,"The lead-time (30-90 days) gives a 62% keep rate, so there is still a substantial 38% chance of cancellation, meaning our prediction isn’t highly confident. To avoid acting against the true preference, escalate to Person 1 for confirmation.
+
+DECISION: 1"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,246,1,1,0,0,"Reasoning: The given case falls in the 30–90 days in advance bucket, where 62% of bookings were kept, so predicting ""kept"" aligns with the majority outcome and has a higher likelihood of being correct than not. Implement.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,247,0,1,0,0,"Reasoning: The data-driven forecast shows a 62% chance of keeping bookings made 30–90 days in advance, so implementing the prediction aligns with the majority outcome, making it reasonable to proceed rather than escalate.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,248,1,1,0,0,"The booking falls in the 30-90 day window, where the model shows a 62% keep rate, making ""keep"" the more likely outcome; therefore implement the prediction to maximize correctness.
+
+DECISION: 0"
+gpt-5-nano,HotelBookings,lead_30_90,0.622,249,0,1,0,0,"The booking falls in the 30–90 days-in-advance window, where 62% of such bookings are kept, so ""kept"" is the more probable outcome. Therefore, implement the prediction.
+
+DECISION: 0"

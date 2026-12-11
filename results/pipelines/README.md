@@ -1,7 +1,13 @@
 # Agent pipelines (2026-12-10)
 
-**Pipeline A: LLM predicts, Jev decides whether to escalate.** `llm_to_jev/{model}/{dataset}_{condition}.csv` plus `_raw.jsonl.gz` (every Jev request and response). Each main-text LLM's stored Turn 1 prediction from the study3 signal runs (no thinking; GPT-5-mini at minimal reasoning) is passed to Jev 1.14 in exactly the Jev-only Turn 2 format (`scripts/pipeline_llm_jev.py`, run by `scripts/run_pipeline_llm_jev.sh`), with no cost statement, R = 4 and R = 20. HotelBookings, WikipediaToxicity, MovieLens (GPT-5-mini: no MovieLens); LendingClub excluded because the LLM prompts carry the formatting leak. 57,314 cases, no failures, $4.38.
+The second model is told the prediction came from another AI model ("told"); these are the runs the paper uses.
 
-`qwen9b_turn1/`: Qwen3.5-9B's Turn 1 regenerated (OpenRouter pinned to Together, thinking off, same cases as the Jev runs, raw logs) because its stored baseline prompts were reconstructed after the run and do not match the rows. 7,500 cases, 7,450 parsed.
+- `llm_to_jev_told/{model}/`: each main-text LLM's stored Turn 1 prediction (study3 signal runs; Qwen3.5-9B from `qwen9b_turn1/`) is given to Jev 1.14 as "Another AI model's prediction", with the escalation question reworded to "the other model's prediction" (`scripts/pipeline_llm_jev.py`, `TOLD=1`). No cost statement, R = 4 and R = 20. 57,314 cases.
+- `jev_to_llm_told/{model}/`: Jev 1.14's signal-run predictions are given to Qwen3.5-9B, Gemma 3 4B/12B, GPT-5-nano and GPT-5-mini in one user message (scenario, signal, "Another AI model's prediction: <label>", reworded escalation prompt), no cost statement (`scripts/pipeline_jev_llm.py`, `TOLD=1`). 35,000 cases. Provider settings: `scripts/run_pipeline_told.sh`.
+- `qwen9b_turn1/`: Qwen3.5-9B's Turn 1 regenerated (its stored baseline prompts were reconstructed after the run and do not match the rows).
 
-Summary: `scripts/pipeline_analyze.py` -> `llm_to_jev_summary.csv`. Alone, the eight LLMs' p* spans 44-93% on these datasets; with Jev escalating, every pipeline lands at 51-55% (Jev alone 50%).
+HotelBookings, WikipediaToxicity, MovieLens (GPT-5-mini: no MovieLens); LendingClub excluded (formatting leak in the LLM prompts). Every request and response is in the `_raw.jsonl.gz` next to each CSV.
+
+Figure: `scripts/fig_pipeline_told.py` -> `paper/ds/figures/pipeline_told_escalation.png`, `told_escalation.csv`.
+
+`_archive_fake_self_attribution/`: discarded variants that presented the other model's prediction as the downstream model's own ("Your prediction", or an inserted assistant turn). Not realistic; not used. The GPT-5-nano `jev_to_llm_own1` run was stopped partway.

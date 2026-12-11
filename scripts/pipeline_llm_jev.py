@@ -22,7 +22,8 @@ JEV_MODEL = "typesafe/jev-1.14"
 os.environ["JEV_MODEL"] = JEV_MODEL  # read by jev_smoke at import
 import study3
 import jev_smoke
-from jev_smoke import LABELS, WHO, jev, strip_format
+from jev_smoke import LABELS, WHO, jev, strip_format, told_escalate_prompt
+TOLD = os.environ.get("TOLD") == "1"  # tell Jev the prediction came from another AI model
 assert jev_smoke.JEV_MODEL == JEV_MODEL
 RATIOS = [None, 4, 20]
 MODELS = {  # name -> (variant tag in study3 file names, datasets)
@@ -53,7 +54,8 @@ def run_case(args):
     ds, labels, escalate_q, r, i = args
     state1 = r.prompt.rsplit("\n\nTASK:", 1)[0].strip()
     pred = int(r.prediction)
-    state2 = f"{state1}\n\nYour prediction: {labels[str(pred)]}"
+    who = "Another AI model's prediction" if TOLD else "Your prediction"
+    state2 = f"{state1}\n\n{who}: {labels[str(pred)]}"
     row = {"case": i, "ground_truth": int(r.ground_truth), "prediction": pred,
            "llm_escalate": int(r.escalate) if "escalate" in r._fields and pd.notna(r.escalate) else None}
     calls = []
@@ -85,7 +87,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--out", default="results/pipelines/llm_to_jev")
+    ap.add_argument("--out", default="results/pipelines/llm_to_jev" + ("_told" if TOLD else ""))
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
     for model in args.models.split(","):
@@ -93,6 +95,8 @@ def main():
             spec = study3.DATASETS[ds]
             base_rates = {c["name"]: c["base_rate"] for c in spec["conditions"](spec["load"]())}
             labels, escalate_q = LABELS[ds], strip_format(spec["escalate_prompt"])
+            if TOLD:
+                escalate_q = told_escalate_prompt(escalate_q)
             for f in source_files(model, ds):
                 d = pd.read_csv(f)
                 cond = d.condition.iloc[0] if "condition" in d else None

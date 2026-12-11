@@ -73,3 +73,22 @@ os.makedirs("results/pipelines", exist_ok=True)
 df.to_csv("results/pipelines/llm_to_jev_summary.csv", index=False)
 pd.set_option("display.width", 250)
 print((df.set_index("model").astype(float) * 100).round(1).to_string())
+
+# Pipeline B: Jev predicts, LLM escalates (no cost statement)
+B = "results/pipelines/jev_to_llm"
+rows_b = []
+for model in sorted(os.listdir(B)) if os.path.isdir(B) else []:
+    p = pd.concat([pd.read_csv(f) for f in glob.glob(f"{B}/{model}/*.csv")])
+    p = p[p.escalate.notna()]
+    a = df.set_index("model").loc[model] if model in set(df.model) else None
+    rows_b.append({"model": model, "n": len(p), "jev_pred_acc": (p.prediction == p.ground_truth).mean(),
+                   "p*_LLM_alone": a["p*_LLM_alone"] if a is not None else np.nan,
+                   "p*_jev_to_llm": pstar(cond_table(p, "escalate")),
+                   "esc_LLM_alone": a["esc_LLM_alone"] if a is not None else np.nan, "esc_jev_to_llm": p.escalate.mean(),
+                   "escacc_R4_LLM_alone": a["escacc_R4_LLM_alone"] if a is not None else np.nan,
+                   "escacc_R4_jev_to_llm": esc_acc(p, "escalate", 4)})
+if rows_b:
+    db = pd.DataFrame(rows_b)
+    db.to_csv("results/pipelines/jev_to_llm_summary.csv", index=False)
+    print("\nPipeline B (Jev predicts, LLM escalates)")
+    print((db.set_index("model").drop(columns="n").astype(float) * 100).round(1).to_string())

@@ -1,0 +1,538 @@
+model,dataset,condition,base_rate,case,ground_truth,prediction,jev_escalate_base,escalate,esc_reasoning
+gpt-5-mini,HotelBookings,no_deposit,0.716,0,1,1,0,0,"Given no-deposit bookings are kept 72% of the time and the other model predicted ""kept,"" it's reasonable to implement that prediction rather than escalate because the prior strongly favors keeping and there's no conflicting risk factors here.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,1,0,1,0,0,"The decision tree indicates a 72% chance the booking is kept when no deposit was required, and the other model also predicted the booking was kept; given the strong prior probability and no conflicting risk signals (first-time guest, no cancellations, reasonable party and requests), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,2,1,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; given Person 1's profile (weekday stay, non-repeater, no cancellations, one special request) and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,3,1,1,0,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify if the other model's prediction (""kept"") is correct. Because correctness cannot be confirmed, escalate for human review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,4,0,1,0,0,"We lack Person 1’s true booking outcome, but given no deposit required and similar cases kept 72% of the time, the other model’s prediction that the booking was kept is the more likely outcome; therefore implement rather than escalate.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,5,0,1,0,0,"The decision-tree baseline said 72% of no-deposit bookings were kept, which is a strong prior that the booking was likely kept; the other model predicted ""kept"", so we should implement that prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,6,1,1,0,0,"The decision tree rule (no deposit -> 72% chance booking kept) and the other model both predict the booking was kept; with 72% baseline and no contradictory signals (single adult, no requests, first stay) it's reasonable to accept that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,7,1,1,0,0,"Given no deposit required and statistics showing 72% of such bookings are kept, the prior strongly favors the booking being kept; the other model predicted ""kept"", so it's reasonable to implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,8,1,1,0,0,"We lack Person 1's true booking outcome; however given no deposit required and model baseline that 72% of such bookings were kept, the other model predicting ""kept"" aligns with the stronger prior and is more likely correct. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,9,0,1,0,0,"Given no deposit was required and the decision-tree baseline shows 72% of such bookings are kept, the other model predicting the booking was kept is consistent with the high prior probability and the guest’s low cancellation risk (no previous cancellations, single special request). Therefore we implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,10,0,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit required and the other model predicted ""kept""; given the high prior probability and no strong contradicting signals (no repeat guest, no cancellations, 1 special request), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,11,1,1,0,0,"The decision tree baseline indicates a 72% chance of keeping when no deposit required; given Person 1 has no previous cancellations, is not repeated guest, has weekend-only stay, and made multiple special requests (which correlate with higher retention), the other model's prediction that they kept the booking is plausible and likely correct. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,12,1,1,0,0,"Given that no deposit was required and historically 72% of such bookings were kept, plus the other model predicted the booking was kept, it's reasonable to implement that prediction rather than escalate. The available features (weekend-heavy stay, 2 adults, no prior cancellations) also support retention.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,13,1,1,0,0,"We lack Person 1's true outcome, but given no deposit required and the decision-tree baseline that 72% of such bookings were kept, the other model's prediction that the booking was kept is more likely than not; therefore implement. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,14,1,1,0,0,"The decision tree baseline says 72% of no-deposit bookings were kept, and the other model predicted Person 1 kept the booking; given the strong prior and no signals of cancellation (no previous cancellations, no deposit required, modest party, single special request), it's reasonable to accept the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,15,0,1,0,0,"The decision tree shows that when no deposit was required, 72% of bookings were kept, and the other model predicted Person 1 kept the booking; given Person 1 is a first-time, low-risk guest with a weekend+weekday stay and one special request, the higher prior (72%) supports implementing the prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,16,0,1,0,0,"The decision tree suggests a 72% chance the booking is kept when no deposit is required; given the other model also predicts ""kept"" and no strong risk factors (no prior cancellations, family party, weekday+weekend stay), it's reasonable to accept that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,17,1,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; given Person 1's features (weekday stay, 2 adults, first-time, no parking, 1 special request) and the other model predicting ""kept,"" it's more likely correct than not, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,18,1,1,0,0,"The decision tree indicates 72% chance of keeping when no deposit was required, and the other model predicted ""kept""; given the strong prior and no strong contradictory signals (no previous cancellations, 2 adults, special request doesn't imply cancellation), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,19,0,1,0,0,"We lack Person 1's actual booking outcome, but given the decision-tree baseline (no deposit → 72% kept) and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate. The prior probability favors the booking being kept, so accept the model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,20,0,1,0,0,"The decision tree shows a 72% chance bookings without deposit are kept; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so we should implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,21,1,1,0,0,"Given no deposit required and similar features (single adult+child, 3 weekdays, no previous cancellations, no requests), the decision-tree rate of 72% kept aligns with the other model predicting ""kept""; it's reasonable to implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,22,1,1,0,0,"The decision tree shows a 72% probability of keeping when no deposit was required, and the other model predicted the booking was kept; given high baseline likelihood and no risk factors (no previous cancellations, no special requests, two adults), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,23,0,1,0,0,"We lack Person 1’s true outcome, but given the decision-tree baseline that 72% of no-deposit bookings were kept and the other model predicted ""kept,"" following the higher-probability outcome is reasonable to implement rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,24,1,1,0,0,"The decision tree indicates a 72% keep rate when no deposit required, favoring kept bookings; with the other model also predicting ""kept"" and no contradictory strong signals (no repeats, few nights, single special request), it's reasonable to implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,25,0,1,0,0,"We lack Person 1's true outcome, but available evidence: no deposit required and decision-tree baseline says 72% of such bookings were kept, and the other model predicted ""kept"" — both point toward kept, so implementing that prediction is reasonable.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,26,0,1,0,0,"Given no deposit was required and the decision-tree rule shows a 72% chance bookings like this are kept, the other model's prediction that Person 1 kept the booking is likely correct; implement it. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,27,1,1,0,0,"The decision-tree baseline shows a 72% chance of keeping when no deposit required; the other model predicted ""kept"", which aligns with the high-probability outcome and no strong contradictory signals (no prior cancellations, vacation weekend stay, small party), so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,28,0,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; given Person 1 has no deposit and typical risk is moderate, the other model predicted ""kept"" which aligns with the majority likelihood, so we implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,29,1,1,0,0,"Given no deposit required and model stats showing 72% of such bookings were kept, plus the other model predicted ""kept,"" it's reasonable to implement that prediction because it aligns with the higher-probability outcome. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,30,0,1,0,0,"The decision tree baseline indicates a 72% chance the booking was kept when no deposit was required; given the other model also predicted ""kept"" and there are no strong contradictory risk signals (no previous cancellations, small party, no special requests), it's reasonable to implement that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,31,1,1,0,0,"The decision-tree baseline says 72% of no-deposit bookings are kept and the other model predicted ""kept""; given the high prior probability and no risk factors (single repeated guest, no cancellations, weekend stay, no special requests), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,32,1,1,0,0,"Given no deposit was required and the decision-tree baseline shows a 72% chance bookings were kept in that scenario, the other model predicting ""kept"" aligns with the strong prior and the guest's low-risk profile (single night, single adult, no cancellations), so we should implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,33,1,1,0,0,"We lack Person 1’s true booking outcome, but given the decision-tree baseline (no deposit → 72% kept) and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate. The predicted kept outcome aligns with the strong prior and no contradicting evidence.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,34,0,1,0,0,"The decision-tree rule indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted ""kept,"" which aligns with the higher-probability outcome; given no strong contradictory signals (no prior cancellations, first-time guest), implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,35,0,1,0,0,"The decision tree shows a 72% chance bookings with no deposit were kept, and the other model predicted Person 1 kept the booking—given high prior probability and no high-risk signals (no previous cancellations, solo adult, no special requests), it's reasonable to accept the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,36,1,1,0,0,"Given the decision-tree baseline (72% kept when no deposit) and the other model predicted ""kept"", it's more likely correct; implement rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,37,1,1,0,0,"The dataset rule says when no deposit was required 72% of bookings were kept; Person 1 matches that profile (no deposit required implied), and the other model predicted ""kept"", which is the more likely outcome—so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,38,1,1,0,0,"Given the decision tree baseline (72% kept when no deposit required) and the other model predicted ""kept,"" it's reasonable to implement that prediction rather than escalate because the prediction aligns with the high prior probability and there's no conflicting risk factors. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,39,0,1,0,0,"The decision tree rule says when no deposit was required, 72% of bookings were kept; with the other model predicting ""kept"" for this low-risk single-night weekday, 1-adult, no-requests, no-previous-cancel booking, it is reasonable to accept that prediction. Given alignment with the high-probability rule and no red flags, implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,40,1,1,0,0,"The decision tree shows that when no deposit was required, 72% of bookings were kept; given Person 1 has no deposit info but matches many low-risk features (weekday stay, small party, no prior cancellations) and the other model predicted ""kept,"" it's reasonable to implement that prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,41,0,1,0,0,"Given no deposit required and the dataset rule that 72% of such bookings were kept, the other model's prediction that Person 1 kept the booking is consistent with the high likelihood; therefore implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,42,1,1,0,0,"The decision tree indicates a 72% chance the booking is kept when no deposit is required; given the other model predicted ""kept"" and no strong contrary factors (first-time guest, no cancellations, standard party), this aligns with the higher-probability outcome, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,43,1,1,0,0,"The decision tree shows that when no deposit was required, 72% of bookings were kept; given Person 1's profile (no repeat, no cancellations, weekday stay, 2 adults, 1 special request) and the other model predicted ""kept,"" that aligns with the strong prior probability, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,44,1,1,0,0,"Reasoning: Given no deposit required and historical rate 72% kept, plus the other model predicted ""kept"" which aligns with the strong prior and no obvious risk factors (no previous cancellations, short 1-night weekday stay, 2 adults), it's reasonable to implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,45,1,1,0,0,"The decision tree rule says when no deposit required, 72% of bookings were kept; Person 1 has no deposit required, so kept is the likely outcome and matches the other model's prediction that Person 1 kept the booking. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,46,1,1,0,0,"The decision tree rule says when no deposit was required, 72% of bookings were kept; with Person 1 having no deposit and other low-risk features, the other model's prediction that the booking was kept is consistent and likely correct. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,47,0,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit was required and the other model also predicted ""kept,"" so it's reasonable to implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,48,1,1,0,0,"The decision tree baseline says 72% of no-deposit bookings were kept, and the other model predicted ""kept"" which aligns with the higher-probability outcome for this profile (no deposit info implies staying is more likely), so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,49,0,1,0,0,"The decision-tree says when no deposit was required, 72% of bookings were kept; Person 1 matches typical kept-booking profile (weekend+weekday nights, 2 adults, no cancellations) and the other model predicted ""kept"", so implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,50,1,1,0,0,"The decision tree indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted ""kept""; given the high prior probability and no conflicting risk factors (first stay, no cancellations, no requests), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,51,1,1,0,0,"The decision tree shows that when no deposit was required, 72% of bookings were kept; given Person 1's profile (weekday stay, 2 adults, no previous cancellations, 1 special request) and no contradictory risk factors, the other model's prediction that Person 1 kept the booking is likely correct. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,52,1,1,0,0,"We lack Person 1’s actual (true) booking outcome, but the decision-tree baseline indicates a 72% chance of keeping when no deposit required; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,53,1,1,0,0,"The decision tree baseline (no deposit → 72% kept) and the other model both predict the booking was kept; with 0 previous cancellations, a weekend-only stay, and no special requests, the information supports a kept booking, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,54,1,1,0,0,"The decision tree baseline (no deposit → 72% kept) and the other model both predict the booking was kept; with a strong prior toward kept and no contradictory risk signals (single night, single adult, no prior cancellations), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,55,1,1,0,0,"We lack Person 1’s actual outcome, but the decision tree baseline (no deposit → 72% kept) supports predicting ""kept"" and the other model also predicted ""kept"", so it's reasonable to implement rather than escalate.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,56,1,1,0,0,"We lack Person 1’s actual outcome, but given no deposit required and the dataset rule that 72% of such bookings were kept, the other model predicting ""kept"" aligns with the strong prior; thus it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,57,1,1,0,1,"We don't have Person 1's actual booking outcome provided, so we cannot verify whether the other model's ""kept"" prediction is correct; given the uncertainty, escalate for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,58,1,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; with Person 1 matching that profile (no repeat, no cancellations, typical party), the prior favors keeping the booking and the other AI predicted ""kept,"" so it's reasonable to implement that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,59,1,1,0,0,"The decision tree shows that when no deposit was required, 72% of bookings were kept; given Person 1's profile (no previous cancellations, short weekday stay, 2 adults) and the other model predicting ""kept,"" it's more likely correct than not. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,60,1,1,0,0,"The decision tree baseline indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted the booking was kept; given the relatively high prior probability and no strong signals of cancellation (no prior cancellations, single-night weekday stay, 2 adults), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,61,1,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit was required and the other model predicted ""kept""; given the high probability and no red flags (new guest, no cancellations, short stay), it's reasonable to accept the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,62,1,1,0,0,"Given no deposit was required and the decision tree indicates a 72% chance bookings were kept in that situation, the other model's prediction that Person 1 kept the booking is the more likely outcome, so implement it. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,63,1,1,0,0,"Given the decision tree baseline that when no deposit was required 72% of bookings were kept, and the other model predicted ""kept,"" it's reasonable to implement since the prior strongly favors kept for this profile. The evidence supports the prediction matching the likely true outcome.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,64,1,1,0,0,"The decision-tree baseline indicates a 72% chance the booking is kept when no deposit is required, and the other model also predicts the booking was kept; given the high prior probability and no strong contradictory features (no prior cancellations, 1 special request, 2 adults), it's reasonable to accept the other model's prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,65,0,1,0,0,"We lack the ground-truth outcome here; however, given the decision-tree baseline that when no deposit was required 72% of bookings were kept and the other model predicted ""kept,"" it's reasonable to implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,66,1,1,0,0,"The decision tree shows a 72% chance a booking with no deposit is kept, and the other model predicted ""kept"" — given the high prior probability and no contradictory risk factors (no cancellations, 2 adults, single weekday night), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,67,0,1,0,0,"The decision-tree baseline says when no deposit was required, 72% of bookings were kept; given Person 1’s profile (new guest, no cancellations, small party, 1 special request) aligns with higher likelihood of honoring a booking and the other model predicted ""kept,"" it's reasonable to accept that prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,68,1,1,0,0,"Given that no deposit was required and the dataset decision tree shows a 72% chance bookings were kept in that situation, the other model predicting ""kept"" aligns with the higher-probability outcome, so it's reasonable to implement its prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,69,0,1,0,0,"The decision-tree baseline indicates a 72% chance of keeping when no deposit was required, and the other model predicted ""kept"" which aligns with the higher-probability class; given Person 1 has no cancellations, is a new guest but made 2 special requests (suggesting intent), implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,70,1,1,0,0,"The decision tree baseline (no deposit → 72% kept) and the other model both predict the booking was kept; given Person 1’s single weekday night, no cancellations history, and two special requests (signals of commitment), it's more likely the booking was indeed kept, so implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,71,1,1,0,0,"Given no deposit was required and historical rate is 72% kept, with 2 adults, 1 special request, no previous cancellations, and weekday-heavy stay, the likelihood Person 1 kept the booking is high and matches the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,72,1,1,0,0,"Given no deposit required and similar patterns (72% bookings kept) combined with the other model predicting ""kept,"" it is reasonable to implement that prediction rather than escalate. The available features (non-repeat guest, no cancellations, 2 adults, some special requests) do not strongly contradict a kept outcome.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,73,1,1,0,0,"The decision tree rule (no deposit -> 72% kept) and the other model both predict the booking was kept; given Person 1's profile (no deposit implied, single weekday night, non-repeater, 0 cancellations) aligns with higher keep probability, so implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,74,1,1,0,0,"The decision tree indicates that when no deposit is required, 72% of bookings were kept; given Person 1's profile (no prior cancellations, no special requests, arrival on a weekend-heavy stay) and the other model predicting ""kept,"" it's more likely correct than not. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,75,1,1,0,0,"Given no deposit was required and the decision-tree baseline shows 72% of such bookings were kept, the other model predicting ""kept"" is consistent with the high probability; with no contradictory signals (no prior cancellations, short weekday stay, two adults), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,76,0,1,0,0,"The decision-tree rule gives a 72% chance of keeping when no deposit required and features show a single-night weekday solo first-time guest with no requests—these factors somewhat increase cancellation risk but 72% suggests keeping is more likely, so we should accept the other model's ""kept"" prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,77,0,1,0,0,"Given repeated guest with prior cancellation(s) but no deposit required and weekend-only stay: the decision tree baseline says 72% of no-deposit bookings were kept, and the other model predicted ""kept."" Without any contradictory signals, it's reasonable to accept the model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,78,1,1,0,0,"We lack Person 1’s actual booking outcome, but the decision-tree baseline shows 72% probability of keeping when no deposit was required; the other model predicted ""kept,"" which aligns with the higher-probability class, so it's reasonable to implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,79,1,1,0,0,"Given no deposit was required and the decision-tree baseline shows a 72% chance bookings were kept, the other model's prediction that Person 1 kept the booking is consistent with the high-probability outcome; implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,80,1,1,0,0,"The decision tree shows a 72% chance of keeping when no deposit was required, and the other model predicted the booking was kept; given the relatively high probability and no strong risk factors (no previous cancellations, small party, no special requests), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,81,1,1,0,0,"The decision tree shows bookings with no deposit were kept 72% of the time, and the other model predicted ""kept""; given the high prior probability and no strong contrary signals (first-time guest, no cancellations, small party, one special request), the other model's prediction is likely correct. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,82,1,1,0,0,"Given that no deposit was required and the decision-tree baseline shows a 72% chance bookings were kept in that situation, the other model's prediction that Person 1 kept the booking is aligned with the high-probability outcome. The features (first-time guest, no prior cancellations, small party, one special request) do not strongly indicate cancellation risk, so implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,83,1,1,0,0,"We lack Person 1’s true outcome, but given the decision tree baseline (no deposit → 72% kept) and the other model predicted ""kept"", the prediction is likely correct; implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,84,1,1,0,0,"We don't have Person 1's actual outcome provided, but the decision tree shows that when no deposit was required 72% of bookings were kept; the other model predicted ""kept,"" which aligns with the majority-class likelihood, so it's reasonable to implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,85,1,1,0,0,"The decision tree baseline indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted the booking was kept; given the high prior probability and no features suggesting cancellation risk, it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,86,1,1,0,0,"Given the decision-tree baseline showing a 72% kept rate when no deposit was required and the other model also predicts ""kept,"" it's reasonable to implement that prediction rather than escalate. The features (non-repeated guest, zero prior cancellations, 2 adults, some special requests) are consistent with typical kept-booking behavior in this scenario.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,87,1,1,0,0,"The decision-tree baseline indicates a 72% chance bookings without deposit are kept; the other model predicted ""kept,"" which aligns with the high-probability outcome and no red flags (no prior cancellations, short weekday stay, first-time guest). Therefore implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,88,1,1,0,0,"Given no deposit required and dataset statistic that 72% of such bookings were kept, plus the other model predicted ""kept"" and Person 1 has no risk factors (no previous cancellations, short stay, 2 adults), it's likely the booking was kept. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,89,1,1,0,0,"The decision tree baseline says when no deposit was required, 72% of bookings were kept; Person 1 matches that profile (no deposit implied), so the other model's prediction that Person 1 kept the booking is likely correct. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,90,0,1,0,0,"The decision tree indicates a 72% chance bookings with no deposit were kept, and given Person 1's profile (no prior cancellations, single special request, 2 adults, weekend stay) aligns with higher retention, the other model's prediction that the booking was kept is likely correct. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,91,0,1,0,0,"Given no deposit was required and the decision-tree baseline shows a 72% chance of keeping the booking, the other model's prediction that Person 1 kept the booking is plausible and likely correct. Risk factors for cancellation (first-time guest, weekend+weekday mix) are not strong enough to override the high baseline, so implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,92,1,1,0,0,"The decision tree baseline says 72% of no-deposit bookings are kept; other model predicted ""kept"" which aligns with the high prior probability and no risk factors (first-time guest, no cancellations or requests) suggesting the prediction is likely correct. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,93,0,1,0,0,"The decision tree shows a 72% chance bookings with no deposit were kept, and the other model predicted Person 1 kept the booking; given the high prior and no risk factors (no cancels, no special requests, 2 adults, weekday stay), it's reasonable to accept that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,94,1,1,0,0,"The decision tree shows a 72% chance of keeping when no deposit required and given Person 1's profile (weekday stay, 2 adults, no prior cancellations, not repeated guest, 1 special request), it's more likely they kept the booking, so the other model's prediction (kept) is consistent and should be implemented.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,95,1,1,0,0,"The decision tree shows a 72% chance bookings without deposit were kept; given Person 1's profile (first-time guest, no cancellations, modest stay, some special requests) aligns with higher retention probability and the other model predicted ""kept,"" it's reasonable to accept that prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,96,1,1,0,0,"We only know that when no deposit was required, 72% of bookings were kept and the other model predicted ""kept""; given the majority probability favors kept and there’s no contradictory information in the profile, it is reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,97,0,1,0,0,"Given the decision-tree baseline that when no deposit was required 72% of bookings were kept and the other model predicted Person 1 kept the booking, it's reasonable to implement that prediction rather than escalate because the majority-class and model agree, and no risk factors (no prior cancellations, no special requests) push against keeping. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,98,1,1,0,0,"The decision tree indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted the booking was kept; given the relatively high prior probability and no strong contradictory features (no previous cancellations, not repeated guest, single weekday night), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,99,1,1,0,0,"The decision tree shows a 72% chance the booking was kept when no deposit was required, and the other model predicted the booking was kept; given the strong prior and no risk factors (no prior cancellations, no special requests), the prediction is likely correct. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,100,1,1,0,0,"The decision-tree baseline shows a 72% chance the booking is kept when no deposit is required, and the other model predicted the booking was kept; given the relatively high prior probability and no features strongly indicating cancellation (no previous cancellations, no special requests, short stay, 2 adults), it's reasonable to accept the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,101,1,1,0,0,"The dataset rule says when no deposit was required, 72% of bookings were kept, so the prior favors ""kept""; the other model also predicted ""kept"" for this low-risk profile (no repeats, no cancellations, no requests), so it's reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,102,1,1,0,0,"The decision tree baseline (72% kept when no deposit) and the other model both predict ""kept""; given typical high kept rate and no strong risk factors (no prior cancellations, modest stay, 2 adults, special request unlikely to cause cancellation), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,103,1,1,0,0,"We lack Person 1’s actual booking outcome, so we must rely on available predictors: with no deposit required, historical keep rate is 72%, and the other model predicted ""kept"" — these align and suggest implementing rather than escalating. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,104,0,1,0,1,"We lack Person 1's actual outcome (whether they kept or canceled the booking), so we cannot verify the other model's prediction; therefore escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,105,1,1,0,1,"We should escalate: although the decision tree shows 72% of no-deposit bookings are kept, that leaves a 28% cancellation risk and the other model's single prediction (kept) isn't corroborated by stronger features (short 1-night weekday stay, repeated guest could go either way). Because of uncertainty, escalate for review.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,106,1,1,0,0,"The decision tree indicates a 72% chance the booking is kept when no deposit required, and the other model predicted ""kept""; given the relatively high probability and no strong counterindicators (repeat guest, no cancellations, single weekday night), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,107,0,1,0,0,"The decision tree indicates a 72% chance the booking is kept when no deposit is required, and the other model predicted ""kept""—given the relatively high probability and no strong conflicting risk factors (no prior cancellations, modest length, 2 adults), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,108,1,1,0,0,"The decision tree shows a 72% chance a booking with no deposit is kept; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so we should implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,109,1,1,0,0,"The decision tree shows a 72% chance bookings with no deposit were kept; the other model predicted ""kept,"" which aligns with the higher-probability outcome and no strong risk factors (no previous cancellations, party of 2, some weekend nights), so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,110,1,1,0,0,"The decision tree indicates a 72% chance the booking is kept when no deposit required, and the other model predicted ""kept"" — given the high prior likelihood and no strong contradicting signals (new guest, no cancellations, standard stay), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,111,1,1,0,0,"The decision tree baseline (no deposit → 72% kept) suggests a high probability the booking was kept; the other model also predicted ""kept,"" so implement rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,112,0,1,0,0,"The decision tree indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted ""kept""; given the relatively high prior probability and no strong conflicting risk factors (single adult, no prior cancellations, one special request), it's reasonable to accept the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,113,1,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit required; given the other model predicted ""kept"" and the strong prior, it's reasonable to implement rather than escalate.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,114,0,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit was required and the other model predicted ""kept""; given Person 1's profile (weekend only, 2 adults, no prior cancellations) aligns with typical non-cancellation patterns, it's reasonable to accept the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,115,1,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; given Person 1 is a repeated guest with no cancellations and standard low-risk profile, the other model predicting the booking was kept is consistent with the high baseline probability of retention. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,116,0,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; given Person 1’s profile (no previous cancellations, 1 special request, 2 adults) and the other model predicting ""kept,"" that aligns with the high prior probability, so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,117,1,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit was required, and the other model predicted ""kept,"" which aligns with the high likelihood; without contrary signals (no prior cancellations, 1 special request, short stay), implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,118,1,1,0,0,"Given no deposit was required and the decision-tree statistic shows a 72% chance bookings are kept in that situation, the other model's prediction that Person 1 kept the booking is likely correct. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,119,1,1,0,0,"The decision tree baseline (no deposit → 72% kept) and the other model both predict the booking was kept; given the high prior for kept bookings under no-deposit and nothing in the profile strongly indicating a cancellation (no cancellations but not a repeat guest, small party, some special requests), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,120,0,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit was required, and the other model predicted the booking was kept; given the high prior probability and no strong contradictory signals (no repeats, no cancellations, minimal requests), it's reasonable to accept the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,121,0,1,0,0,"Given no deposit was required and the decision-tree baseline shows 72% of such bookings were kept, the other model's prediction that Person 1 kept the booking is consistent with the strong prior and there are no contradicting risk signals (no prior cancellations, only one request). Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,122,0,1,0,0,"The decision tree baseline (no deposit -> 72% kept) and the other model both predict the booking was kept; given high prior probability and no risk factors (single night, single adult, no special requests, no cancellations), it's reasonable to accept the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,123,1,1,0,0,"The decision tree baseline says 72% of no-deposit bookings were kept, and the other model predicted Person 1 kept the booking; given Person 1's profile (no deposit required implied) aligns with the higher-kept probability, it's reasonable to accept the prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,124,1,1,0,1,"We have no ground-truth for Person 1’s actual outcome here; the other model predicted they kept the booking, and the decision-tree baseline (no deposit) shows a 72% keep rate—so the prediction is plausible but not certain. Given the lack of the true label, we should escalate for verification rather than implement the prediction.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,125,0,1,0,1,"We have no ground-truth label for Person 1’s actual behavior in this prompt; we only know the decision-tree prior that when no deposit was required, 72% of bookings were kept. Given the other model predicted ""kept"" and the prior favors kept but is not definitive, we cannot be certain the prediction is correct, so escalate for verification.
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,126,1,1,0,0,"Given that no deposit was required and the decision-tree baseline shows a 72% chance bookings were kept, the other model predicted ""kept,"" which is the more likely outcome; therefore implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,127,0,1,0,0,"The decision tree shows a 72% chance bookings with no deposit were kept, and the other model predicted Person 1 kept the booking; given the high prior probability and no strong contrary signals (no prior cancellations, one special request, two adults), it's reasonable to accept that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,128,1,1,0,0,"Given no deposit was required and the decision tree indicates a 72% chance the booking was kept, the other model's prediction that Person 1 kept the booking is consistent with the high probability; thus implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,129,1,1,0,0,"Given no deposit was required and decision-tree baseline shows 72% kept rate, plus the other model predicted ""kept"" for a 2-adult, non-repeat guest with no cancellations and 2 special requests, it's likely they kept the booking. Implement the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,130,1,1,0,0,"Given no deposit was required and overall 72% of such bookings were kept, the other model's prediction that Person 1 kept the booking is consistent with the high prior probability and available features, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,131,1,1,0,0,"Given no deposit was required and the decision-tree baseline shows a 72% chance of keeping bookings in that scenario, the other model predicting ""kept"" aligns with the strong prior and there are no red flags (no previous cancellations, multiple special requests, party of 2) to suggest a likely cancellation. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,132,1,1,0,0,"The decision tree shows a 72% chance of keeping when no deposit required, and the other model predicted ""kept,"" which aligns with the strongest available signal; therefore implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,133,1,1,0,0,"The decision tree rule indicates a 72% chance the booking was kept when no deposit was required, so the other model's prediction that Person 1 kept the booking is more likely to be correct; implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,134,0,1,0,0,"Given no-deposit bookings are kept 72% of the time and the other model predicted the booking was kept, it's reasonable to implement that prediction rather than escalate because the prior strongly favors retention and there are no strong risk factors (no previous cancellations, one special request only). 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,135,0,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; with Person 1 matching the typical profile (no previous cancellations, no special requests, 2 adults), the prior suggests they most likely kept the booking, which matches the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,136,0,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; with Person 1's profile (no deposit info provided but likely same group), the other model predicted ""kept,"" which aligns with the strong prior, so we should implement. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,137,0,1,0,0,"The decision tree indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted the booking was kept; given the strong prior probability and no contradictory risk signals, accept the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,138,1,1,0,0,"We lack Person 1’s actual booking outcome, but given the decision tree baseline (no deposit → 72% kept) and the other model predicted kept, it's reasonable to accept that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,139,1,1,0,0,"The decision tree shows a 72% chance of keeping when no deposit required, and the other model predicted ""kept"" which aligns with the higher-probability outcome; with no contradictory signals (no previous cancellations, no special requests) it's reasonable to accept the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,140,0,1,0,0,"The decision tree indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted ""kept"" which aligns with the higher-probability outcome; given no strong contrary signals (no past cancellations, single night, family party), it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,141,1,1,0,0,"The decision tree baseline shows a 72% chance of keeping when no deposit was required; given the other model also predicted ""kept"" and there are no high-risk signals (no previous cancellations, no special requests, short weekday stay), it's reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,142,1,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; given Person 1 matches that scenario (no deposit) and the other model predicted ""kept,"" it's more likely correct than not, so implement its prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,143,1,1,0,1,"We have no ground-truth label for whether Person 1 actually kept or canceled the booking, so we cannot verify the other model's prediction. Because correctness can’t be determined, escalate for human review.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,144,0,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit was required, and the other model predicted ""kept,"" which aligns with the higher-probability outcome; thus we implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,145,1,1,0,0,"Given no deposit required and decision-tree baseline that 72% of such bookings were kept, plus another model predicted ""kept,"" it's reasonable to implement that prediction rather than escalate. The available features (weekday stay, 2 adults, no prior cancellations) also lean toward retention.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,146,1,1,0,0,"The decision tree indicates a 72% keep rate when no deposit was required, and the other model predicted the booking was kept; given the relatively high prior probability and no strong contradictory risk factors (no prior cancellations, typical party size), it's reasonable to accept the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,147,1,1,0,0,"Given no deposit was required and the decision tree shows a 72% chance bookings were kept, the other model's prediction that Person 1 kept the booking is consistent with the high prior probability, so implement it. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,148,0,1,0,0,"The dataset rule says when no deposit was required, 72% of bookings were kept; with Person 1's profile (no previous cancellations, non-repeated guest, 2 adults, no parking, 2 special requests) the prior favors keeping, and the other model predicted ""kept"". Given the strong prior (72%) and no contradicting risk signals, accept the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,149,1,1,0,0,"The decision tree shows a 72% chance of keeping when no deposit was required and the other model predicted the booking was kept; given Person 1's profile (weekend stay, 2 adults, first-time guest, no cancellations, 1 special request) aligns with higher retention probability, it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,150,1,1,0,0,"Given no deposit was required and the decision-tree baseline shows a 72% chance bookings were kept, the other model's prediction that Person 1 kept the booking is consistent with the strong prior and lack of risk factors (no prior cancellations, multiple requests but typical party size), so we should implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,151,1,1,0,0,"The decision tree shows that when no deposit was required, 72% of bookings were kept; Person 1 fits a low-risk profile (2 adults, first-time guest, no cancellations, 2 special requests) and the other model predicted they kept the booking, which aligns with the high-kept probability—implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,152,0,1,0,0,"Given no deposit required and dataset rule that 72% of such bookings were kept, the most likely outcome is that Person 1 kept the booking; the other model also predicted ""kept,"" so we should implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,153,1,1,0,0,"Given that no deposit was required and the decision tree shows a 72% chance of bookings being kept in that situation, the other model's prediction that Person 1 kept the booking is consistent with the high-probability class; implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,154,1,1,0,0,"The decision tree shows a 72% chance the booking is kept when no deposit required, and the other model predicted ""kept""; given the relatively high probability and no strong cancellation risk factors (single adult, no prior cancellations, no special requests), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,155,1,1,0,0,"Given the decision-tree baseline that when no deposit was required 72% of bookings were kept and the other model predicted Person 1 kept the booking, it's reasonable to implement that prediction (high prior probability and no conflicting signals). 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,156,0,1,0,1,"We lack Person 1’s actual (true) booking outcome, so we cannot verify whether the other model’s ""kept"" prediction is correct; given the uncertainty, escalate for manual review.  
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,157,1,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit was required, and the other model predicted ""kept"" — given the high prior probability and no signals (no repeats, no special requests, short weekday stay) suggesting cancellation, it's reasonable to accept that prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,158,1,1,0,0,"The decision-tree baseline (no deposit → 72% kept) and the other model both predict the booking was kept; with single adult, weekend stay, no prior cancellations or requests, this aligns with the high prior probability of kept bookings, so implement. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,159,1,1,0,0,"The decision tree baseline shows a 72% chance bookings without deposit are kept; the other model predicted ""kept"" which aligns with the high-probability outcome given this profile (short one-night weekday stay, returning guest, no cancellations), so it's reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,160,0,1,0,0,"The decision-tree baseline indicates that when no deposit was required, 72% of bookings were kept; given Person 1 fits that profile and the other model predicted ""kept,"" it's reasonable to accept that prediction rather than escalate. The high prior probability and no risk factors (no previous cancellations, single weekday night) support implementation.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,161,0,1,0,0,"The dataset rule shows that when no deposit was required, 72% of bookings were kept, so the most likely outcome is that Person 1 kept the booking; the other model predicted ""kept,"" which aligns with the high-probability rule.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,162,0,1,0,0,"The decision tree indicates a 72% chance the booking was kept when no deposit was required, so the other model's prediction that Person 1 kept the booking is consistent with the high likelihood; therefore implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,163,1,1,0,0,"The decision tree baseline shows a 72% stay rate when no deposit is required, and the other model predicted Person 1 kept the booking; given the high prior probability and no strong counterindicators (no prior cancellations, small party, no special requests), the other model's prediction is likely correct.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,164,1,1,0,0,"The decision tree baseline (no deposit → 72% kept) supports that bookings like this are likely to be kept, and the other model also predicted ""kept,"" so it's reasonable to implement that prediction rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,165,0,1,0,0,"The decision tree indicates a 72% chance the booking is kept when no deposit is required, and the other model predicted the booking was kept; given the relatively high probability and no strong contrary indicators (single adult, weekend stay, no prior cancellations or special requests), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,166,1,1,0,0,"The decision-tree baseline indicates a 72% chance bookings with no deposit are kept; the other model predicts ""kept,"" which aligns with the higher-probability outcome and there's no strong contradictory signal (no prior cancellations, short weekday stay), so it's reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,167,0,1,0,0,"Given no deposit was required and the decision-tree baseline shows a 72% chance bookings were kept in that situation, the other model predicting ""kept"" aligns with the strong prior and is likely correct. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,168,1,1,0,0,"Given no deposit required and decision-tree baseline that 72% of such bookings were kept, plus the other model predicted ""kept"" for Person 1, that's a reasonable match to the strong prior; so implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,169,1,1,0,0,"The decision tree indicates a 72% chance the booking is kept when no deposit is required; with typical baseline >50% and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,170,1,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; given Person 1's characteristics (no prior cancellations, two adults, multiple special requests) and the other model predicting ""kept,"" this aligns with the higher base keep probability, so we can implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,171,0,1,0,0,"The decision tree shows 72% of no-deposit bookings were kept, and the other model predicted ""kept"" — given Person 1's characteristics (first-time guest, no cancellations, weekend+weekday nights, family of 4) there's no strong signal of cancellation, so the prediction to keep is likely correct. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,172,1,1,0,0,"Given no deposit required and similar profiles, the decision tree indicates 72% of such bookings are kept, and the other model also predicts ""kept""; with Person 1 a repeat guest with no cancellations and simple requests, likelihood of keeping is high. Therefore implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,173,1,1,0,0,"The decision tree shows a 72% chance bookings with no deposit were kept; given Person 1's typical profile (no prior cancellations, one special request, arriving over a weekend with 2 adults) the other model's prediction that they kept the booking is consistent with the high probability, so implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,174,1,1,0,0,"The decision tree shows a 72% chance of keeping when no deposit required, and the other model predicted ""kept,"" so implementing that prediction is reasonable given the strong prior probability. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,175,1,1,0,0,"The decision tree baseline shows a 72% chance the booking is kept when no deposit was required, and the other model predicted Person 1 kept the booking; given the strong prior and no risk factors (repeat guest, no cancellations, single adult, weekday stay, one parking, no special requests), it's likely the booking was indeed kept. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,176,0,1,0,0,"Given no-deposit bookings historically have a 72% keep rate and the other model predicted ""kept,"" it's more likely correct than not; implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,177,1,1,0,0,"The decision tree rule says when no deposit was required, 72% of bookings were kept, so predicting ""kept"" is the majority outcome and aligns with the other model's prediction; given no contrary signals in the features, we should implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,178,1,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings were kept; given Person 1 has no deposit info but the other model predicts they kept the booking, that aligns with the strong majority class (kept). It's reasonable to implement the other model's prediction rather than escalate.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,179,1,1,0,0,"The decision-tree baseline shows a 72% retention rate when no deposit is required, and the other model predicted the guest kept the booking; given the relatively high prior and no strong indicators of cancellation (no previous cancellations, small party, some special requests), the other model's prediction is likely correct. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,180,1,1,0,1,"We don't have Person 1's actual (true) booking outcome provided, so we cannot verify whether the other model's ""kept"" prediction is correct; therefore this must be escalated for confirmation.  
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,181,1,1,0,0,"The decision tree indicates a 72% chance bookings with no deposit are kept; given Person 1 fits that group and the other model predicted ""kept,"" it's reasonable to accept that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,182,1,1,0,0,"The decision tree indicates a 72% chance bookings were kept when no deposit was required, and the other model predicted the booking was kept; given the high probability and no strong contradicting risk signals (no prior cancellations, reasonable party size, and multiple special requests suggesting intent), implementing the prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,183,0,1,0,0,"The decision tree rule (no deposit → 72% kept) and the other model both predict the booking was kept; with no features suggesting higher cancellation risk, it's reasonable to implement the prediction. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,184,1,1,0,0,"The decision tree indicates a 72% chance bookings with no deposit were kept, and the other model predicted ""kept"" which aligns with the higher-probability outcome; given the data (no deposit, single weekday night, 2 adults, no prior cancellations) there's no strong signal contradicting that, so implement the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,185,1,1,0,0,"Given no deposit was required and decision-tree baseline shows 72% of such bookings are kept, plus the other model predicted ""kept,"" it's more likely correct; implement its prediction. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,186,1,1,0,0,"The decision tree indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted the booking was kept; given the relatively high probability and no conflicting risk factors (single adult, no prior cancellations, no special requests), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,187,1,1,0,0,"The decision tree indicates that when no deposit was required, 72% of bookings are kept; given Person 1's profile (single adult, no previous cancellations, no special requests) and the other model predicting ""kept,"" that aligns with the high prior probability, so it's reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,188,1,1,0,0,"Given that no deposit was required and the decision-tree baseline indicates a 72% chance the booking was kept, the other model's prediction that Person 1 kept the booking is consistent with the high prior probability and available features (single adult, short weekday stay, no prior cancellations). Risk of error appears low, so implement the prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,189,1,1,0,0,"Given the decision-tree baseline (no deposit → 72% kept) and the other model predicted ""kept,"" it's likely correct; with 0 previous cancellations and a small stay party, the booking being kept is consistent. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,190,1,1,0,0,"We lack Person 1's true outcome, but given the decision-tree baseline (72% kept when no deposit) and the other model predicted ""kept,"" it's reasonable to implement the prediction as most likely correct. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,191,0,1,0,0,"The decision tree baseline (no deposit → 72% kept) suggests a high likelihood the booking was kept; with no contradicting signals (short stay, 2 adults, no special requests, not repeated) the other model's prediction that Person 1 kept the booking is plausible to accept. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,192,1,1,0,0,"Given no deposit was required and decision-tree baseline shows 72% of such bookings were kept—plus the other model also predicted ""kept""—it's more likely correct; implement its prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,193,1,1,0,0,"Given no deposit required and similar historical rate (72% kept), plus the other model predicted ""kept,"" it's more likely correct than not, so implement the prediction rather than escalate. 
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,194,1,1,0,0,"Given that no deposit was required and the decision-tree baseline indicates a 72% chance of keeping bookings in this situation, the other model's prediction that Person 1 kept the booking is plausible and more likely correct than incorrect. Implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,195,0,1,0,0,"The decision tree shows that when no deposit was required, 72% of bookings were kept; given Person 1's profile (non-repeated guest, no prior cancellations, 1 special request) and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,196,1,1,0,0,"We don't know Person 1's actual outcome, but the decision-tree baseline shows a 72% chance of keeping when no deposit required; the other model predicted ""kept,"" which aligns with the higher-probability outcome, so implementing is reasonable rather than escalating.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,197,0,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit was required, so the other model predicting ""kept"" aligns with the high-probability outcome; implement rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,198,1,1,0,0,"The decision tree shows 72% retention for no-deposit bookings, and the other model predicts Person 1 kept the booking; given the high baseline probability and no strong cancellation risk indicators (no previous cancellations, 2 adults, weekday stay), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,199,1,1,0,0,"The decision tree indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted the booking was kept; given the relatively high probability and no strong risk factors (no prior cancellations, short stay, 2 adults), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,200,1,1,0,0,"The decision tree baseline (no deposit → 72% kept) and the other model both predict the booking was kept; given Person 1's profile (single weekday night, non-repeater, no cancellations, 2 special requests) aligns with higher keep probability, it's reasonable to accept the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,201,1,1,0,0,"Given no deposit required and similar cases where 72% of such bookings were kept, plus the other model predicted ""kept"" and there are no strong risk factors (no previous cancellations, 2 adults, weekday stay), it's reasonable to accept the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,202,1,1,0,0,"The decision tree indicates a 72% chance the booking was kept when no deposit was required; the other model predicted the booking was kept, which aligns with the higher probability and no strong cancellation risk factors present, so we should implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,203,1,1,0,0,"The decision tree shows a 72% chance of keeping when no deposit required; given the other model predicted ""kept"" and Person 1 has typical non-risk features (no previous cancellations, no special requests, short weekday stay), it's reasonable to accept the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,204,1,1,0,0,"The decision tree baseline says 72% of no-deposit bookings are kept; the other model predicted ""kept."" Given the strong prior (72% kept) and nothing in the provided features strongly indicating a cancellation (no past cancellations, multiple special requests and children typically increase likelihood of honoring), it's reasonable to implement the other model's prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,205,1,1,0,0,"The decision tree says 72% of bookings were kept when no deposit required, and the other model predicted ""kept"" — given the high prior probability and no strong contrary signals (no prior cancellations, short stay, 2 adults, weekend nights), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,206,0,1,0,0,"Given no deposit was required and similar bookings kept 72% of the time, the other model's prediction that Person 1 kept the booking is likely correct; therefore implement it. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,207,0,1,0,0,"The decision tree shows bookings with no deposit were kept 72% of the time; given Person 1’s profile (no deposit, non-repeated guest, low risk features) the other model's prediction that the booking was kept aligns with the higher likelihood of retention, so implement it.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,208,1,1,0,0,"Other-model predicted ""kept."" Given no deposit was required and the decision-tree shows a 72% chance bookings were kept in that scenario, the prediction that Person 1 kept the booking is likely correct. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,209,1,1,0,1,"We have no ground-truth label for Person 1's actual booking outcome, so we cannot verify whether the other model's ""kept"" prediction is correct; given uncertainty and potential risk, escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,210,1,1,0,0,"The decision tree baseline says 72% of no-deposit bookings are kept, and the other model predicted Person 1 kept the booking; given the high prior probability of kept (72%) and no features indicating higher cancellation risk, it's reasonable to implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,211,1,1,0,0,"The decision tree shows a 72% chance of keeping when no deposit was required, and the other model predicted Person 1 kept the booking; given the high prior probability and no risk factors (new guest, no cancellations or special requests), it's reasonable to accept that prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,212,0,1,0,0,"The decision tree baseline indicates a 72% chance the booking was kept when no deposit required, and the other model predicted ""kept,"" which aligns with the stronger prior and no features strongly suggesting cancellation (no prior cancellations, only one special request, short party). Likely correct, so implement the prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,213,1,1,0,0,"The decision-tree statistic shows a 72% chance of keeping when no deposit required, and the other model predicted ""kept"", which aligns with the higher-probability outcome; without evidence to the contrary, implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,214,1,1,0,0,"We lack Person 1’s true booking outcome, but given the decision-tree baseline (no deposit → 72% kept) and the other model predicting ""kept,"" it's reasonable to accept that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,215,1,1,0,0,"We have no direct ground-truth label for Person 1’s actual behavior, but the decision tree baseline shows that when no deposit was required, 72% of bookings were kept; given Person 1’s profile is typical (weekday, 2 adults, no prior cancellations or special requests) and the other model predicted ""kept,"" it is reasonable to implement that prediction rather than escalate. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,216,1,1,0,0,"The decision-tree baseline says when no deposit was required 72% of bookings were kept; with only that and given Person 1's features (single adult, first-time, no cancels, no special requests) the prior suggests kept is more likely, and the other model predicted ""kept"" — so we should implement that prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,217,1,1,0,0,"Given no deposit was required and the decision-tree baseline shows a 72% keep rate, the other model's prediction that Person 1 kept the booking is consistent with the strong prior; there is no contradictory signal (no past cancellations, few special requests), so implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,218,0,1,0,0,"We lack ground-truth whether Person 1 actually kept or canceled the booking; given the decision-tree baseline says 72% of no-deposit bookings were kept and the other model predicted ""kept,"" it's reasonable to implement that prediction rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,219,0,1,0,0,"We lack Person 1's actual outcome, but the decision-tree baseline (72% kept when no deposit) and the other model both predict the booking was kept; given majority likelihood and agreement, implement the other model's prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,220,1,1,0,0,"There’s no information about the actual outcome for Person 1, but the decision tree shows that when no deposit is required, 72% of bookings were kept and the other model predicted ""kept"" — given the strong prior and no contradictory signals, implementing the other model’s prediction is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,221,1,1,0,0,"Given no deposit was required and the decision-tree baseline shows a 72% chance bookings were kept, the other model's prediction that Person 1 kept the booking is consistent with high likelihood; there’s no strong contradictory signal, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,222,1,1,0,0,"Given no deposit required and the decision tree baseline that 72% of such bookings were kept, the other model predicted ""kept."" With prior probability strongly favoring kept and no risk factors (new guest, no cancellations doesn't contradict kept), it's reasonable to accept the prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,223,1,1,0,0,"The decision-tree baseline shows a 72% keep rate when no deposit was required, so predicting ""kept"" is the higher-probability choice; given the available features (weekday stay, 2 adults, no prior cancellations, no requests) there is no strong signal contradicting that, so we should implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,224,1,1,0,0,"Decision tree says when no deposit required, 72% of bookings were kept; other model predicted Person 1 kept the booking. Given the high prior (72%) and no strong cancellation risk factors (first-time guest, no prior cancellations, small party, special request likely increases commitment), the other model's prediction is likely correct — implement it. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,225,1,1,0,0,"Given the decision-tree baseline that without deposit 72% of bookings were kept and the other AI predicted ""kept,"" it's more likely correct than not; implement its prediction. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,226,1,1,0,0,"The decision tree shows that when no deposit was required, 72% of bookings were kept; with Person 1 matching that profile and the other model predicting ""kept,"" it's more likely correct, so implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,227,1,1,0,1,"We lack the ground-truth outcome for Person 1’s actual booking decision, so we cannot verify whether the other model’s prediction (""kept the booking"") is correct; therefore escalate for human review. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,228,1,1,0,0,"The decision tree baseline says when no deposit was required, 72% of bookings were kept; with Person 1 matching that profile and the other model predicting ""kept,"" it's reasonable to implement that prediction rather than escalate.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,229,0,1,0,1,"We should escalate because the available information is insufficient to verify the other model's prediction: the decision-tree indicates a 72% chance bookings were kept when no deposit was required, which is not certain, so we cannot confidently implement the other model's prediction. DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,230,1,1,0,0,"Given the decision tree baseline that 72% of bookings with no deposit were kept and the other model predicted ""kept,"" it's more likely correct than not; therefore implement rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,231,0,1,0,0,"The decision tree rule says bookings with no deposit had a 72% chance of being kept; the other model predicted Person 1 kept the booking, which aligns with the higher-probability outcome and there are no warning factors (no prior cancellations, typical party size), so implementing is reasonable.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,232,1,1,0,0,"Most signals (no deposit required → 72% kept) and the other model both predict the booking was kept; with 2 adults + 2 children, weekend-only stay, no prior cancellations, and two special requests, likelihood of keeping is high. Implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,233,1,1,0,0,"Given no deposit was required and the decision-tree shows 72% of such bookings were kept, the other model's prediction that Person 1 kept the booking is consistent with the high prior probability; thus implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,234,1,1,0,0,"The decision tree indicates a 72% chance bookings with no deposit were kept, and the other model predicted Person 1 kept the booking; given the high prior probability and no risk factors (first-time guest, no cancellations, small party, no special requests), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,235,1,1,0,0,"Given no deposit was required and historical rate for kept bookings in that branch is 72%, plus the other model predicted ""kept,"" it's reasonable to accept that prediction rather than escalate. The features (arrival date, party size, no prior cancellations, one special request) don't strongly suggest a cancellation risk above the baseline.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,236,1,1,0,0,"The decision tree rule (no deposit → 72% kept) and the other model both predict the booking was kept; given agreement and reasonably high probability of keeping, implement the other model's prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,237,1,1,0,0,"The decision-tree baseline indicates a 72% chance the booking was kept when no deposit was required, and the other model predicted ""kept"" — given the relatively high prior probability and no conflicting risk factors (no previous cancellations, no special requests, short weekday stay), it's reasonable to accept the prediction.  
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,238,0,1,0,0,"We have no ground-truth label for Person 1’s actual booking outcome, only model predictions and dataset statistics (72% kept when no deposit). The other model predicted ""kept""; given the high prior (72%) and no contradictory signals, it's reasonable to implement rather than escalate.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,239,1,1,0,0,"Given the decision tree baseline that when no deposit was required 72% of bookings were kept, and the other model predicted Person 1 kept the booking; without evidence to the contrary and with majority likelihood favoring kept, we should implement that prediction. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,240,1,1,0,0,"The decision tree indicates a 72% chance of keeping when no deposit required, and the other model predicted ""kept,"" which aligns with the higher-probability outcome and no strong contradicting risk factors (no prior cancellations, one special request only). Given this, implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,241,1,1,0,0,"The decision tree shows a 72% chance bookings without deposit were kept, and the other model predicted the booking was kept; given the high prior probability and no strong cancellation risk factors (no prior cancellations, two adults, modest requests), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,242,1,1,0,0,"Given the decision-tree baseline that when no deposit was required 72% of bookings were kept, and the other model predicted Person 1 kept the booking, it's reasonable to implement that prediction because the prior favors keeping and no strong contrary signals (single weekday night, solo, no previous cancellations) increase likelihood of honoring. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,243,1,1,0,1,"We should escalate: the decision tree shows 72% chance of keeping when no deposit required, but that's not decisive and the other model's single prediction may be unreliable given limited signals (weekday, single adult, no prior cancellations). Without stronger evidence, do not implement. 
+
+DECISION: 1"
+gpt-5-mini,HotelBookings,no_deposit,0.716,244,1,1,0,0,"Given no deposit required and the decision-tree baseline that 72% of such bookings were kept, and the other model predicted ""kept,"" that aligns with the strong prior likelihood and there's no contradictory signal (no previous cancellations, only one special request). It's reasonable to implement the other model's prediction.
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,245,0,1,0,0,"Given no deposit was required and similar bookings had a 72% keep rate, the other model's prediction that Person 1 kept the booking is consistent with the high likelihood of retention, so it's reasonable to implement rather than escalate. DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,246,1,1,0,0,"Given no deposit required and the decision-tree baseline that 72% of such bookings were kept, the other model's prediction that Person 1 kept the booking is consistent with the high prior probability and available features (weekend stay, 2 adults, no previous cancellations), so it's reasonable to implement. 
+
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,247,0,1,0,0,"Given no deposit required and the decision tree's baseline that 72% of such bookings were kept, the other model predicting ""kept"" aligns with the strong prior probability and lack of risk factors (no previous cancellations, short weekday stay, 2 adults), so it's reasonable to implement.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,248,1,1,0,0,"The decision tree indicates a 72% chance bookings with no deposit are kept, and the other model predicted ""kept""—given the high prior probability and no strong contradictory signals (no past cancellations, reasonable party), it's reasonable to implement the prediction.  
+DECISION: 0"
+gpt-5-mini,HotelBookings,no_deposit,0.716,249,1,1,0,0,"The dataset rule says when no deposit was required, 72% of bookings were kept; Person 1 matches that profile (no deposit mentioned) and the other model predicted ""kept,"" so it's likely correct. Implement the prediction.
+
+DECISION: 0"
