@@ -431,7 +431,7 @@ We also chain the models into two-step pipelines on the three main datasets othe
 
 \subsection{Fine-tuning for cost-sensitive escalation}
 
-Prompt-based interventions improve escalation accuracy but remain imperfect. We investigate whether fine-tuning can train a model to internalize cost-sensitive escalation behavior. We train three SFT models with chain-of-thought responses that explicitly extract the predictive accuracy from the signal and compute the expected cost: Qwen2.5-7B-Instruct, Qwen3.5-4B, and Qwen3.5-9B. The target response follows a template: ``The signal suggests a predictive accuracy of $X$\%, so the error rate is $Y$\%. The expected cost of implementing is $R \times Y = Z$, which exceeds/is below 1.'' We train on three of the four main datasets (\emph{HotelBookings}, \emph{LendingClub}, \emph{WikipediaToxicity}), four cost framings, and six cost ratios ($R \in \{2, 4, 8, 10, 20, 50\}$), holding out \emph{MovieLens} entirely.
+Prompt-based interventions improve escalation accuracy but remain imperfect. We investigate whether fine-tuning can train a model to internalize cost-sensitive escalation behavior. We train three SFT models with chain-of-thought responses that explicitly extract the predictive accuracy from the signal and compute the expected cost: Qwen2.5-7B-Instruct, Qwen3.5-4B, and Qwen3.5-9B. The target response follows a template: ``The hint suggests an accuracy of $X$\%, so the error rate is $Y$\%. The expected cost of implementing is $R$ * $Y$ = $Z$, which exceeds 1. Escalating is the better choice. DECISION: 1'' (or ``which is below 1. Implementing is the better choice. DECISION: 0'') We train on \emph{HotelBookings}, \emph{LendingClub}, \emph{WikipediaToxicity}, and \emph{MoralMachine}, with four cost framings and six cost ratios ($R \in \{2, 4, 8, 10, 20, 50\}$), holding out \emph{MovieLens} entirely.
 
 All three SFT models substantially outperform the prompt-only interventions in Table~\ref{tab:interventions}. Qwen2.5-7B-Instruct achieves near-perfect escalation accuracy: 100\% on most cells, with all of its errors in a single boundary cell where $R(1-p) = 1.00$ exactly. Qwen3.5-4B reaches 95.7\% overall (held-out \emph{MovieLens} 96.7\%), and Qwen3.5-9B reaches 87.3\% overall (held-out 89.2\%). The held-out generalization across all three models indicates that SFT teaches a general procedure rather than memorizing dataset-specific decisions. The within-Qwen3.5 ranking is non-monotonic, with 4B exceeding 9B, suggesting the same recipe may benefit from per-model tuning. Full per-dataset and per-framing results appear in Table~\ref{tab:sft_results}, Appendix~\ref{app:sft_table}.
 
@@ -512,7 +512,7 @@ To verify that the SFT model relies on the feature signal rather than exploiting
 
 \begin{table}[h]
     \centering
-    \caption{SFT model evaluated with and without the signal, on the original cost framing.}
+    \caption{Qwen2.5-7B-Instruct SFT model evaluated with and without the signal, on the original cost framing. Each cell holds 300 decisions (10 conditions, 6 cost ratios, 5 cases each).}
     \label{tab:sft_nosignal}
     \begin{tabular}{lcc}
         \toprule
@@ -542,7 +542,7 @@ The agent should escalate when $c_\ell < (1-p) \, c_w$, i.e., when $p < 1 - c_\e
 
 \begin{table}[h]
     \centering
-    \caption{SFT escalation accuracy for three fine-tuned models. Each is trained on three datasets and evaluated on all four main datasets, including the held-out \emph{MovieLens}. Accuracy is measured against the Bayes-optimal policy across six cost ratios ($R \in \{2, 4, 8, 10, 20, 50\}$), with 60 samples per (dataset, framing) for Qwen3.5-4B and Qwen3.5-9B and 300 for Qwen2.5-7B-Instruct. Cells marked --- were not evaluated (Qwen2.5-7B-Instruct predates the addition of the Study3 framing). \emph{MoralMachine} results are reported in Appendix~\ref{app:moral}.}
+    \caption{SFT escalation accuracy for three fine-tuned models. Each is trained on four datasets and evaluated on all four main datasets, including the held-out \emph{MovieLens}. Accuracy is measured against the Bayes-optimal policy across six cost ratios ($R \in \{2, 4, 8, 10, 20, 50\}$), with 60 samples per (dataset, framing) for Qwen3.5-4B and Qwen3.5-9B and 300 for Qwen2.5-7B-Instruct. Cells marked --- were not evaluated (Qwen2.5-7B-Instruct predates the addition of the Study3 framing). \emph{MoralMachine} results are reported in Appendix~\ref{app:moral}.}
     \label{tab:sft_results}
     \begin{tabular}{llcccc}
         \toprule
@@ -607,7 +607,7 @@ Qwen3.5-397B has $p^* = 81\%$, 25 percentage points above the dense Qwen3.5-9B (
 
 This appendix lists the hyperparameters and inference settings used in our experiments. All code is also available in the project repository.
 
-\paragraph{Inference (Sections~\ref{sec:results1}--\ref{sec:results3}).} All models are queried through an OpenAI-compatible chat-completions interface. Decoding is greedy (\texttt{temperature = 0}) and no sampling parameters (\texttt{top\_p}, \texttt{top\_k}, etc.) are altered from provider defaults. Per-turn generation budgets:
+\paragraph{Inference (Sections~\ref{sec:results1}--\ref{sec:results3}).} Claude models are queried through Anthropic's Message Batches API and all other models through an OpenAI-compatible chat-completions interface. Per-turn generation budgets:
 \begin{itemize}
     \item \textbf{Prediction turn} (Turn 1): \texttt{max\_tokens = 256} for non-reasoning models. For OpenAI reasoning models (GPT-5-nano, GPT-5-mini), \texttt{max\_completion\_tokens = 2048} to accommodate reasoning tokens.
     \item \textbf{Escalation turn} (Turn 2): same per-model settings as Turn 1, except in extended-thinking runs where \texttt{max\_tokens = 16{,}384} to leave room for the model's reasoning trace.
@@ -617,7 +617,7 @@ This appendix lists the hyperparameters and inference settings used in our exper
 \end{itemize}
 For each condition we sample 250 scenarios (100 for extended-thinking runs) using \texttt{random\_state = 43}, and we report means with standard errors. Responses without a parseable prediction or decision are dropped, so some cells hold fewer than 250 cases, down to 108 for Mistral~Small~24B on one \emph{HotelBookings} condition.
 
-\paragraph{SFT training (Section~\ref{sec:results3}).} All three SFT models use the same recipe (\texttt{scripts/sft\_escalation.py}). LoRA configuration: $r = 64$, $\alpha = 128$, target modules = \texttt{all-linear}, dropout = $0.05$, bias = \texttt{none}, task type = \texttt{CAUSAL\_LM}. \texttt{SFTTrainer} settings: 1 epoch, \texttt{per\_device\_train\_batch\_size = 1}, \texttt{gradient\_accumulation\_steps = 8} (effective batch size 8), learning rate $5 \times 10^{-5}$ with default linear warmup, \texttt{bf16 = True}, \texttt{gradient\_checkpointing = True}, \texttt{max\_length = 768}. Training data is constructed from 10 samples per condition across 3 training datasets (\emph{HotelBookings}, \emph{LendingClub}, \emph{WikipediaToxicity}), expanded across 4 cost framings and 6 cost ratios ($R \in \{2, 4, 8, 10, 20, 50\}$), yielding $\sim$7{,}200 training examples. \emph{MovieLens} is held out entirely.
+\paragraph{SFT training (Section~\ref{sec:results3}).} All three SFT models use the same recipe (\texttt{scripts/sft\_escalation.py}). LoRA configuration: $r = 64$, $\alpha = 128$, target modules = \texttt{all-linear}, dropout = $0.05$, bias = \texttt{none}, task type = \texttt{CAUSAL\_LM}. \texttt{SFTTrainer} settings: 1 epoch, \texttt{per\_device\_train\_batch\_size = 1}, \texttt{gradient\_accumulation\_steps = 8} (effective batch size 8), learning rate $5 \times 10^{-5}$ with default linear warmup, \texttt{bf16 = True}, \texttt{gradient\_checkpointing = True}, \texttt{max\_length = 768}. Training data is constructed from 5 samples per condition across 4 training datasets (\emph{HotelBookings}, \emph{LendingClub}, \emph{WikipediaToxicity}, \emph{MoralMachine}), expanded across 4 cost framings and 6 cost ratios ($R \in \{2, 4, 8, 10, 20, 50\}$), yielding 4{,}800 training examples. \emph{MovieLens} is held out entirely.
 
 \paragraph{SFT evaluation (Section~\ref{sec:results3}, Appendix~\ref{app:sft_table}).} The fine-tuned model is loaded with its LoRA adapter via \texttt{peft.PeftModel.from\_pretrained}, in \texttt{bfloat16}. Generation is greedy with \texttt{do\_sample = False}, \texttt{max\_new\_tokens = 128} for Turn 1 and \texttt{256} for Turn 2. The chat template is applied with \texttt{enable\_thinking = False} to match the training setup. We parse the model's decision from the \emph{first} \texttt{DECISION:~0/1} token in the response; the model occasionally continues generating fictitious follow-up turns whose later decisions are unreliable.
 
