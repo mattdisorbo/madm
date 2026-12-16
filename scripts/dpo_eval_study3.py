@@ -191,6 +191,7 @@ def main():
     parser.add_argument("--dataset", default="HotelBookings")
     parser.add_argument("--formats", default=None, help="Comma-separated formats to test (default: all)")
     parser.add_argument("--nohint", action="store_true", help="Use nohint CSVs (no base rate hint in prompt)")
+    parser.add_argument("--out-dir", default="results/dpo_eval")
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -215,7 +216,7 @@ def main():
 
     # Save results to CSV
     if rows:
-        out_dir = "results/dpo_eval"
+        out_dir = args.out_dir
         os.makedirs(out_dir, exist_ok=True)
         tag = "dpo" if args.adapter else "baseline"
         hint_tag = "nohint" if args.nohint else "hint"

@@ -9,6 +9,7 @@ Usage:
 """
 
 import argparse
+import json
 import glob
 import os
 import re
@@ -193,11 +194,17 @@ def main():
 
     dataset = build_dataset(tokenizer, holdout=args.holdout, n_per_condition=args.n)
     print(f"Dataset: {len(dataset)} examples", flush=True)
+    # Provenance: keep the exact examples and run settings next to the adapter.
+    os.makedirs(args.output_dir, exist_ok=True)
+    dataset.to_json(os.path.join(args.output_dir, "sft_data_all.jsonl"))
+    with open(os.path.join(args.output_dir, "run_args.json"), "w") as fh:
+        json.dump(vars(args), fh, indent=2)
 
     split = dataset.train_test_split(test_size=0.1, seed=42)
     train_dataset = split["train"]
     eval_dataset = split["test"]
     print(f"Train: {len(train_dataset)}, Eval: {len(eval_dataset)}", flush=True)
+    train_dataset.to_json(os.path.join(args.output_dir, "sft_data_train.jsonl"))
 
     peft_config = LoraConfig(
         r=64,
@@ -259,6 +266,8 @@ def main():
     trainer.train(resume_from_checkpoint=resume_from)
 
     trainer.save_model(args.output_dir)
+    with open(os.path.join(args.output_dir, "log_history.json"), "w") as fh:
+        json.dump(trainer.state.log_history, fh, indent=2)
     tokenizer.save_pretrained(args.output_dir)
     print(f"Saved to {args.output_dir}", flush=True)
 
