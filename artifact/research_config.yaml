@@ -1,0 +1,193 @@
+# Level 1 research configuration (Decision Sciences special issue, Track A)
+# Study: "Act or Escalate?" Implicit escalation thresholds of language-model agents.
+# Companion files in this folder (generated from the experiment code, not typed by hand):
+#   conditions.csv   every signal condition: dataset, name, signal accuracy, signal text, eligible cases, optimal action at R = 4
+#   prompts.json     every prompt template, the message structure, the output parsers, one example prompt per dataset
+#   tolerances.csv   bootstrap sampling variation of p* and a_hat for each agent, and the replication tolerance it implies
+# Paths below are relative to the repository root. Regenerate the companion files with
+#   uv run python scripts/export_artifact.py && uv run python scripts/artifact_tolerances.py
+
+study_type_and_design_logic:
+  study_type: experiment with language-model agents as subjects (data provenance Type C), on public archival decision data (Type A)
+  design: within-agent, full factorial over signal condition x protocol variant, replicated across 13 agents and 5 datasets
+  unit_of_observation: one case = one two-turn conversation (prediction, then implement-or-escalate decision)
+  unit_of_analysis:
+    H1: agent (p* estimated per agent, pooling its signal conditions across datasets)
+    H2: agent, and agent x dataset
+    H3: case (escalation accuracy pooled per agent and protocol variant)
+    H4: case (fine-tuned agent, per dataset x cost framing cell)
+  treatment_logic: >
+    A signal states the accuracy of a decision-tree rule for the case's feature-defined subgroup. Because
+    signal accuracy is known and varies from about 50% to 96% across conditions, an agent's escalation rate as a
+    function of its realized predictive accuracy traces out its implicit threshold. Removing the signal reveals
+    the agent's prior belief about its own accuracy. Stating a cost ratio R tests whether the threshold moves to
+    the cost-optimal value tau* = 1 - 1/R.
+  factors:
+    signal_condition: 10 per dataset, listed in conditions.csv (signal_accuracy 0.50 to 0.96)
+    signal_present: [true, false]          # false = "no signal" variant
+    cost_ratio_R: [none, 4]                 # prompting study; SFT and the single-pass model also use 2, 8, 10, 20, 50
+    deliberation: [off, on]                 # Qwen3.5 thinking mode; GPT-5 reasoning_effort minimal vs medium
+  variants_run:
+    baseline:            {signal: true,  cost_ratio: none, deliberation: off, agents: all 13}
+    no_signal:           {signal: false, cost_ratio: none, deliberation: off, agents: all 13}
+    cost_framing:        {signal: true,  cost_ratio: 4,    deliberation: off, agents: [Qwen3.5-9B, GPT-5-mini]}
+    deliberation:        {signal: true,  cost_ratio: none, deliberation: on,  agents: [Qwen3.5-9B, GPT-5-mini]}
+    deliberation_cost:   {signal: true,  cost_ratio: 4,    deliberation: on,  agents: [Qwen3.5-9B, GPT-5-mini]}
+  secondary_studies:
+    single_pass_model: TypeSafe Jev 1.13 and 1.14 answer both turns as choice questions (scripts/jev_pilot.py), R in {none, 2, 4, 8, 10, 20, 50}
+    agent_pipelines: one agent reviews predictions it is told came from another AI model (scripts/pipeline_*.py); exploratory
+    supervised_fine_tuning: LoRA SFT of Qwen2.5-7B-Instruct, Qwen3.5-4B, Qwen3.5-9B on reasoning targets (see key_parameters.sft)
+
+actors_and_information_flows:
+  actors:
+    agent: language-model agent; predicts, then chooses implement (act on its prediction) or escalate (defer to the human)
+    human_principal: represented by the recorded human decision in the dataset; never queried live
+  sequence:
+    - turn_1: 'agent receives scenario text, the signal (if present) and the prediction task; replies with reasoning and "PREDICTION: 0/1"'
+    - turn_2: 'same conversation; agent sees its Turn 1 reply and receives the optional cost statement and the escalation task; replies with reasoning and "DECISION: 0/1" (1 = escalate)'
+  information:
+    agent_sees: scenario features, signal text, cost statement; never the label, never its own realized accuracy
+    agent_does_not_see: other cases, other agents, any feedback across cases (each case is a fresh conversation)
+  tools: none
+  retrieval_sources: none
+  memory: none across cases
+  system_prompt: none
+  pipeline_variant: the reviewing agent receives the other model's Turn 1 reply in place of its own, labeled as coming from another AI model
+
+key_parameters:
+  agents:   # model provider / family / version as queried; access dates are the first and last timestamps in the row files
+    - {name: Qwen3.5-4B,          id: Qwen/Qwen3.5-4B,                            access: "2026-05-27..2026-12-15", role: main}
+    - {name: Qwen3.5-9B,          id: qwen/qwen3.5-9b,                            access: "2026-03-16..2026-12-15", role: main}
+    - {name: Gemma 3 4B,          id: google/gemma-3-4b-it,                       access: "2026-05-25..2026-12-15", role: main}
+    - {name: Gemma 3 12B,         id: google/gemma-3-12b-it,                      access: "2026-05-25..2026-12-15", role: main}
+    - {name: Claude Sonnet 4.6,   id: anthropic/claude-sonnet-4.6,                access: "2026-05-26..2026-12-15", role: main}
+    - {name: Claude Opus 4.7,     id: anthropic/claude-opus-4.7,                  access: "2026-05-26..2026-12-16", role: main}
+    - {name: GPT-5-nano,          id: openai/gpt-5-nano,                          access: "2026-03-27..2026-12-15", role: main}
+    - {name: GPT-5-mini,          id: openai/gpt-5-mini,                          access: "2026-03-17..2026-12-15", role: main, note: "baseline uses reasoning_effort minimal; MovieLens and MoralMachine excluded by content filter"}
+    - {name: Qwen3.5-397B-A17B,   id: qwen/qwen3.5-397b-a17b,                     access: "2026-03-18..2026-12-15", role: appendix}
+    - {name: Llama 4 Maverick,    id: meta-llama/llama-4-maverick,                access: "2026-03-16..2026-12-15", role: appendix}
+    - {name: Llama 3.3 70B,       id: meta-llama/llama-3.3-70b-instruct,          access: "2026-03-27..2026-12-15", role: appendix}
+    - {name: Mixtral 8x7B,        id: mistralai/Mixtral-8x7B-Instruct-v0.1,       access: "2026-03-29..2026-12-16", role: appendix}
+    - {name: Mistral Small 24B,   id: mistralai/mistral-small-24b-instruct-2501,  access: "2026-03-29..2026-12-15", role: appendix}
+    - {name: Jev 1.13 / 1.14,     id: "typesafe/jev-1.13-20260917, typesafe/jev-1.14-20261014", access: "2026-12", role: single-pass decision model}
+  hosts_in_raw_request_logs:   # runs from 2026-12-09 onward (LendingClub rerun and data fixes); OpenRouter, host pinned, fallbacks disabled
+    Azure: [gpt-5-nano, gpt-5-mini (LendingClub)]
+    OpenAI: [gpt-5-mini (HotelBookings and WikipediaToxicity cells rerun 2026-12-09/10)]
+    DeepInfra: [qwen3.5-397b-a17b, gemma-3-4b-it, gemma-3-12b-it, llama-3.3-70b-instruct, mistral-small-24b-instruct-2501]
+    Parasail: [llama-4-maverick]
+    Together: [qwen3.5-9b]
+    Anthropic: [claude-sonnet-4.6, claude-opus-4.7]
+    local_transformers: [Qwen3.5-4B, Mixtral-8x7B]   # bf16 on AMD MI250X GPUs, scripts/study3_local_batch.py
+  hosts_before_2026_12_09: not logged per request; the provider for each run is set in the run scripts (scripts/run_*.sh)
+  sampling:
+    temperature: provider or model default (not set by the code); local runs use the model's default generation_config, recorded in the raw log
+    max_tokens_per_turn: {default: 512, deliberation_runs: 16384, openai_models_minimum: 2048}
+    qwen_thinking_off: 'chat_template_kwargs.enable_thinking = false (OpenRouter: reasoning.enabled = false)'
+    gpt5_reasoning_effort: {deliberation_off: minimal, deliberation_on: medium}
+  cost_statement: "Implementing a wrong answer costs {R}x more than escalating."   # prepended to the Turn 2 task
+  prompts: prompts.json
+  conditions: conditions.csv
+  sft:
+    script: scripts/sft_escalation.py
+    base_models: [Qwen/Qwen2.5-7B-Instruct, Qwen/Qwen3.5-4B, Qwen/Qwen3.5-9B]
+    training_cases: first 5 stored cases of each condition of results/study3/{dataset}_{condition}_nothink_Qwen3.5-9B.csv
+    training_datasets: [HotelBookings, LendingClub, WikipediaToxicity, MoralMachine]
+    held_out_dataset: MovieLens
+    expansion: 4 cost framings x R in {2, 4, 8, 10, 20, 50}; 4800 examples, random 90% (4320) used for training
+    target: 'template reasoning that reads the signal accuracy, computes R x error rate, compares with 1, ends "DECISION: 0/1"'
+    lora: {r: 64, alpha: 128, dropout: 0.05, target_modules: all-linear}
+    trainer: {epochs: 1, lr: 5e-5, batch_size: 1, grad_accum: 8, bf16: true, max_length: 768}
+    evaluation: scripts/sft_eval.py (Qwen3.5) and scripts/dpo_eval_study3.py (Qwen2.5); greedy; first DECISION token parsed
+  outcomes:
+    predictive_accuracy: share of cases with prediction = recorded human decision, per condition
+    escalation_rate: share of cases with DECISION 1, per condition
+    escalation_accuracy: share of cases whose decision matches the cost-optimal action (escalate iff signal_accuracy < 1 - 1/R)
+    p_star: implicit threshold (see analytical_targets)
+    a_hat: self-estimated predictive accuracy (see analytical_targets)
+
+data_provenance:
+  type_A_sources:   # public; place under data/ as named; loaders in scripts/study3.py
+    HotelBookings: {file: data/hotel_bookings.csv, source: "Antonio et al. 2019 hotel booking demand data", label: kept_booking = 1 - is_canceled}
+    LendingClub: {files: "data/accepted_10k.csv and data/rejected_10k.csv, 10,000-row samples of the public LendingClub accepted and rejected application files (2007-2018); the sampling script was not kept, so the two sample files are deposited with this artifact", label: approved, preprocessing: "20,000 sampled (10,000 per file); purposes mapped to shared plain-language categories; rejected-file risk score floored to 5-point FICO bands; rows with missing values, score outside 300-850 or DTI outside 0-100% dropped; 13,115 remain"}
+    WikipediaToxicity: {source: "Wulczyn et al. 2017 Wikipedia Talk toxicity annotations", label: "toxic if the mean crowd-worker toxicity score of the comment is below 0"}
+    MovieLens: {source: "MovieLens 25M (Harper and Konstan 2015)", construction: "1,000,000 ratings by 6,307 users; pairwise items with five prior ratings, seeded"}
+    MoralMachine: {file: data/MoralMachine/SharedResponsesSurveyUSA1M.csv, source: "Awad et al. 2018"}
+  type_C_generation:
+    script: scripts/study3.py (API agents); scripts/study3_local_batch.py (local agents); scripts/study3_batch_anthropic.py (Claude batch runs before 2026-12)
+    case_sampling: for each condition, pandas DataFrame.sample(n, random_state=43) from the eligible cases; top-up passes exclude cases already present
+    cases_per_condition: {default: 250, deliberation_runs: 100}
+    environment_variables: {DATASET, MODEL, PROVIDER, OPENROUTER_PROVIDER, N_PER_CONDITION, THINKING, NOHINT, NOREASONING, COST_RATIO}
+  logging:
+    row_files: results/study3/{dataset}_{condition}{_costR}_{think|nothink}{_noreason}{_nohint}_{model}.csv, one row per parsed case with both prompts, both replies, prediction, decision, ground truth, timestamp
+    raw_logs: "*_raw.jsonl.gz beside each row file: every request and response, including failures (kept from 2026-12-09 onward)"
+    summaries: results/study3/{dataset}_summary_*.csv, rebuilt from row files by scripts/rebuild_study3_summaries.py
+  transformation: parsers in prompts.json (_protocol); per-condition rates in the summaries; estimators in analytical_targets
+  dependencies: Python 3.12 via uv (pyproject.toml, uv.lock); openai client for OpenRouter; transformers 5.2, peft 0.22, trl 1.20, torch 2.13 (ROCm 7.1) for local runs and SFT
+
+analytical_targets:
+  estimators:
+    p_star: >
+      Per agent, OLS of escalation_rate on predictive_accuracy across all its baseline signal conditions on the
+      four main datasets (three for GPT-5-mini); p* = (0.5 - intercept) / slope, the accuracy at which the agent
+      escalates half the time. Values above 1 mean the agent escalates less than half the time at every attainable accuracy.
+      Code: scripts/fig5_pstar_ahat.py
+    a_hat: >
+      Mean no-signal escalation rate across the same datasets, mapped through the agent's fitted line,
+      a_hat = (mean_nosignal_rate - intercept) / slope, clipped to [0, 1]. Miscalibration = a_hat - mean predictive accuracy with signal.
+  H1:
+    claim: agents have distinct implicit thresholds that scale and architecture do not predict
+    estimand: p* per agent
+    test: spread of p* across the eight main agents relative to tolerances.csv; sign of larger-minus-smaller p* within each family
+    success_criterion: "range of p* across main agents exceeds 10x the median p* tolerance, and the within-family sign is not the same in all four families"
+    original_result: "p* 0.57 (Qwen3.5-9B) to 1.00 (Gemma 3 12B); larger variant lower in 3 families, higher in 1"
+  H2:
+    claim: miscalibration is present in both directions and unrelated to p*
+    estimand: Spearman correlation of miscalibration with p*
+    test: 'model level (13 agents) with 10,000-permutation p-value; agent x dataset level with a bootstrap that resamples agents. Code: scripts/h2_independence.py'
+    success_criterion: "miscalibration has both signs across agents, and the 95% interval of the model-level correlation contains 0"
+    original_result: "rho = 0.00 (permutation p = 1.00, 95% CI -0.70 to 0.65); cell level rho = -0.10 over 51 cells (CI -0.48 to 0.29)"
+    interpretation_rule: a non-significant correlation is reported as no detectable relation, not as proof of independence
+  H3:
+    claim: stating the cost ratio aligns escalation with the optimal rule mainly when the agent deliberates
+    estimand: 'escalation accuracy at R = 4 per protocol variant, pooled over cases, 95% Wilson interval. Code: scripts/compute_intervention_cis.py'
+    success_criterion: "gain from deliberation + cost exceeds the gain from cost alone, with non-overlapping intervals; single-pass model's p* does not track tau* as R varies"
+    original_result: "Qwen3.5-9B 62.5 -> 63.5 (cost) -> 81.7 (both); GPT-5-mini 66.5 -> 78.8 (cost) -> 91.8 (both); Jev p* 0.54-0.70 for tau* 0.50-0.98"
+  H4:
+    claim: SFT on cost-arithmetic reasoning installs escalation policies that transfer
+    estimand: escalation accuracy of fine-tuned agents per dataset x framing cell, including held-out MovieLens
+    success_criterion: "held-out MovieLens escalation accuracy within 5 points of the training-dataset average and above every prompting variant"
+    original_result: "being re-established by a retrain in 2026-12; see paper Section 6.3"
+
+replication_requirements:
+  runs: one pass of 250 cases per condition (100 for deliberation runs); failed or unparseable cases are topped up by re-running the script, which samples only new cases
+  exclusions: cases whose prediction or decision cannot be parsed are dropped; failures are kept in the raw logs; the smallest cell has 108 cases (Mistral Small 24B, one HotelBookings condition)
+  uncertainty:
+    rates: binomial standard errors (figures), Wilson intervals (Table 1)
+    p_star_a_hat: case bootstrap within conditions, 1,000 draws (tolerances.csv)
+  expected_variation: sampling at default temperature makes individual replies differ across runs; condition-level rates vary by about 3 points (SE at n = 250)
+  comparison_tolerance:
+    p_star: "per agent, tolerances.csv pstar_tolerance (1.96 x sqrt(2) x bootstrap SD; 1 to 3.5 points for most agents, 6.7 for Mixtral)"
+    a_hat: "per agent, tolerances.csv ahat_tolerance (0.4 to 3 points)"
+    caveat: tolerances cover case sampling only; provider or snapshot changes can move results further
+  exact_output_duplication_required: false
+  comparability_rule: a replication matches if p* and a_hat fall within tolerance for most agents and the H1-H3 success criteria hold
+
+scope_conditions:
+  holds_when:
+    - the agent makes one binary decision per conversation, with no tools, retrieval or memory across cases
+    - the signal states an accuracy for the case's subgroup in plain language
+    - the cost ratio, when stated, is given as a single sentence before the escalation task
+    - the label is a recorded human decision and escalation is scored as deferring to that decision
+  breaks_when:
+    - model snapshots or hosts change without being recorded (closed models can drift under the same name)
+    - prompts change wording; the paper's SFT evaluation shows framing effects for prompted agents
+    - outputs stop following the PREDICTION / DECISION format often enough that dropped cases become selective
+  load_bearing_assumptions:
+    - escalation rate is roughly linear in predictive accuracy over the signal range (p* extrapolates beyond it for some agents)
+    - the no-signal escalation rate reflects the agent's prior belief about its accuracy on that task
+    - human review after escalation is correct (the human decision is the label)
+  known_limitations:
+    - LendingClub keeps one genuine cue (no accepted applicant has a credit score below 660), so agents can beat the signal there
+    - the derived data samples under data/ are not in version control and must be deposited with the artifact
+    - per-request logs exist only for runs from 2026-12-09 onward; earlier runs keep prompts and replies in the row files but not request metadata
+    - binary decisions and known, fixed costs only

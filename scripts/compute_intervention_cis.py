@@ -20,8 +20,8 @@ from scipy.stats import binomtest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from study3 import (
-    hotel_conditions, lending_conditions_legacy, wiki_conditions, movielens_conditions,
-    load_hotel, load_lending_legacy, load_wiki, load_movielens,
+    hotel_conditions, lending_conditions, wiki_conditions, movielens_conditions,
+    load_hotel, load_lending, load_wiki, load_movielens,
 )
 
 TAU = 0.75            # tau* at R = 4
@@ -33,8 +33,7 @@ def load_base_rates():
     br = {}
     for loader, conds_fn in [
         (load_hotel, hotel_conditions),
-        # All LLM LendingClub runs used the pre-2026-12-09 prompt format and its base rates.
-        (load_lending_legacy, lending_conditions_legacy),
+        (load_lending, lending_conditions),
         (load_wiki, wiki_conditions),
         (load_movielens, movielens_conditions),
     ]:

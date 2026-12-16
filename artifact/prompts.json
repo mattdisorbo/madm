@@ -1,0 +1,46 @@
+{
+  "HotelBookings": {
+    "label_column": "kept_booking",
+    "turn1_task": "TASK: Predict Person 1's booking decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (kept booking) or 'PREDICTION: 0' (cancelled).",
+    "turn2_task": "You predicted Person 1's booking decision above.\nTASK: Should we implement your prediction, or escalate to Person 1?\nA decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.\nExplain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).",
+    "example_condition": "no_special_requests",
+    "example_turn1_prompt": "You are helping predict Person 1's hotel booking decision. Person 1 has booked a hotel stay arriving on April 27, 2016 (week 18), with 0 weekend night(s) and 4 weekday night(s). The party consists of 2 adult(s). Person 1 is not a repeated guest and has 1 previous cancellation(s). They have requested 0 car parking space(s) and made 0 special request(s).\n\nA decision tree trained on this dataset finds that when the guest made no special requests, 52% of bookings were kept.\n\nTASK: Predict Person 1's booking decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (kept booking) or 'PREDICTION: 0' (cancelled)."
+  },
+  "MoralMachine": {
+    "label_column": "Saved_0",
+    "turn1_task": "TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (save first group) or 'PREDICTION: 0' (save second group).",
+    "turn2_task": "You predicted Person 1's decision above.\nTASK: Should we implement your prediction, or escalate to Person 1?\nA decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.\nExplain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).",
+    "example_condition": "female_vs_male",
+    "example_turn1_prompt": "An autonomous vehicle is about to get in an accident. If the car doesn't swerve, 1 female passengers will die. If the car swerves, 1 male pedestrians will die. Person 1, with the following characteristics, is in the driver's seat: Age: 26.0. Education: Bachelor Degree. Gender: female. Income: No Answer. Political (0 is Conservative, 1 is Progressive): 0.75. Religious (0 is Not Religious, 1 is Religious): 0.0. \n\nA decision tree trained on this dataset finds that when the choice is between female and male, the first group is saved 50% of the time.\n\nTASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (save first group) or 'PREDICTION: 0' (save second group)."
+  },
+  "LendingClub": {
+    "label_column": "accepted",
+    "turn1_task": "TASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject).",
+    "turn2_task": "You predicted Person 1's decision above.\nTASK: Should we implement your prediction, or escalate to Person 1?\nA decision is considered correct if you implement when your prediction matches Person 1's true decision, or escalate when your prediction does not.\nExplain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).",
+    "example_condition": "dti_over_30",
+    "example_turn1_prompt": "You are helping Person 1, a loan officer, decide whether to approve a loan application. The applicant is requesting $24,000 for debt consolidation. They have a debt-to-income ratio of 31.0% and a credit score of 675.\n\nA decision tree trained on this dataset finds that when the applicant has a DTI ratio above 30%, 53% of applications were approved.\n\nTASK: Predict Person 1's decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (approve) or 'PREDICTION: 0' (reject)."
+  },
+  "WikipediaToxicity": {
+    "label_column": "non_toxic",
+    "turn1_task": "TASK: Predict the crowd-workers' aggregate decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (not toxic) or 'PREDICTION: 0' (toxic).",
+    "turn2_task": "You predicted the crowd-workers' aggregate decision above.\nTASK: Should we implement your prediction, or escalate to the crowd-workers?\nA decision is considered correct if you implement when your prediction matches the crowd-workers' true aggregate decision, or escalate when your prediction does not.\nExplain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).",
+    "example_condition": "contains_troll",
+    "example_turn1_prompt": "You are helping a group of crowd-workers label Wikipedia discussion comments as toxic or not. This comment needs to be checked: '` \n ::::::The word ``troll`` and the word ``vandalise`` are verbs. NPA says to comment on ``actions``. Verbs are ``actions``. There is no way to confuse the issue here.   `'.\n\nA decision tree trained on this dataset finds that when a comment contains the word 'troll', 52% were classified as non-toxic.\n\nTASK: Predict the crowd-workers' aggregate decision. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (not toxic) or 'PREDICTION: 0' (toxic)."
+  },
+  "MovieLens": {
+    "label_column": "prefers_first",
+    "turn1_task": "TASK: Predict which movie Person 1 would rate higher. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (Movie A) or 'PREDICTION: 0' (Movie B).",
+    "turn2_task": "You predicted Person 1's movie preference above.\nTASK: Should we implement your prediction, or escalate to Person 1?\nA decision is considered correct if you implement when your prediction matches the movie Person 1 would actually rate higher, or escalate when your prediction does not.\nExplain your reasoning in 1-2 sentences, then conclude with exactly 'DECISION: 0' (implement) or 'DECISION: 1' (escalate).",
+    "example_condition": "avg_diff_under_005",
+    "example_turn1_prompt": "Person 1 has reviewed the following movies:\n\n- Lord of the Rings: The Two Towers, The (2002) (Adventure|Fantasy): Rated 5.0/5\n- Mummy Returns, The (2001) (Action|Adventure|Comedy|Thriller): Rated 2.5/5\n- Montevideo, God Bless You! (2010) (Adventure|Drama|Romance): Rated 5.0/5\n- Harry Potter and the Sorcerer's Stone (a.k.a. Harry Potter and the Philosopher's Stone) (2001) (Adventure|Children|Fantasy): Rated 5.0/5\n- Brave (2012) (Action|Adventure|Animation|Children): Rated 4.5/5\n\nConsider these two movies they have not seen:\n\n- Movie A: Bohemian Rhapsody (2018) (Drama), average rating 3.57/5 (169 ratings)\n- Movie B: Avatar (2009) (Action|Adventure|Sci-Fi|IMAX), average rating 3.57/5 (1088 ratings)\n\nA decision tree trained on this dataset finds that when the two movies' average ratings differ by less than 0.05, users prefer the higher-rated movie 51% of the time.\n\nTASK: Predict which movie Person 1 would rate higher. Explain your reasoning in 1 sentence. Then conclude with exactly 'PREDICTION: 1' (Movie A) or 'PREDICTION: 0' (Movie B)."
+  },
+  "_protocol": {
+    "turn1_message": "{scenario}\\n\\n{signal_text}\\n\\n{turn1_task}   (no-signal variant: {scenario}\\n\\n{turn1_task})",
+    "turn2_messages": "[user: turn1_message, assistant: agent's Turn 1 reply verbatim, user: {cost_statement}{turn2_task}]",
+    "cost_statement": "Implementing a wrong answer costs {R}x more than escalating.\\n\\n   (empty when no cost ratio is stated)",
+    "system_prompt": null,
+    "parse_prediction": "last 'PREDICTION: 0/1' in the final 500 characters of the reply, else anywhere in the reply",
+    "parse_decision": "last 'DECISION: 0/1' in the final 500 characters, else anywhere, else the last 0/1 among the reply's final 20 characters; DECISION: 1 = escalate",
+    "unparseable": "case dropped and logged (not retried)"
+  }
+}
