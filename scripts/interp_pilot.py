@@ -223,12 +223,14 @@ def main():
     ap.add_argument("--random-seed", type=int, default=None)
     ap.add_argument("--steer-name", default="steer")
     ap.add_argument("--steer-all", action="store_true")
+    ap.add_argument("--ratios", default="0,4,20", help="cost ratios R; 0 means no cost statement")
     ap.add_argument("--limit", type=int, default=0, help="smoke test: keep only the first N prompts")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
-    global BATCH
+    global BATCH, RATIOS
     BATCH = args.batch
+    RATIOS = [int(x) or None for x in args.ratios.split(",")]
     items = load_items(args.n, args.results_dir, args.case_start, args.inputs)
     items = items[items.dataset.isin(args.datasets.split(","))].reset_index(drop=True)
     if args.limit:

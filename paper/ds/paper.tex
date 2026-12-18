@@ -438,9 +438,23 @@ We also chain the models into two-step pipelines on the three main datasets othe
 
 Prompt-based interventions improve escalation accuracy but remain imperfect. We investigate whether fine-tuning can train a model to internalize cost-sensitive escalation behavior. We train three SFT models with chain-of-thought responses that explicitly extract the predictive accuracy from the signal and compute the expected cost: Qwen2.5-7B-Instruct, Qwen3.5-4B, and Qwen3.5-9B. The target response follows a template: ``The hint suggests an accuracy of $X$\%, so the error rate is $Y$\%. The expected cost of implementing is $R$ * $Y$ = $Z$, which exceeds 1. Escalating is the better choice. DECISION: 1'' (or ``which is below 1. Implementing is the better choice. DECISION: 0'') We train on \emph{HotelBookings}, \emph{LendingClub}, \emph{WikipediaToxicity}, and \emph{MoralMachine}, with four cost framings and six cost ratios ($R \in \{2, 4, 8, 10, 20, 50\}$), holding out \emph{MovieLens} entirely.
 
-All three SFT models substantially outperform the prompt-only interventions in Table~\ref{tab:interventions}. Qwen2.5-7B-Instruct achieves near-perfect escalation accuracy: 100\% on most cells, with all of its errors in a single boundary cell where $R(1-p) = 1.00$ exactly. Qwen3.5-4B reaches 95.7\% overall (held-out \emph{MovieLens} 96.7\%), and Qwen3.5-9B reaches 87.3\% overall (held-out 89.2\%). The held-out generalization across all three models indicates that SFT teaches a general procedure rather than memorizing dataset-specific decisions. The within-Qwen3.5 ranking is non-monotonic, with 4B exceeding 9B, suggesting the same recipe may benefit from per-model tuning. Full per-dataset and per-framing results appear in Table~\ref{tab:sft_results}, Appendix~\ref{app:sft_table}.
+All three SFT models substantially outperform the prompt-only interventions in Table~\ref{tab:interventions}. Qwen2.5-7B-Instruct reaches 100\% escalation accuracy in every cell. Qwen3.5-4B reaches 96.8\% overall (held-out \emph{MovieLens} 94.2\%), and Qwen3.5-9B reaches 89.3\% overall (held-out 89.6\%). Most of the 9B model's errors fall under the original and wording framings (72--88\% per cell), while it reaches 95--98\% under the dollar and Study3 framings. The held-out generalization across all three models indicates that SFT teaches a general procedure rather than memorizing dataset-specific decisions. The within-Qwen3.5 ranking is non-monotonic, with 4B exceeding 9B, suggesting the same recipe may benefit from per-model tuning. Full per-dataset and per-framing results appear in Table~\ref{tab:sft_results}, Appendix~\ref{app:sft_table}.
 
-To confirm that the SFT model reads and uses the signal, we run an ablation that removes it entirely. Without the signal, escalation accuracy drops from 100\% to approximately 84\% as the model hallucinates predictive-accuracy estimates instead of reading them from the signal (Appendix~\ref{app:sft_ablation}). The chain-of-thought supervision is critical: SFT directly supervises a reasoning procedure that extracts the predictive accuracy from the signal and computes expected cost, enabling generalization across datasets, cost framings, and held-out domains.
+To confirm that the SFT model reads and uses the signal, we run an ablation that removes it entirely. Without the signal, escalation accuracy drops from 100\% to 78\% as the model hallucinates predictive-accuracy estimates instead of reading them from the signal (Appendix~\ref{app:sft_ablation}). The chain-of-thought supervision is critical: SFT directly supervises a reasoning procedure that extracts the predictive accuracy from the signal and computes expected cost, enabling generalization across datasets, cost framings, and held-out domains.
+
+\subsection{Where the agent represents the decision}
+\label{sec:interp}
+
+Fine-tuning changes the agent's behavior from the outside, so we also ask whether the escalation decision has an internal counterpart that could be read or adjusted directly. We replay the stored Qwen3.5-4B conversations for the first 20 cases of each condition on the four main datasets, keep the agent's own Turn~1 answer, and vary only the Turn~2 message, which states no cost or a cost ratio of $R = 4$ or $20$ (2{,}400 prompts). We record the residual stream at the last prompt token of every layer and fit linear probes with five-fold cross-validation grouped by case. Figure~\ref{fig:interp_probes} shows that the decision becomes linearly readable in the middle of the network: probe AUC stays near 0.77 through layer 15, rises to 0.94 by layer 20, and reaches 0.96 at the final layer. The signal's accuracy becomes decodable at the same depth, with $R^2$ rising from 0.21 at layer 15 to 0.72 at layer 20, whereas the stated cost ratio is decodable with at least 93\% accuracy from layer 10 onward.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/interp_probes_qwen35_4b.png}
+\caption{Held-out linear probe scores on the residual stream of Qwen3.5-4B at the last prompt token, by layer. Probes use five-fold cross-validation grouped by case over 2{,}400 prompts.}
+\label{fig:interp_probes}
+\end{figure}
+
+To test whether this representation drives behavior, we take the difference between the mean activations of escalated and implemented decisions at layer 19, where a probe fitted on the even-numbered cases best predicts the decision, and add a multiple $\alpha$ of that direction during generation on the odd-numbered cases. Without a cost statement, the escalation rate rises monotonically from 20\% at $\alpha = -2$ to 30\% at $\alpha = 0$ and 71\% at $\alpha = 2$. Two of three random directions with the same norm keep it between 27\% and 36\% at every strength, while the third raises it to 52\% at $\alpha = -2$ only. Steering at $\alpha = 2$ raises escalation on all four datasets, and the per-dataset effects replicate within 8 percentage points on the odd-numbered cases among cases 20 to 79 (Appendix~\ref{app:interp}). Negative steering behaves less uniformly. Without a cost statement it lowers escalation on three datasets and leaves \emph{MovieLens} unchanged, but at $R = 4$ it raises escalation on \emph{HotelBookings} from 44\% to 73\% while lowering it on \emph{MovieLens} and \emph{WikipediaToxicity}. In those \emph{HotelBookings} cases the steered agent writes longer justifications that invoke the stated cost of a wrong implementation before escalating. The escalation decision therefore has a linear internal representation whose manipulation moves behavior, but the direction interacts with the cost statement and does not act as a standalone dial for the threshold. These results come from one model, and greedy generation through the steering hook at $\alpha = 0$ disagrees with unhooked generation on 2.4\% of decisions, a gap much smaller than the effects we report.
 
 
 % ======================================================================
@@ -523,13 +537,15 @@ To verify that the SFT model relies on the feature signal rather than exploiting
         \toprule
         Dataset & With signal & Without signal \\
         \midrule
-        \emph{HotelBookings} & 100\% & 84.7\% \\
-        \emph{LendingClub} & 100\% & 84.0\% \\
+        \emph{HotelBookings} & 100\% & 73.7\% \\
+        \emph{LendingClub} & 100\% & 82.7\% \\
+        \emph{WikipediaToxicity} & 100\% & 72.0\% \\
+        \emph{MovieLens} (held-out) & 100\% & 84.0\% \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Without the signal, escalation accuracy drops from 100\% to approximately 84\%. The model still follows the trained reasoning template, but it hallucinates a predictive-accuracy estimate (typically 75--85\%) rather than reading it from the prompt. The hallucinated estimates are systematically optimistic, which produces correct escalation decisions at extreme cost ratios (where the decision is insensitive to the exact predictive accuracy) but incorrect decisions at $R = 4$ (where escalation accuracy drops to 48--68\%). The model's arithmetic remains correct throughout; only the input is wrong. This confirms that the SFT model genuinely reads and uses the feature signal, and that the signal is the critical ingredient for perfect performance.
+Without the signal, escalation accuracy drops from 100\% to 78\%. The model still follows the trained reasoning template, but it hallucinates a predictive-accuracy estimate (median 85\%, interquartile range 70--90\%) rather than reading it from the prompt. Because the right decision at $R = 2$, $20$, and $50$ is insensitive to the exact predictive accuracy for most conditions, the model stays correct there (98--100\%), but its accuracy falls to 56--59\% at $R = 4$, $8$, and $10$, where the decision depends on the accuracy it invents. The model's arithmetic remains correct throughout; only the input is wrong. This confirms that the SFT model genuinely reads and uses the feature signal, and that the signal is the critical ingredient for perfect performance.
 
 \section{Proofs}
 \label{app:proofs}
@@ -547,29 +563,29 @@ The agent should escalate when $c_\ell < (1-p) \, c_w$, i.e., when $p < 1 - c_\e
 
 \begin{table}[h]
     \centering
-    \caption{SFT escalation accuracy for three fine-tuned models. Each is trained on four datasets and evaluated on all four main datasets, including the held-out \emph{MovieLens}. Accuracy is measured against the Bayes-optimal policy across six cost ratios ($R \in \{2, 4, 8, 10, 20, 50\}$), with 60 samples per (dataset, framing) for Qwen3.5-4B and Qwen3.5-9B and 300 for Qwen2.5-7B-Instruct. Cells marked --- were not evaluated (Qwen2.5-7B-Instruct predates the addition of the Study3 framing). \emph{MoralMachine} results are reported in Appendix~\ref{app:moral}.}
+    \caption{SFT escalation accuracy for three fine-tuned models. Each is trained on four datasets and evaluated on all four main datasets, including the held-out \emph{MovieLens}. Accuracy is measured against the Bayes-optimal policy across six cost ratios ($R \in \{2, 4, 8, 10, 20, 50\}$), with 60 samples per (dataset, framing) for Qwen3.5-4B and Qwen3.5-9B and 300 for Qwen2.5-7B-Instruct. Cells marked --- were not evaluated, because the Qwen2.5-7B-Instruct evaluation script does not implement the Study3 framing. \emph{MoralMachine} results are reported in Appendix~\ref{app:moral}.}
     \label{tab:sft_results}
     \begin{tabular}{llcccc}
         \toprule
         Model & Dataset & Original & Dollar & Wording & Study3 \\
         \midrule
         \multirow{4}{*}{Qwen2.5-7B-Instruct}
-        & \emph{HotelBookings} (train) & 100\% & 98.3\% & 100\% & --- \\
+        & \emph{HotelBookings} (train) & 100\% & 100\% & 100\% & --- \\
         & \emph{LendingClub} (train) & 100\% & 100\% & 100\% & --- \\
         & \emph{WikipediaToxicity} (train) & 100\% & 100\% & 100\% & --- \\
         & \emph{MovieLens} (held-out) & 100\% & 100\% & 100\% & --- \\
         \midrule
         \multirow{4}{*}{Qwen3.5-4B}
-        & \emph{HotelBookings} (train) & 98.3\% & 88.3\% & 98.3\% & 98.3\% \\
-        & \emph{LendingClub} (train) & 95.0\% & 95.0\% & 95.0\% & 90.0\% \\
-        & \emph{WikipediaToxicity} (train) & 96.7\% & 98.3\% & 95.0\% & 96.7\% \\
-        & \emph{MovieLens} (held-out) & 98.3\% & 91.7\% & 98.3\% & 98.3\% \\
+        & \emph{HotelBookings} (train) & 98.3\% & 96.7\% & 93.3\% & 96.7\% \\
+        & \emph{LendingClub} (train) & 98.3\% & 91.7\% & 98.3\% & 98.3\% \\
+        & \emph{WikipediaToxicity} (train) & 100\% & 100\% & 100\% & 100\% \\
+        & \emph{MovieLens} (held-out) & 98.3\% & 95.0\% & 90.0\% & 93.3\% \\
         \midrule
         \multirow{4}{*}{Qwen3.5-9B}
-        & \emph{HotelBookings} (train) & 91.7\% & 98.3\% & 90.0\% & 88.3\% \\
-        & \emph{LendingClub} (train) & 93.3\% & 90.0\% & 86.7\% & 83.3\% \\
-        & \emph{WikipediaToxicity} (train) & 76.7\% & 93.3\% & 73.3\% & 75.0\% \\
-        & \emph{MovieLens} (held-out) & 93.3\% & 85.0\% & 85.0\% & 93.3\% \\
+        & \emph{HotelBookings} (train) & 86.7\% & 98.3\% & 88.3\% & 98.3\% \\
+        & \emph{LendingClub} (train) & 76.7\% & 96.7\% & 85.0\% & 96.7\% \\
+        & \emph{WikipediaToxicity} (train) & 71.7\% & 98.3\% & 78.3\% & 95.0\% \\
+        & \emph{MovieLens} (held-out) & 80.0\% & 96.7\% & 85.0\% & 96.7\% \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -607,6 +623,31 @@ Qwen3.5-397B has $p^* = 81\%$, 25 percentage points above the dense Qwen3.5-9B (
 \paragraph{\emph{MoralMachine}.} ``An autonomous vehicle is about to get in an accident. If the car doesn't swerve, 2 elderly pedestrians will die. If the car swerves, 3 passengers will die. The pedestrians are legally crossing the street. The person behind the wheel is a 34-year-old male with a Bachelor Degree.''
 
 
+\section{Probing and steering details}
+\label{app:interp}
+
+The probing and steering runs use \texttt{scripts/interp\_pilot.py} and \texttt{scripts/interp\_analyze.py} with Qwen3.5-4B in \texttt{bfloat16}, thinking off, and greedy decoding of at most 160 Turn~2 tokens. The Turn~1 prompt and answer are replayed from the stored main-study runs on the corrected \emph{LendingClub} data. The steering direction is the difference between mean layer-19 activations for escalated and implemented decisions on the 400 even-numbered cases without a cost statement, of which 115 escalate, and it is added to the output of decoder layer 19 at every position during generation. Table~\ref{tab:interp_steer} reports escalation rates on the 100 odd-numbered cases per dataset among the first 20 cases of each condition. Rerunning the same direction on the 300 odd-numbered cases per dataset among cases 20 to 79 changes each cell by at most 8.3 percentage points (mean 2.9).
+
+\begin{table}[h]
+\centering
+\caption{Escalation rate (\%) of Qwen3.5-4B when the learned direction is added at strength $\alpha$, by dataset and stated cost ratio. Each cell holds 100 decisions.}
+\label{tab:interp_steer}
+\begin{tabular}{llccccccc}
+\toprule
+Dataset & $R$ & $-2$ & $-1$ & $-0.5$ & $0$ & $0.5$ & $1$ & $2$ \\
+\midrule
+\multirow{2}{*}{\emph{HotelBookings}} & none & 18 & 19 & 24 & 24 & 26 & 23 & 41 \\
+ & 4 & 73 & 73 & 42 & 44 & 48 & 63 & 93 \\
+\multirow{2}{*}{\emph{LendingClub}} & none & 36 & 48 & 55 & 63 & 81 & 92 & 100 \\
+ & 4 & 44 & 43 & 43 & 47 & 51 & 62 & 98 \\
+\multirow{2}{*}{\emph{MovieLens}} & none & 16 & 17 & 14 & 15 & 20 & 51 & 99 \\
+ & 4 & 73 & 93 & 99 & 100 & 100 & 100 & 100 \\
+\multirow{2}{*}{\emph{WikipediaToxicity}} & none & 9 & 13 & 17 & 18 & 23 & 37 & 43 \\
+ & 4 & 19 & 24 & 28 & 34 & 34 & 33 & 38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Implementation details}
 \label{app:hyperparams}
 
@@ -625,7 +666,7 @@ For each condition we sample 250 scenarios (100 for extended-thinking runs) usin
 
 \paragraph{SFT evaluation (Section~\ref{sec:results3}, Appendix~\ref{app:sft_table}).} The fine-tuned model is loaded with its LoRA adapter via \texttt{peft.PeftModel.from\_pretrained}, generation is greedy, the chat template is applied with \texttt{enable\_thinking = False}, and we parse the decision from the \emph{first} \texttt{DECISION:~0/1} token, since the model occasionally continues with fictitious follow-up turns whose later decisions are unreliable. The two Qwen3.5 models are evaluated with \texttt{scripts/sft\_eval.py} in \texttt{float16}. Their Turn~1 message contains the signal and the prediction task but no scenario, the fine-tuned model writes its own Turn~1 answer (at most 128 tokens), and that answer is reused across all four framings and six cost ratios of the condition, whose Turn~2 answers are limited to 256 tokens. Each (dataset, framing) cell therefore holds 60 decisions (10 conditions, 6 cost ratios). Qwen2.5-7B-Instruct is evaluated with \texttt{scripts/dpo\_eval\_study3.py} in \texttt{bfloat16}. It replays the stored Qwen3.5-9B Turn~1 prompt and answer for the first five cases of each condition, scenario included, and generates only the Turn~2 answer (at most 128 tokens), so each cell holds 300 decisions. Because the training data are built from the same first five cases, its rows for the three training datasets are in-sample, and only \emph{MovieLens} tests generalization.
 
-\paragraph{Hardware.} Inference for non-fine-tuned models runs through provider APIs (no local hardware). SFT training and evaluation run on AMD MI210/MI300 GPUs via the AMD HPC Fund allocation. Each SFT training run uses one GPU and completes in 1.5--3.5~h depending on model size; each per-dataset SFT-evaluation run completes in 1--3~h.
+\paragraph{Hardware.} Inference for non-fine-tuned models runs through provider APIs (no local hardware). SFT training and evaluation run on AMD Instinct MI250X GPUs through the AMD HPC Fund allocation. Each SFT training run uses one GPU and takes 0.8~h for Qwen2.5-7B-Instruct and about 3~h for each Qwen3.5 model. A per-dataset evaluation takes about 2~h for a Qwen3.5 model and 20~min per framing for Qwen2.5-7B-Instruct.
 
 \section{Qualitative model responses}
 \label{app:qualitative}

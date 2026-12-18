@@ -41,7 +41,9 @@ g = pd.read_csv(f"{OUT}/gen.csv")
 items = pd.read_csv(f"{OUT}/items.csv")
 acts = np.load(f"{OUT}/acts.npy").astype(np.float32)
 attn = np.load(f"{OUT}/attn.npy")
-cfg = json.load(open(f"{OUT}/config.json"))
+import glob
+_cfg = f"{OUT}/config.json" if os.path.exists(f"{OUT}/config.json") else sorted(glob.glob(f"{OUT}/config_steer_[0-9]*.json"))[0]
+cfg = json.load(open(_cfg))
 res = {"n_prompts": len(g), "unparsed": int(g.decision.isna().sum())}
 
 # 1. behavior
